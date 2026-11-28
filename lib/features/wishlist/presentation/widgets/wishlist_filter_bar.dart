@@ -59,51 +59,67 @@ class WishlistFilterBar extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final priceDropCount = items.where((i) => i.isPriceDrop).length;
 
-    return Row(
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final filter in WishlistFilterOption.values)
-                  Padding(
-                    padding: const EdgeInsets.only(right: AppSpacing.xs),
-                    child: _FilterChip(
-                      label: filter.localizedLabel(l10n),
-                      badge:
-                          filter == WishlistFilterOption.priceDrop &&
-                              priceDropCount > 0
-                          ? priceDropCount
-                          : null,
-                      selected: selectedFilter == filter,
-                      onTap: () {
-                        if (filter == WishlistFilterOption.priceDrop &&
-                            !items.any(
-                              (item) => item.hasPriceDropInformation,
-                            )) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                AppLocalizations.of(
-                                  context,
-                                ).wishlistPriceComparisonUnavailable,
-                              ),
-                            ),
-                          );
-                          return;
-                        }
-                        onFilterSelected(filter);
-                      },
-                    ),
-                  ),
-              ],
+    final filters = SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final filter in WishlistFilterOption.values)
+            Padding(
+              padding: const EdgeInsets.only(right: AppSpacing.xs),
+              child: _FilterChip(
+                label: filter.localizedLabel(l10n),
+                badge:
+                    filter == WishlistFilterOption.priceDrop &&
+                        priceDropCount > 0
+                    ? priceDropCount
+                    : null,
+                selected: selectedFilter == filter,
+                onTap: () {
+                  if (filter == WishlistFilterOption.priceDrop &&
+                      !items.any((item) => item.hasPriceDropInformation)) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          AppLocalizations.of(
+                            context,
+                          ).wishlistPriceComparisonUnavailable,
+                        ),
+                      ),
+                    );
+                    return;
+                  }
+                  onFilterSelected(filter);
+                },
+              ),
             ),
-          ),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        _SortDropdown(value: sortOption, onChanged: onSortChanged),
-      ],
+        ],
+      ),
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scaledLabelSize = MediaQuery.textScalerOf(context).scale(12);
+        if (constraints.maxWidth < 360 * scaledLabelSize / 12) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              filters,
+              const SizedBox(height: AppSpacing.xs),
+              _SortDropdown(
+                value: sortOption,
+                onChanged: onSortChanged,
+                isExpanded: true,
+              ),
+            ],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(child: filters),
+            const SizedBox(width: AppSpacing.sm),
+            _SortDropdown(value: sortOption, onChanged: onSortChanged),
+          ],
+        );
+      },
     );
   }
 }
@@ -179,10 +195,15 @@ class _FilterChip extends StatelessWidget {
 }
 
 class _SortDropdown extends StatelessWidget {
-  const _SortDropdown({required this.value, required this.onChanged});
+  const _SortDropdown({
+    required this.value,
+    required this.onChanged,
+    this.isExpanded = false,
+  });
 
   final WishlistSortOption value;
   final ValueChanged<WishlistSortOption> onChanged;
+  final bool isExpanded;
 
   @override
   Widget build(BuildContext context) {
@@ -201,6 +222,7 @@ class _SortDropdown extends StatelessWidget {
         child: DropdownButtonHideUnderline(
           child: DropdownButton<WishlistSortOption>(
             value: value,
+            isExpanded: isExpanded,
             isDense: true,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
               color: AppColors.textPrimary,
@@ -210,7 +232,10 @@ class _SortDropdown extends StatelessWidget {
                 .map(
                   (opt) => DropdownMenuItem(
                     value: opt,
-                    child: Text(opt.localizedLabel(l10n)),
+                    child: Text(
+                      opt.localizedLabel(l10n),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 )
                 .toList(),

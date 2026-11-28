@@ -19,9 +19,9 @@ import 'package:re_view_front/features/wishlist/presentation/widgets/wishlist_pr
 import 'package:re_view_front/features/wishlist/presentation/widgets/wishlist_summary_card.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/extensions/context_extensions.dart';
-import 'package:re_view_front/shared/widgets/app_content_view.dart';
 import 'package:re_view_front/shared/widgets/error_view.dart';
 import 'package:re_view_front/shared/widgets/shimmer_box.dart';
+import 'package:re_view_front/shared/widgets/sliver_width_builder.dart';
 
 class WishlistPage extends ConsumerStatefulWidget {
   const WishlistPage({super.key});
@@ -86,61 +86,69 @@ class _WishlistPageState extends ConsumerState<WishlistPage> {
     final scrollView = CustomScrollView(
       physics: kIsWeb ? null : const AlwaysScrollableScrollPhysics(),
       slivers: [
-        SliverToBoxAdapter(
-          child: AppContentView(
-            maxWidth: 1760,
-            padding: EdgeInsets.fromLTRB(
-              context.isMobile ? AppSpacing.md : AppSpacing.xxl,
-              context.isMobile ? AppSpacing.lg : AppSpacing.lg,
-              context.isMobile ? AppSpacing.md : AppSpacing.xxl,
-              AppSpacing.xxxl,
-            ),
-            child: switch (wishlistState) {
-              WishlistLoading() ||
-              WishlistInitial() => const _WishlistGridSkeleton(),
-              WishlistFailure(:final failure) => SizedBox(
-                height: 320,
-                child: AppErrorView(
-                  failure: failure,
-                  onRetry: () =>
-                      ref.read(wishlistViewModelProvider.notifier).load(),
-                ),
+        SliverWidthBuilder(
+          builder: (context, width) {
+            final edge = context.isMobile ? AppSpacing.md : AppSpacing.xxl;
+            final inset =
+                ((width - 1760) / 2).clamp(0.0, double.infinity) + edge;
+            return SliverPadding(
+              padding: EdgeInsets.fromLTRB(
+                inset,
+                AppSpacing.lg,
+                inset,
+                AppSpacing.xxxl,
               ),
-              WishlistEmpty() => _WishlistEmptyBody(
-                onGoHome: () => context.go(RoutePaths.home),
-              ),
-              WishlistSuccess(
-                :final items,
-                :final summary,
-                :final togglingProductIds,
-                :final errorMessage,
-              ) =>
-                _WishlistBody(
-                  items: items,
-                  summary: summary,
-                  togglingProductIds: togglingProductIds,
-                  selectedFilter: _selectedFilter,
-                  sortOption: _sortOption,
-                  facet: _facet,
-                  errorMessage: errorMessage,
-                  onRetry: () =>
-                      ref.read(wishlistViewModelProvider.notifier).load(),
-                  onFacetSelected: (value) => setState(() => _facet = value),
-                  onFilterSelected: (f) => setState(() {
-                    _selectedFilter = f;
-                    _facet = null;
-                    if (f == WishlistFilterOption.rti) {
-                      _sortOption = WishlistSortOption.rti;
-                    }
-                    if (f == WishlistFilterOption.lowestPrice) {
-                      _sortOption = WishlistSortOption.priceLow;
-                    }
-                  }),
-                  onSortChanged: (s) => setState(() => _sortOption = s),
-                  onRemove: _removeItem,
+              sliver: switch (wishlistState) {
+                WishlistLoading() || WishlistInitial() =>
+                  const SliverToBoxAdapter(child: _WishlistGridSkeleton()),
+                WishlistFailure(:final failure) => SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: 320,
+                    child: AppErrorView(
+                      failure: failure,
+                      onRetry: () =>
+                          ref.read(wishlistViewModelProvider.notifier).load(),
+                    ),
+                  ),
                 ),
-            },
-          ),
+                WishlistEmpty() => SliverToBoxAdapter(
+                  child: _WishlistEmptyBody(
+                    onGoHome: () => context.go(RoutePaths.home),
+                  ),
+                ),
+                WishlistSuccess(
+                  :final items,
+                  :final summary,
+                  :final togglingProductIds,
+                  :final errorMessage,
+                ) =>
+                  _WishlistBody(
+                    items: items,
+                    summary: summary,
+                    togglingProductIds: togglingProductIds,
+                    selectedFilter: _selectedFilter,
+                    sortOption: _sortOption,
+                    facet: _facet,
+                    errorMessage: errorMessage,
+                    onRetry: () =>
+                        ref.read(wishlistViewModelProvider.notifier).load(),
+                    onFacetSelected: (value) => setState(() => _facet = value),
+                    onFilterSelected: (f) => setState(() {
+                      _selectedFilter = f;
+                      _facet = null;
+                      if (f == WishlistFilterOption.rti) {
+                        _sortOption = WishlistSortOption.rti;
+                      }
+                      if (f == WishlistFilterOption.lowestPrice) {
+                        _sortOption = WishlistSortOption.priceLow;
+                      }
+                    }),
+                    onSortChanged: (s) => setState(() => _sortOption = s),
+                    onRemove: _removeItem,
+                  ),
+              },
+            );
+          },
         ),
       ],
     );
@@ -252,70 +260,85 @@ class _WishlistBody extends StatelessWidget {
     final displayItems = _filtered;
     final isMobile = context.isMobile;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _WishlistPageHeader(totalCount: items.length),
-        if (errorMessage != null) ...[
-          Text(errorMessage!, style: const TextStyle(color: AppColors.error)),
-          TextButton(
-            onPressed: togglingProductIds.isEmpty ? onRetry : null,
-            child: Text(AppLocalizations.of(context).onboardingReload),
-          ),
-        ],
-        const SizedBox(height: AppSpacing.md),
-        if (!isMobile)
-          WishlistSummaryCard(summary: summary, totalCount: items.length),
-        if (!isMobile) const SizedBox(height: AppSpacing.md),
-        WishlistFilterBar(
-          items: items,
-          selectedFilter: selectedFilter,
-          sortOption: sortOption,
-          onFilterSelected: onFilterSelected,
-          onSortChanged: onSortChanged,
-        ),
-        if (selectedFilter == WishlistFilterOption.brand ||
-            selectedFilter == WishlistFilterOption.category)
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ChoiceChip(
-                label: Text(AppLocalizations.of(context).wishlistFilterAll),
-                selected: facet == null,
-                onSelected: (_) => onFacetSelected(null),
-              ),
-              for (final value in {
-                for (final item in items)
-                  selectedFilter == WishlistFilterOption.brand
-                      ? _platform(item)
-                      : _category(item),
-              })
-                ChoiceChip(
-                  label: Text(switch (value) {
-                    '미분류' => AppLocalizations.of(context).wishlistUncategorized,
-                    '쇼핑몰 정보 없음' => AppLocalizations.of(
-                      context,
-                    ).wishlistShopUnknown,
-                    _ => value,
-                  }),
-                  selected: facet == value,
-                  onSelected: (_) => onFacetSelected(value),
+              _WishlistPageHeader(totalCount: items.length),
+              if (errorMessage != null) ...[
+                Text(
+                  errorMessage!,
+                  style: const TextStyle(color: AppColors.error),
                 ),
+                TextButton(
+                  onPressed: togglingProductIds.isEmpty ? onRetry : null,
+                  child: Text(AppLocalizations.of(context).onboardingReload),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.md),
+              if (!isMobile)
+                WishlistSummaryCard(summary: summary, totalCount: items.length),
+              if (!isMobile) const SizedBox(height: AppSpacing.md),
+              WishlistFilterBar(
+                items: items,
+                selectedFilter: selectedFilter,
+                sortOption: sortOption,
+                onFilterSelected: onFilterSelected,
+                onSortChanged: onSortChanged,
+              ),
+              if (selectedFilter == WishlistFilterOption.brand ||
+                  selectedFilter == WishlistFilterOption.category)
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: Text(
+                        AppLocalizations.of(context).wishlistFilterAll,
+                      ),
+                      selected: facet == null,
+                      onSelected: (_) => onFacetSelected(null),
+                    ),
+                    for (final value in {
+                      for (final item in items)
+                        selectedFilter == WishlistFilterOption.brand
+                            ? _platform(item)
+                            : _category(item),
+                    })
+                      ChoiceChip(
+                        label: Text(switch (value) {
+                          '미분류' => AppLocalizations.of(
+                            context,
+                          ).wishlistUncategorized,
+                          '쇼핑몰 정보 없음' => AppLocalizations.of(
+                            context,
+                          ).wishlistShopUnknown,
+                          _ => value,
+                        }),
+                        selected: facet == value,
+                        onSelected: (_) => onFacetSelected(value),
+                      ),
+                  ],
+                ),
+              const SizedBox(height: AppSpacing.md),
+              if (isMobile)
+                WishlistSummaryCard(summary: summary, totalCount: items.length),
+              if (isMobile) const SizedBox(height: AppSpacing.md),
             ],
           ),
-        const SizedBox(height: AppSpacing.md),
-        if (isMobile)
-          WishlistSummaryCard(summary: summary, totalCount: items.length),
-        if (isMobile) const SizedBox(height: AppSpacing.md),
+        ),
         if (displayItems.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxxl),
-            child: Center(
-              child: Text(
-                AppLocalizations.of(context).wishlistFilteredEmpty,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxxl),
+              child: Center(
+                child: Text(
+                  AppLocalizations.of(context).wishlistFilteredEmpty,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
             ),
@@ -344,18 +367,46 @@ class _WishlistGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return ProductCardRows(
-          columns: _wishlistColumns(constraints.maxWidth),
+    final indicesById = {
+      for (final (index, item) in items.indexed) item.productId: index,
+    };
+    return SliverWidthBuilder(
+      builder: (context, width) {
+        const textSize = 14.0;
+        final scaledTextSize = MediaQuery.textScalerOf(context).scale(textSize);
+        final textScale = scaledTextSize / textSize;
+        final columns = _wishlistColumns(width, textScale);
+        final cardWidth = (width - (columns - 1) * AppSpacing.sm) / columns;
+        // Reserve space for the image, card details and actions up front so
+        // the scroll viewport can locate rows without laying out preceding cards.
+        final detailsLines = cardWidth < 190 * textScale ? 8 : 7;
+        const detailsPaddingAndActions = 84;
+        final detailsHeight =
+            detailsPaddingAndActions + detailsLines * scaledTextSize * 1.25;
+        return SliverGrid.builder(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            crossAxisSpacing: AppSpacing.sm,
+            mainAxisSpacing: AppSpacing.sm,
+            mainAxisExtent:
+                cardWidth / productCardImageAspectRatio + detailsHeight,
+          ),
           itemCount: items.length,
+          findChildIndexCallback: (key) =>
+              key is ValueKey<int> ? indicesById[key.value] : null,
           itemBuilder: (context, index) {
             final item = items[index];
-            return WishlistProductCard(
+            return Align(
               key: ValueKey(item.productId),
-              item: item,
-              isToggling: togglingProductIds.contains(item.productId),
-              onRemove: () => onRemove(item.productId),
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: double.infinity,
+                child: WishlistProductCard(
+                  item: item,
+                  isToggling: togglingProductIds.contains(item.productId),
+                  onRemove: () => onRemove(item.productId),
+                ),
+              ),
             );
           },
         );
@@ -364,13 +415,19 @@ class _WishlistGrid extends StatelessWidget {
   }
 }
 
-int _wishlistColumns(double width) => switch (width) {
-  >= 1300 => 6,
-  >= 1000 => 5,
-  >= 780 => 4,
-  >= 560 => 3,
-  _ => 2,
-};
+int _wishlistColumns(double width, double textScale) {
+  final preferredColumns = switch (width) {
+    >= 1300 => 6,
+    >= 1000 => 5,
+    >= 780 => 4,
+    >= 560 => 3,
+    _ => 2,
+  };
+  final minCardWidth = 156 * textScale.clamp(1, double.infinity);
+  final columnsThatFit =
+      ((width + AppSpacing.sm) / (minCardWidth + AppSpacing.sm)).floor();
+  return columnsThatFit.clamp(1, preferredColumns);
+}
 
 class _WishlistPageHeader extends StatelessWidget {
   const _WishlistPageHeader({required this.totalCount});
@@ -439,7 +496,10 @@ class _WishlistGridSkeleton extends StatelessWidget {
     return LoadingSkeleton(
       child: LayoutBuilder(
         builder: (context, constraints) => ProductCardRows(
-          columns: _wishlistColumns(constraints.maxWidth),
+          columns: _wishlistColumns(
+            constraints.maxWidth,
+            MediaQuery.textScalerOf(context).scale(14) / 14,
+          ),
           itemCount: 6,
           itemBuilder: (context, _) => const _WishlistCardSkeleton(),
         ),
