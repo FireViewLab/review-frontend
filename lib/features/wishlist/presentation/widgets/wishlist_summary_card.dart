@@ -43,19 +43,29 @@ class WishlistSummaryCard extends StatelessWidget {
                   color: AppColors.textSecondary,
                 ),
                 const SizedBox(width: AppSpacing.xxs),
-                Text(
-                  AppLocalizations.of(context).wishlistSummaryTitle,
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w700,
+                Expanded(
+                  child: Text(
+                    AppLocalizations.of(context).wishlistSummaryTitle,
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
-                const Spacer(),
-                Text(
-                  AppLocalizations.of(context).wishlistSummaryTotal(totalCount),
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: AppColors.textTertiary,
-                    fontWeight: FontWeight.w700,
+                const SizedBox(width: AppSpacing.xs),
+                Flexible(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Text(
+                      AppLocalizations.of(
+                        context,
+                      ).wishlistSummaryTotal(totalCount),
+                      textAlign: TextAlign.end,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AppColors.textTertiary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
                 ),
               ],

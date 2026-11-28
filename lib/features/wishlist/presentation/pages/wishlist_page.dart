@@ -19,9 +19,9 @@ import 'package:re_view_front/features/wishlist/presentation/widgets/wishlist_pr
 import 'package:re_view_front/features/wishlist/presentation/widgets/wishlist_summary_card.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/extensions/context_extensions.dart';
-import 'package:re_view_front/shared/widgets/sliver_width_builder.dart';
 import 'package:re_view_front/shared/widgets/error_view.dart';
 import 'package:re_view_front/shared/widgets/shimmer_box.dart';
+import 'package:re_view_front/shared/widgets/sliver_width_builder.dart';
 
 class WishlistPage extends ConsumerStatefulWidget {
   const WishlistPage({super.key});
@@ -372,13 +372,17 @@ class _WishlistGrid extends StatelessWidget {
     };
     return SliverWidthBuilder(
       builder: (context, width) {
-        final columns = _wishlistColumns(width);
+        const textSize = 14.0;
+        final scaledTextSize = MediaQuery.textScalerOf(context).scale(textSize);
+        final textScale = scaledTextSize / textSize;
+        final columns = _wishlistColumns(width, textScale);
         final cardWidth = (width - (columns - 1) * AppSpacing.sm) / columns;
-        final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
         // Reserve space for the image, card details and actions up front so
         // the scroll viewport can locate rows without laying out preceding cards.
+        final detailsLines = cardWidth < 190 * textScale ? 8 : 7;
+        const detailsPaddingAndActions = 84;
         final detailsHeight =
-            84 + (cardWidth < 190 * textScale ? 140 : 122.5) * textScale;
+            detailsPaddingAndActions + detailsLines * scaledTextSize * 1.25;
         return SliverGrid.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: columns,
@@ -411,13 +415,19 @@ class _WishlistGrid extends StatelessWidget {
   }
 }
 
-int _wishlistColumns(double width) => switch (width) {
-  >= 1300 => 6,
-  >= 1000 => 5,
-  >= 780 => 4,
-  >= 560 => 3,
-  _ => 2,
-};
+int _wishlistColumns(double width, double textScale) {
+  final preferredColumns = switch (width) {
+    >= 1300 => 6,
+    >= 1000 => 5,
+    >= 780 => 4,
+    >= 560 => 3,
+    _ => 2,
+  };
+  final minCardWidth = 156 * textScale.clamp(1, double.infinity);
+  final columnsThatFit =
+      ((width + AppSpacing.sm) / (minCardWidth + AppSpacing.sm)).floor();
+  return columnsThatFit.clamp(1, preferredColumns);
+}
 
 class _WishlistPageHeader extends StatelessWidget {
   const _WishlistPageHeader({required this.totalCount});
@@ -486,7 +496,10 @@ class _WishlistGridSkeleton extends StatelessWidget {
     return LoadingSkeleton(
       child: LayoutBuilder(
         builder: (context, constraints) => ProductCardRows(
-          columns: _wishlistColumns(constraints.maxWidth),
+          columns: _wishlistColumns(
+            constraints.maxWidth,
+            MediaQuery.textScalerOf(context).scale(14) / 14,
+          ),
           itemCount: 6,
           itemBuilder: (context, _) => const _WishlistCardSkeleton(),
         ),
