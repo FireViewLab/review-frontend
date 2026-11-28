@@ -1,6 +1,7 @@
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart' show setEquals;
+import 'package:re_view_front/core/analysis/analysis_score_order.dart';
 import 'package:re_view_front/features/category/domain/entities/product_category_resolver.dart';
 import 'package:re_view_front/features/search/domain/entities/search_result_product.dart';
 import 'package:re_view_front/features/search/presentation/models/search_filter_options.dart';
@@ -142,32 +143,18 @@ class SearchProductDerivation {
     );
   }
 
-  /// 정책 지수(v2)와 RTI(v0.5)는 척도가 달라 서로 비교하지 않는다.
-  /// v2 그룹, v0.5 그룹, 점수 없음 순으로 두고 같은 그룹 안에서만 점수로 정렬한다.
-  static int _compareAnalysisScore(
-    SearchResultProduct a,
-    SearchResultProduct b,
-  ) {
-    int group(SearchResultProduct product) {
-      final display = product.analysisDisplay;
-      if (display.score == null) return 2;
-      return display.isV2 ? 0 : 1;
-    }
-
-    final byGroup = group(a).compareTo(group(b));
-    if (byGroup != 0) return byGroup;
-    return (b.analysisDisplay.score ?? -1).compareTo(
-      a.analysisDisplay.score ?? -1,
-    );
-  }
-
   List<SearchResultProduct> _sort(
     List<SearchResultProduct> products,
     SearchSortOption sortOption,
   ) {
+    if (sortOption == SearchSortOption.rti) {
+      return UnmodifiableListView(
+        sortByAnalysisScore(products, (product) => product.analysisDisplay),
+      );
+    }
+
     final Comparator<SearchResultProduct>? compare = switch (sortOption) {
-      SearchSortOption.accuracy => null,
-      SearchSortOption.rti => _compareAnalysisScore,
+      SearchSortOption.accuracy || SearchSortOption.rti => null,
       SearchSortOption.reviewCount || SearchSortOption.sales =>
         (a, b) => (b.reviewCount ?? -1).compareTo(a.reviewCount ?? -1),
       SearchSortOption.priceLow => (a, b) => _comparePrice(a.price, b.price),
