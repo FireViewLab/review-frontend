@@ -344,12 +344,10 @@ class _WishlistBody extends StatelessWidget {
             ),
           )
         else
-          SliverToBoxAdapter(
-            child: _WishlistGrid(
-              items: displayItems,
-              togglingProductIds: togglingProductIds,
-              onRemove: onRemove,
-            ),
+          _WishlistGrid(
+            items: displayItems,
+            togglingProductIds: togglingProductIds,
+            onRemove: onRemove,
           ),
       ],
     );
@@ -369,18 +367,42 @@ class _WishlistGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return ProductCardRows(
-          columns: _wishlistColumns(constraints.maxWidth),
+    final indicesById = {
+      for (final (index, item) in items.indexed) item.productId: index,
+    };
+    return SliverWidthBuilder(
+      builder: (context, width) {
+        final columns = _wishlistColumns(width);
+        final cardWidth = (width - (columns - 1) * AppSpacing.sm) / columns;
+        final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+        // Reserve space for the image, card details and actions up front so
+        // the scroll viewport can locate rows without laying out preceding cards.
+        final detailsHeight =
+            84 + (cardWidth < 190 * textScale ? 140 : 122.5) * textScale;
+        return SliverGrid.builder(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: columns,
+            crossAxisSpacing: AppSpacing.sm,
+            mainAxisSpacing: AppSpacing.sm,
+            mainAxisExtent:
+                cardWidth / productCardImageAspectRatio + detailsHeight,
+          ),
           itemCount: items.length,
+          findChildIndexCallback: (key) =>
+              key is ValueKey<int> ? indicesById[key.value] : null,
           itemBuilder: (context, index) {
             final item = items[index];
-            return WishlistProductCard(
+            return Align(
               key: ValueKey(item.productId),
-              item: item,
-              isToggling: togglingProductIds.contains(item.productId),
-              onRemove: () => onRemove(item.productId),
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: double.infinity,
+                child: WishlistProductCard(
+                  item: item,
+                  isToggling: togglingProductIds.contains(item.productId),
+                  onRemove: () => onRemove(item.productId),
+                ),
+              ),
             );
           },
         );
