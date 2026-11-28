@@ -10,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/router/route_paths.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/core/analysis/analysis_score_order.dart';
 import 'package:re_view_front/features/wishlist/domain/entities/wishlist_item.dart';
 import 'package:re_view_front/features/wishlist/domain/entities/wishlist_summary.dart';
 import 'package:re_view_front/features/wishlist/presentation/providers/wishlist_providers.dart';
@@ -212,15 +213,9 @@ class _WishlistBody extends StatelessWidget {
 
   List<WishlistItem> get _filtered {
     var result = switch (selectedFilter) {
-      WishlistFilterOption.all => [...items],
+      WishlistFilterOption.all || WishlistFilterOption.rti => [...items],
       WishlistFilterOption.priceDrop =>
         items.where((i) => i.isPriceDrop).toList(),
-      WishlistFilterOption.rti =>
-        [...items]..sort(
-          (a, b) => (b.analysisDisplay.score ?? -1).compareTo(
-            a.analysisDisplay.score ?? -1,
-          ),
-        ),
       WishlistFilterOption.lowestPrice => [
         ...items,
       ]..sort((a, b) => _comparePrice(a, b)),
@@ -229,6 +224,11 @@ class _WishlistBody extends StatelessWidget {
       WishlistFilterOption.category =>
         items.where((i) => facet == null || _category(i) == facet).toList(),
     };
+
+    if (selectedFilter == WishlistFilterOption.rti &&
+        sortOption != WishlistSortOption.rti) {
+      result = sortByAnalysisScore(result, (item) => item.analysisDisplay);
+    }
 
     switch (sortOption) {
       case WishlistSortOption.recent:
@@ -241,11 +241,7 @@ class _WishlistBody extends StatelessWidget {
       case WishlistSortOption.priceHigh:
         result.sort((a, b) => _comparePrice(a, b, descending: true));
       case WishlistSortOption.rti:
-        result.sort(
-          (a, b) => (b.analysisDisplay.score ?? -1).compareTo(
-            a.analysisDisplay.score ?? -1,
-          ),
-        );
+        return sortByAnalysisScore(result, (item) => item.analysisDisplay);
       case WishlistSortOption.reviewCount:
         result.sort(
           (a, b) => (b.reviewCount ?? -1).compareTo(a.reviewCount ?? -1),
