@@ -211,13 +211,11 @@ class ChatViewModel extends Notifier<ChatState> {
         state.isLoadingSessions) {
       return;
     }
-    if (ref.read(chatHistoryOwnerProvider).hasError) {
-      ref.invalidate(chatHistoryOwnerProvider);
-    }
     state = state.copyWith(
       isHistoryOpen: true,
       sessions: [],
       sessionsPage: 0,
+      clearFailedSessionsPage: true,
       isLastSessionPage: true,
       clearHistoryError: true,
     );
@@ -232,7 +230,7 @@ class ChatViewModel extends Notifier<ChatState> {
         !ref.read(isLoggedInProvider)) {
       return;
     }
-    await _loadSessions(state.sessionsPage + 1);
+    await _loadSessions(state.failedSessionsPage ?? state.sessionsPage + 1);
   }
 
   Future<void> _loadSessions(int page) async {
@@ -248,6 +246,9 @@ class ChatViewModel extends Notifier<ChatState> {
     }
     final Set<int> hidden;
     try {
+      if (ref.read(chatHistoryOwnerProvider).hasError) {
+        ref.invalidate(chatHistoryOwnerProvider);
+      }
       final owner = await ref.read(chatHistoryOwnerProvider.future);
       hidden = owner == null
           ? {}
@@ -256,10 +257,7 @@ class ChatViewModel extends Notifier<ChatState> {
       if (ref.mounted &&
           request == _historyRequest &&
           generation == _generation) {
-        state = state.copyWith(
-          isLoadingSessions: false,
-          historyError: 'History storage unavailable',
-        );
+        _failSessionsPage(page, 'History storage unavailable');
       }
       return;
     }
@@ -280,20 +278,27 @@ class ChatViewModel extends Notifier<ChatState> {
               if (!hidden.contains(session.id) && seen.add(session.id)) session,
           ],
           sessionsPage: loaded.page,
+          clearFailedSessionsPage: true,
           isLastSessionPage: loaded.isLast,
           isLoadingSessions: false,
         );
       },
-      failure: (failure) => state = state.copyWith(
-        isLoadingSessions: false,
-        historyError: failure.message,
-      ),
+      failure: (failure) => _failSessionsPage(page, failure.message),
     );
     if (state.sessions.isEmpty &&
         !state.isLastSessionPage &&
-        state.historyError == null) {
+        state.historyError == null &&
+        state.failedSessionsPage == null) {
       await _loadSessions(state.sessionsPage + 1);
     }
+  }
+
+  void _failSessionsPage(int page, String message) {
+    state = state.copyWith(
+      isLoadingSessions: false,
+      historyError: page == 0 ? message : null,
+      failedSessionsPage: page > 0 ? page : null,
+    );
   }
 
   bool _isHiding = false;
@@ -341,6 +346,7 @@ class ChatViewModel extends Notifier<ChatState> {
             .where((session) => !all.contains(session.id))
             .toList(),
         isLastSessionPage: ids == null ? true : null,
+        clearFailedSessionsPage: ids == null,
       );
       return true;
     } catch (_) {
@@ -355,6 +361,7 @@ class ChatViewModel extends Notifier<ChatState> {
     if (state.isLoadingMessages) ++_generation;
     state = state.copyWith(
       isHistoryOpen: false,
+      clearFailedSessionsPage: true,
       isLoadingSessions: false,
       isLoadingMessages: false,
       clearHistoryError: true,

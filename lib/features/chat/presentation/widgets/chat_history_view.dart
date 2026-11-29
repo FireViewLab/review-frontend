@@ -72,7 +72,13 @@ class ChatHistoryView extends StatelessWidget {
     final groups = ChatHistoryGroup.fromSessions(state.sessions);
     final loading =
         state.isLoadingMessages ||
-        (state.isLoadingSessions && state.sessions.isEmpty);
+        (state.isLoadingSessions &&
+            state.sessions.isEmpty &&
+            state.isLastSessionPage);
+    final showList =
+        groups.isNotEmpty ||
+        state.failedSessionsPage != null ||
+        (state.isLoadingSessions && !state.isLastSessionPage);
     return Column(
       children: [
         Padding(
@@ -132,7 +138,7 @@ class ChatHistoryView extends StatelessWidget {
                     ],
                   ),
                 )
-              : state.sessions.isEmpty
+              : !showList
               ? state.historyError == null
                     ? EmptyStateView(
                         title: l10n.chatHistoryEmpty,
@@ -149,18 +155,7 @@ class ChatHistoryView extends StatelessWidget {
                   itemCount: groups.length + 1,
                   itemBuilder: (context, index) {
                     if (index == groups.length) {
-                      if (state.isLastSessionPage) {
-                        return const SizedBox.shrink();
-                      }
-                      return Padding(
-                        padding: const EdgeInsets.all(AppSpacing.sm),
-                        child: state.isLoadingSessions
-                            ? const Center(child: CircularProgressIndicator())
-                            : TextButton(
-                                onPressed: onLoadMore,
-                                child: Text(l10n.chatHistoryLoadMore),
-                              ),
-                      );
+                      return _buildFooter(l10n);
                     }
                     final group = groups[index];
                     return _ProductConversations(
@@ -173,6 +168,32 @@ class ChatHistoryView extends StatelessWidget {
                 ),
         ),
       ],
+    );
+  }
+
+  Widget _buildFooter(AppLocalizations l10n) {
+    if (state.isLastSessionPage) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.sm),
+      child: state.isLoadingSessions
+          ? const Center(child: CircularProgressIndicator())
+          : state.failedSessionsPage != null
+          ? Column(
+              children: [
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    l10n.chatHistoryLoadMoreError,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                TextButton(onPressed: onLoadMore, child: Text(l10n.chatRetry)),
+              ],
+            )
+          : TextButton(
+              onPressed: onLoadMore,
+              child: Text(l10n.chatHistoryLoadMore),
+            ),
     );
   }
 }

@@ -227,6 +227,7 @@
   "chatHistoryLoading": "Loading previous conversations.",
   "chatHistoryEmpty": "No previous conversations.",
   "chatHistoryLoadError": "Could not load previous conversations. Please try again.",
+  "chatHistoryLoadMoreError": "Could not load more conversations.",
   "chatHistoryLoadMore": "Load more",
   "chatHistoryUntitled": "Untitled conversation",
   "adminUsersSubtitle": "View registered users, newest first.",

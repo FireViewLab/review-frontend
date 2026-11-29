@@ -669,6 +669,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatHistoryLoadError => '이전 대화를 불러오지 못했습니다. 다시 시도해 주세요.';
 
   @override
+  String get chatHistoryLoadMoreError => '이전 대화를 더 불러오지 못했습니다.';
+
+  @override
   String get chatHistoryLoadMore => '더 불러오기';
 
   @override

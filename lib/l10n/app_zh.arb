@@ -213,6 +213,7 @@
   "chatHistoryLoading": "正在加载历史对话。",
   "chatHistoryEmpty": "暂无历史对话。",
   "chatHistoryLoadError": "无法加载历史对话，请重试。",
+  "chatHistoryLoadMoreError": "无法加载更多历史对话。",
   "chatHistoryLoadMore": "加载更多",
   "chatHistoryUntitled": "无标题对话",
   "adminUsersSubtitle": "按注册时间从新到旧查看用户。",

@@ -18,6 +18,7 @@ class ChatState {
     this.isHistoryOpen = false,
     this.sessions = const [],
     this.sessionsPage = 0,
+    this.failedSessionsPage,
     this.isLastSessionPage = true,
     this.isLoadingSessions = false,
     this.isLoadingMessages = false,
@@ -54,6 +55,7 @@ class ChatState {
   final bool isHistoryOpen;
   final List<ChatSession> sessions;
   final int sessionsPage;
+  final int? failedSessionsPage;
   final bool isLastSessionPage;
   final bool isLoadingSessions;
   final bool isLoadingMessages;
@@ -112,6 +114,8 @@ class ChatState {
     bool? isHistoryOpen,
     List<ChatSession>? sessions,
     int? sessionsPage,
+    int? failedSessionsPage,
+    bool clearFailedSessionsPage = false,
     bool? isLastSessionPage,
     bool? isLoadingSessions,
     bool? isLoadingMessages,
@@ -129,6 +133,9 @@ class ChatState {
       isHistoryOpen: isHistoryOpen ?? this.isHistoryOpen,
       sessions: sessions ?? this.sessions,
       sessionsPage: sessionsPage ?? this.sessionsPage,
+      failedSessionsPage: clearFailedSessionsPage
+          ? null
+          : failedSessionsPage ?? this.failedSessionsPage,
       isLastSessionPage: isLastSessionPage ?? this.isLastSessionPage,
       isLoadingSessions: isLoadingSessions ?? this.isLoadingSessions,
       isLoadingMessages: isLoadingMessages ?? this.isLoadingMessages,

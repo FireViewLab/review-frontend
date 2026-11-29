@@ -605,6 +605,7 @@
   "chatHistoryLoading": "이전 대화를 불러오는 중입니다.",
   "chatHistoryEmpty": "이전 대화가 없습니다.",
   "chatHistoryLoadError": "이전 대화를 불러오지 못했습니다. 다시 시도해 주세요.",
+  "chatHistoryLoadMoreError": "이전 대화를 더 불러오지 못했습니다.",
   "chatHistoryLoadMore": "더 불러오기",
   "chatHistoryUntitled": "제목 없는 대화",
   "adminUsersSubtitle": "가입한 사용자를 최신 가입순으로 확인하세요.",

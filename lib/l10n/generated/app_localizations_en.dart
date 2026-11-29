@@ -695,6 +695,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not load previous conversations. Please try again.';
 
   @override
+  String get chatHistoryLoadMoreError => 'Could not load more conversations.';
+
+  @override
   String get chatHistoryLoadMore => 'Load more';
 
   @override

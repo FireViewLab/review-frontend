@@ -1374,6 +1374,12 @@ abstract class AppLocalizations {
   /// **'이전 대화를 불러오지 못했습니다. 다시 시도해 주세요.'**
   String get chatHistoryLoadError;
 
+  /// No description provided for @chatHistoryLoadMoreError.
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 대화를 더 불러오지 못했습니다.'**
+  String get chatHistoryLoadMoreError;
+
   /// No description provided for @chatHistoryLoadMore.
   ///
   /// In ko, this message translates to:

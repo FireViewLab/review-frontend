@@ -667,6 +667,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatHistoryLoadError => '无法加载历史对话，请重试。';
 
   @override
+  String get chatHistoryLoadMoreError => '无法加载更多历史对话。';
+
+  @override
   String get chatHistoryLoadMore => '加载更多';
 
   @override
