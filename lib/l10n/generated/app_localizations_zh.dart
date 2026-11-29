@@ -3633,6 +3633,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get detailTrendData => '按日期查看分析数据';
+
+  @override
+  String detailTrendRiskyRatioValue(String ratio) {
+    return '风险评价比例：$ratio';
+  }
+
+  @override
   String get detailAverageRti => '平均 RTI';
 
   @override

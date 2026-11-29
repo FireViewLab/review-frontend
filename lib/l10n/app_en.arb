@@ -1162,6 +1162,8 @@
   "detailTrendPending": "Risk trends are available after AI analysis is complete",
   "detailTrendEmptyPeriod": "No analysis data for the selected period.",
   "detailTrendSingleScore": "Average RTI: {score}",
+  "detailTrendData": "Trend data by date",
+  "detailTrendRiskyRatioValue": "Risky review ratio: {ratio}",
   "detailAverageRti": "Average RTI",
   "detailRiskyReviewRatio": "Risky review ratio",
   "detailToday": "Today",

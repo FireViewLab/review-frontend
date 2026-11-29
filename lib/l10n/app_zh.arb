@@ -1148,6 +1148,8 @@
   "detailTrendPending": "AI 分析完成后可查看风险趋势",
   "detailTrendEmptyPeriod": "所选时段内暂无分析数据。",
   "detailTrendSingleScore": "平均 RTI：{score} 分",
+  "detailTrendData": "按日期查看分析数据",
+  "detailTrendRiskyRatioValue": "风险评价比例：{ratio}",
   "detailAverageRti": "平均 RTI",
   "detailRiskyReviewRatio": "风险评价比例",
   "detailToday": "今天",

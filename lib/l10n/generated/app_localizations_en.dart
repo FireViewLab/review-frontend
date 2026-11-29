@@ -3846,6 +3846,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get detailTrendData => 'Trend data by date';
+
+  @override
+  String detailTrendRiskyRatioValue(String ratio) {
+    return 'Risky review ratio: $ratio';
+  }
+
+  @override
   String get detailAverageRti => 'Average RTI';
 
   @override

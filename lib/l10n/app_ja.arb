@@ -1148,6 +1148,8 @@
   "detailTrendPending": "AI分析の完了後にリスクの推移を確認できます",
   "detailTrendEmptyPeriod": "選択した期間に分析データはありません。",
   "detailTrendSingleScore": "平均RTI {score}点",
+  "detailTrendData": "日付別の分析データ",
+  "detailTrendRiskyRatioValue": "危険なレビューの割合：{ratio}",
   "detailAverageRti": "平均RTI",
   "detailRiskyReviewRatio": "危険なレビューの割合",
   "detailToday": "今日",

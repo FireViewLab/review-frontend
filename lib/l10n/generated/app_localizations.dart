@@ -6978,6 +6978,18 @@ abstract class AppLocalizations {
   /// **'평균 RTI {score}점'**
   String detailTrendSingleScore(double score);
 
+  /// No description provided for @detailTrendData.
+  ///
+  /// In ko, this message translates to:
+  /// **'날짜별 분석 값'**
+  String get detailTrendData;
+
+  /// No description provided for @detailTrendRiskyRatioValue.
+  ///
+  /// In ko, this message translates to:
+  /// **'위험 리뷰 비율 {ratio}'**
+  String detailTrendRiskyRatioValue(String ratio);
+
   /// No description provided for @detailAverageRti.
   ///
   /// In ko, this message translates to:
