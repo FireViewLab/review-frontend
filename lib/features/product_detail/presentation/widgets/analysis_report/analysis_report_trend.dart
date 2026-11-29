@@ -2,7 +2,7 @@ import 'package:re_view_front/l10n/generated/app_localizations.dart';
 // ignore_for_file: use_key_in_widget_constructors
 
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart' show DateFormat;
+import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:shimmer/shimmer.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
@@ -58,82 +58,67 @@ class AnalysisReportTrendSectionState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacing.md,
+              runSpacing: AppSpacing.sm,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppLocalizations.of(context).detailTrend,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w900,
-                        ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.detailTrend,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w900,
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        AppLocalizations.of(context).detailTrendDescription,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.textSecondary,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                // Period tabs
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceMuted,
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(2),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [7, 30, 90].map((d) {
-                        final selected = _selectedDays == d;
-                        return GestureDetector(
-                          onTap: () => setState(() => _selectedDays = d),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 150),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.xs,
-                              vertical: AppSpacing.xxs,
-                            ),
-                            decoration: BoxDecoration(
-                              color: selected
-                                  ? AppColors.surface
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(AppRadius.xs),
-                              boxShadow: selected
-                                  ? [
-                                      const BoxShadow(
-                                        color: AppColors.shadow,
-                                        blurRadius: 4,
-                                      ),
-                                    ]
-                                  : null,
-                            ),
-                            child: Text(
-                              AppLocalizations.of(context).adminPeriodDays(d),
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(
-                                    color: selected
-                                        ? AppColors.textPrimary
-                                        : AppColors.textTertiary,
-                                    fontWeight: selected
-                                        ? FontWeight.w800
-                                        : FontWeight.w500,
-                                    fontSize: 11,
-                                  ),
-                            ),
-                          ),
-                        );
-                      }).toList(),
                     ),
-                  ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.detailTrendDescription,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AppColors.textSecondary,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+                Wrap(
+                  spacing: AppSpacing.xxs,
+                  runSpacing: AppSpacing.xxs,
+                  children: [
+                    for (final days in const [7, 30, 90])
+                      ChoiceChip(
+                        label: Text(l10n.adminPeriodDays(days)),
+                        selected: _selectedDays == days,
+                        onSelected: (selected) {
+                          if (selected) setState(() => _selectedDays = days);
+                        },
+                        showCheckmark: false,
+                        backgroundColor: AppColors.surfaceMuted,
+                        selectedColor: AppColors.primary,
+                        labelStyle: Theme.of(context).textTheme.labelSmall
+                            ?.copyWith(
+                              color: _selectedDays == days
+                                  ? AppColors.onPrimary
+                                  : AppColors.textPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                        side: WidgetStateBorderSide.resolveWith(
+                          (states) => states.contains(WidgetState.focused)
+                              ? const BorderSide(
+                                  color: AppColors.primaryDark,
+                                  width: 2,
+                                )
+                              : BorderSide(
+                                  color: _selectedDays == days
+                                      ? AppColors.primary
+                                      : AppColors.borderStrong,
+                                ),
+                        ),
+                      ),
+                  ],
                 ),
               ],
             ),
@@ -190,19 +175,22 @@ class AnalysisReportTrendSectionState
                 child: AnalysisReportTrendChart(points: points, today: now),
               ),
               const SizedBox(height: AppSpacing.sm),
-              Row(
+              Wrap(
+                spacing: AppSpacing.md,
+                runSpacing: AppSpacing.xs,
                 children: [
                   AnalysisReportLegendDot(
                     color: AppColors.primary,
-                    label: AppLocalizations.of(context).detailAverageRti,
+                    label: l10n.detailAverageRti,
                   ),
-                  const SizedBox(width: AppSpacing.md),
                   AnalysisReportLegendDash(
                     color: const Color(0xFFF97316),
-                    label: AppLocalizations.of(context).detailRiskyReviewRatio,
+                    label: l10n.detailRiskyReviewRatio,
                   ),
                 ],
               ),
+              const SizedBox(height: AppSpacing.sm),
+              _TrendDataDetails(points: points),
             ],
           ],
         ),
@@ -222,7 +210,8 @@ class _SingleTrendObservation extends StatelessWidget {
     final date = DateFormat.yMMMd(
       l10n.localeName,
     ).format(observation.localDate);
-    final score = observation.point.averageRti;
+    final point = observation.point;
+    final ratio = _trendPercentFormat(l10n).format(point.riskyReviewRatio);
 
     return SizedBox(
       width: double.infinity,
@@ -237,11 +226,67 @@ class _SingleTrendObservation extends StatelessWidget {
               children: [
                 const Icon(Icons.circle, size: 8, color: AppColors.primary),
                 const SizedBox(width: AppSpacing.xs),
-                Flexible(child: Text(l10n.detailTrendSingleScore(score))),
+                Flexible(
+                  child: Text(l10n.detailTrendSingleScore(point.averageRti)),
+                ),
               ],
+            ),
+            Text(
+              l10n.detailTrendRiskyRatioValue(ratio),
+              textAlign: TextAlign.center,
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+NumberFormat _trendPercentFormat(AppLocalizations l10n) =>
+    NumberFormat.percentPattern(l10n.localeName)..maximumFractionDigits = 1;
+
+class _TrendDataDetails extends StatelessWidget {
+  const _TrendDataDetails({required this.points});
+
+  final List<DatedAnalysisTrendPoint> points;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final dates = DateFormat.yMMMd(l10n.localeName);
+    final percentages = _trendPercentFormat(l10n);
+    final dateStyle = Theme.of(
+      context,
+    ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700);
+
+    return Material(
+      type: MaterialType.transparency,
+      child: ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        title: Text(l10n.detailTrendData),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final observation in points)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+              child: MergeSemantics(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(dates.format(observation.localDate), style: dateStyle),
+                    Text(
+                      l10n.detailTrendSingleScore(observation.point.averageRti),
+                    ),
+                    Text(
+                      l10n.detailTrendRiskyRatioValue(
+                        percentages.format(observation.point.riskyReviewRatio),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -259,11 +304,13 @@ class AnalysisReportLegendDot extends StatelessWidget {
       children: [
         Container(width: 24, height: 3, color: color),
         const SizedBox(width: AppSpacing.xxs),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: AppColors.textSecondary,
-            fontSize: 11,
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: AppColors.textSecondary,
+              fontSize: 11,
+            ),
           ),
         ),
       ],
@@ -294,11 +341,13 @@ class AnalysisReportLegendDash extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.xxs),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: AppColors.textSecondary,
-            fontSize: 11,
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: AppColors.textSecondary,
+              fontSize: 11,
+            ),
           ),
         ),
       ],

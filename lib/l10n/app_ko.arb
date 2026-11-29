@@ -1977,6 +1977,9 @@
       "score": {"type": "double", "format": "decimalPattern"}
     }
   },
+  "detailTrendData": "날짜별 분석 값",
+  "detailTrendRiskyRatioValue": "위험 리뷰 비율 {ratio}",
+  "@detailTrendRiskyRatioValue": {"placeholders": {"ratio": {"type": "String"}}},
   "detailAverageRti": "평균 RTI",
   "detailRiskyReviewRatio": "위험 리뷰 비율",
   "detailToday": "오늘",

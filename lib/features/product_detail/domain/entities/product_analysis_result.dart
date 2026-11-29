@@ -46,4 +46,7 @@ class AnalysisTrendPoint {
   final int safeCount;
   final int warnCount;
   final int dangerCount;
+
+  double get riskyReviewRatio =>
+      reviewCount > 0 ? dangerCount / reviewCount : 0;
 }

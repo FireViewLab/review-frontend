@@ -3688,6 +3688,14 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get detailTrendData => '날짜별 분석 값';
+
+  @override
+  String detailTrendRiskyRatioValue(String ratio) {
+    return '위험 리뷰 비율 $ratio';
+  }
+
+  @override
   String get detailAverageRti => '평균 RTI';
 
   @override

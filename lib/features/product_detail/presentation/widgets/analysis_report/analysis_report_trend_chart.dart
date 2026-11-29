@@ -92,12 +92,10 @@ class AnalysisReportTrendChartPainter extends CustomPainter {
       points.length,
       (i) => pt(i, points[i].point.averageRti),
     );
-    final dangerPts = List.generate(points.length, (i) {
-      final point = points[i].point;
-      final rc = point.reviewCount;
-      final pct = rc > 0 ? point.dangerCount / rc * 100 : 0.0;
-      return pt(i, pct);
-    });
+    final dangerPts = List.generate(
+      points.length,
+      (i) => pt(i, points[i].point.riskyReviewRatio * 100),
+    );
 
     // Draw RTI filled area
     final fillPath = Path()..moveTo(rtiPts.first.dx, chartBottom);

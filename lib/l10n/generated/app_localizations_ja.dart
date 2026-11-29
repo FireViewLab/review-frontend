@@ -3686,6 +3686,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get detailTrendData => '日付別の分析データ';
+
+  @override
+  String detailTrendRiskyRatioValue(String ratio) {
+    return '危険なレビューの割合：$ratio';
+  }
+
+  @override
   String get detailAverageRti => '平均RTI';
 
   @override
