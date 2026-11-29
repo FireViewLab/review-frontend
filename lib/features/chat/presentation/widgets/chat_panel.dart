@@ -35,6 +35,7 @@ class ChatPanel extends ConsumerWidget {
     final isLoggedIn = ref.watch(isLoggedInProvider);
     final state = ref.watch(chatViewModelProvider);
     final vm = ref.read(chatViewModelProvider.notifier);
+    final l10n = AppLocalizations.of(context);
     final radius = fullScreen
         ? BorderRadius.zero
         : const BorderRadius.all(Radius.circular(AppRadius.xl));
@@ -42,7 +43,7 @@ class ChatPanel extends ConsumerWidget {
     return Semantics(
       scopesRoute: true,
       explicitChildNodes: true,
-      label: AppLocalizations.of(context).chatTitle,
+      label: l10n.chatTitle,
       child: CallbackShortcuts(
         bindings: {const SingleActivator(LogicalKeyboardKey.escape): vm.close},
         child: FocusScope(
@@ -83,8 +84,11 @@ class ChatPanel extends ConsumerWidget {
                           onNew: () => vm.startNew(productId: productId),
                           onClose: vm.close,
                           onHistory: isLoggedIn ? vm.showHistory : null,
-                          historyEnabled:
-                              !state.isSending && !state.isLoadingMessages,
+                          historyDisabledReason: state.isHidingAllSessions
+                              ? l10n.chatHistoryDeleteAllProgress
+                              : state.isSending || state.isLoadingMessages
+                              ? l10n.chatHistoryWait
+                              : null,
                         ),
                       ),
                     ),

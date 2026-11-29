@@ -4292,6 +4292,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatHistoryDeleteConfirm => 'この端末の会話一覧から削除しますか？';
 
   @override
+  String get chatHistoryDeleteAllProgress => 'この端末の会話一覧を整理しています…';
+
+  @override
   String get chatHistoryDeleteAllConfirm => 'この端末の会話一覧からすべて削除しますか？';
 
   @override

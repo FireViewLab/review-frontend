@@ -1312,6 +1312,7 @@
   "chatHistoryDelete": "删除对话",
   "chatHistoryDeleteAll": "全部删除",
   "chatHistoryDeleteConfirm": "要从此设备的对话列表中移除此对话吗？",
+  "chatHistoryDeleteAllProgress": "正在清理此设备上的对话列表…",
   "chatHistoryDeleteAllConfirm": "要从此设备的对话列表中移除所有对话吗？",
   "chatHistoryCancel": "取消",
   "chatHistoryDeleteError": "无法删除对话，请重试。",

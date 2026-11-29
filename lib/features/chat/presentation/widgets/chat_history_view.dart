@@ -1,4 +1,7 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:re_view_front/app/router/app_router.dart';
+import 'package:re_view_front/core/providers/core_providers.dart';
 import 'package:intl/intl.dart';
 import 'package:re_view_front/features/chat/presentation/view_models/chat_history_groups.dart';
 import 'package:re_view_front/shared/widgets/empty_state_view.dart';
@@ -31,9 +34,18 @@ class ChatHistoryView extends StatelessWidget {
   final Future<bool> Function() onDeleteAll;
 
   Future<bool> _delete(BuildContext context, ChatSession? session) async {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final auth = container.read(authSessionProvider);
+    final rootContext = container
+        .read(appRouterProvider)
+        .routerDelegate
+        .navigatorKey
+        .currentContext;
+    if (rootContext == null) return false;
     final l10n = AppLocalizations.of(context);
+    // Root dialogs temporarily unmount the chat overlay.
     final confirmed = await showDialog<bool>(
-      context: context,
+      context: rootContext,
       builder: (context) => AlertDialog(
         title: Text(
           session == null ? l10n.chatHistoryDeleteAll : l10n.chatHistoryDelete,
@@ -55,11 +67,18 @@ class ChatHistoryView extends StatelessWidget {
         ],
       ),
     );
-    if (confirmed != true || !context.mounted) return false;
+    if (confirmed != true ||
+        !rootContext.mounted ||
+        container.read(authSessionProvider) != auth) {
+      return false;
+    }
     final deleted = await (session == null ? onDeleteAll() : onDelete(session));
-    if (!deleted && context.mounted) {
+    if (session != null &&
+        !deleted &&
+        rootContext.mounted &&
+        container.read(authSessionProvider) == auth) {
       ScaffoldMessenger.of(
-        context,
+        rootContext,
       ).showSnackBar(SnackBar(content: Text(l10n.chatHistoryDeleteError)));
     }
     return deleted;
@@ -70,6 +89,8 @@ class ChatHistoryView extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final groups = ChatHistoryGroup.fromSessions(state.sessions);
+    final hiding = state.isHidingAllSessions;
+    final loadMore = hiding || state.isLastSessionPage ? null : onLoadMore;
     final loading =
         state.isLoadingMessages ||
         (state.isLoadingSessions &&
@@ -99,30 +120,69 @@ class ChatHistoryView extends StatelessWidget {
                   ),
                 ),
               ),
-              PopupMenuButton<String>(
+              _HistoryMenu(
                 tooltip: l10n.chatHistoryMenu,
-                enabled:
+                actionLabel: l10n.chatHistoryDeleteAll,
+                onSelected:
                     state.sessions.isNotEmpty &&
-                    !loading &&
-                    !state.isLoadingSessions,
-                onSelected: (_) => _delete(context, null),
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: 'all',
-                    child: Text(l10n.chatHistoryDeleteAll),
-                  ),
-                ],
+                        !loading &&
+                        !state.isLoadingSessions &&
+                        !hiding
+                    ? () => _delete(context, null)
+                    : null,
               ),
             ],
           ),
         ),
+        if (hiding)
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    l10n.chatHistoryDeleteAllProgress,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                const ExcludeSemantics(child: LinearProgressIndicator()),
+              ],
+            ),
+          ),
+        if (state.hideAllSessionsFailed)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            child: Column(
+              children: [
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    l10n.chatHistoryDeleteError,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                TextButton(
+                  onPressed: state.isLoadingSessions || state.isLoadingMessages
+                      ? null
+                      : () => _delete(context, null),
+                  child: Text(l10n.chatRetry),
+                ),
+              ],
+            ),
+          ),
         if (state.historyError != null)
           Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
             child: Column(
               children: [
                 Text(l10n.chatHistoryLoadError, textAlign: TextAlign.center),
-                TextButton(onPressed: onRetry, child: Text(l10n.chatRetry)),
+                TextButton(
+                  onPressed: hiding ? null : onRetry,
+                  child: Text(l10n.chatRetry),
+                ),
               ],
             ),
           ),
@@ -143,26 +203,26 @@ class ChatHistoryView extends StatelessWidget {
                     ? EmptyStateView(
                         title: l10n.chatHistoryEmpty,
                         message: l10n.chatHistoryEmptyHint,
-                        primaryActionLabel: state.isLastSessionPage
+                        primaryActionLabel: loadMore == null
                             ? null
                             : l10n.chatHistoryLoadMore,
-                        onPrimaryAction: state.isLastSessionPage
-                            ? null
-                            : onLoadMore,
+                        onPrimaryAction: loadMore,
                       )
                     : const SizedBox.shrink()
               : ListView.builder(
                   itemCount: groups.length + 1,
                   itemBuilder: (context, index) {
                     if (index == groups.length) {
-                      return _buildFooter(l10n);
+                      return _buildFooter(l10n, loadMore);
                     }
                     final group = groups[index];
                     return _ProductConversations(
                       key: ValueKey(group.productId),
                       group: group,
                       onSelect: onSelect,
-                      onDelete: (session) => _delete(context, session),
+                      onDelete: hiding
+                          ? null
+                          : (session) => _delete(context, session),
                     );
                   },
                 ),
@@ -171,7 +231,7 @@ class ChatHistoryView extends StatelessWidget {
     );
   }
 
-  Widget _buildFooter(AppLocalizations l10n) {
+  Widget _buildFooter(AppLocalizations l10n, VoidCallback? loadMore) {
     if (state.isLastSessionPage) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.sm),
@@ -187,15 +247,65 @@ class ChatHistoryView extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                 ),
-                TextButton(onPressed: onLoadMore, child: Text(l10n.chatRetry)),
+                TextButton(onPressed: loadMore, child: Text(l10n.chatRetry)),
               ],
             )
           : TextButton(
-              onPressed: onLoadMore,
+              onPressed: loadMore,
               child: Text(l10n.chatHistoryLoadMore),
             ),
     );
   }
+}
+
+class _HistoryMenu extends StatefulWidget {
+  const _HistoryMenu({
+    required this.tooltip,
+    required this.actionLabel,
+    this.onSelected,
+  });
+
+  final String tooltip;
+  final String actionLabel;
+  final VoidCallback? onSelected;
+
+  @override
+  State<_HistoryMenu> createState() => _HistoryMenuState();
+}
+
+class _HistoryMenuState extends State<_HistoryMenu> {
+  final _buttonFocus = FocusNode();
+
+  @override
+  void dispose() {
+    _buttonFocus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MenuAnchor(
+    childFocusNode: _buttonFocus,
+    menuChildren: [
+      MenuItemButton(
+        onPressed: widget.onSelected,
+        child: Text(widget.actionLabel),
+      ),
+    ],
+    builder: (context, controller, child) => IconButton(
+      focusNode: _buttonFocus,
+      tooltip: widget.tooltip,
+      icon: const Icon(Icons.more_vert),
+      onPressed: widget.onSelected == null
+          ? null
+          : () {
+              if (controller.isOpen) {
+                controller.close();
+              } else {
+                controller.open();
+              }
+            },
+    ),
+  );
 }
 
 class _ProductConversations extends StatelessWidget {
@@ -205,7 +315,7 @@ class _ProductConversations extends StatelessWidget {
     required this.onSelect,
     required this.onDelete,
   });
-  final Future<bool> Function(ChatSession) onDelete;
+  final Future<bool> Function(ChatSession)? onDelete;
   final ChatHistoryGroup group;
   final ValueChanged<ChatSession> onSelect;
 
@@ -269,7 +379,7 @@ class _ConversationRow extends StatelessWidget {
     required this.onSelect,
     required this.onDelete,
   });
-  final Future<bool> Function(ChatSession) onDelete;
+  final Future<bool> Function(ChatSession)? onDelete;
   final ChatSession session;
   final ValueChanged<ChatSession> onSelect;
 
@@ -292,9 +402,11 @@ class _ConversationRow extends StatelessWidget {
         : DateFormat('MM.dd', l10n.localeName).format(date);
     return Dismissible(
       key: ValueKey(session.id),
-      direction: kIsWeb ? DismissDirection.none : DismissDirection.endToStart,
+      direction: kIsWeb || onDelete == null
+          ? DismissDirection.none
+          : DismissDirection.endToStart,
       confirmDismiss: (_) async {
-        await onDelete(session);
+        await onDelete?.call(session);
         return false;
       },
       background: Container(
@@ -334,15 +446,10 @@ class _ConversationRow extends StatelessWidget {
                   ],
                 ),
               ),
-              PopupMenuButton<String>(
+              _HistoryMenu(
                 tooltip: l10n.chatHistoryMenu,
-                onSelected: (_) => onDelete(session),
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: 'delete',
-                    child: Text(l10n.chatHistoryDelete),
-                  ),
-                ],
+                actionLabel: l10n.chatHistoryDelete,
+                onSelected: onDelete == null ? null : () => onDelete!(session),
               ),
             ],
           ),

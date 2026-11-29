@@ -4231,6 +4231,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatHistoryDeleteConfirm => '要从此设备的对话列表中移除此对话吗？';
 
   @override
+  String get chatHistoryDeleteAllProgress => '正在清理此设备上的对话列表…';
+
+  @override
   String get chatHistoryDeleteAllConfirm => '要从此设备的对话列表中移除所有对话吗？';
 
   @override

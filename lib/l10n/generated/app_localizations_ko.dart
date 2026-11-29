@@ -4295,6 +4295,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatHistoryDeleteConfirm => '이 기기의 대화 목록에서 삭제할까요?';
 
   @override
+  String get chatHistoryDeleteAllProgress => '이 기기의 대화 목록을 정리하고 있어요.';
+
+  @override
   String get chatHistoryDeleteAllConfirm => '모든 대화를 이 기기의 대화 목록에서 삭제할까요?';
 
   @override

@@ -4472,6 +4472,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Remove this conversation from the list on this device?';
 
   @override
+  String get chatHistoryDeleteAllProgress =>
+      'Removing conversations from this device’s list…';
+
+  @override
   String get chatHistoryDeleteAllConfirm =>
       'Remove all conversations from the list on this device?';
 
