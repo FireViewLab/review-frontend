@@ -1463,6 +1463,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get productImageNext => '下一张商品图片';
 
   @override
+  String productImagePosition(int current, int total) {
+    return '商品图片，第 $current 张，共 $total 张';
+  }
+
+  @override
   String get imagePreviewOpen => '放大图片';
 
   @override

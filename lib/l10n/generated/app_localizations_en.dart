@@ -1509,6 +1509,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productImageNext => 'Next product image';
 
   @override
+  String productImagePosition(int current, int total) {
+    return 'Product image $current of $total';
+  }
+
+  @override
   String get imagePreviewOpen => 'Enlarge image';
 
   @override

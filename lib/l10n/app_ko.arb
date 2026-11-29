@@ -889,6 +889,8 @@
   "productImageEnlarge": "상품 이미지 확대",
   "productImagePrevious": "이전 상품 이미지",
   "productImageNext": "다음 상품 이미지",
+  "productImagePosition": "상품 이미지 {total}개 중 {current}번째",
+  "@productImagePosition": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
   "imagePreviewOpen": "사진 확대",
   "imagePreviewTitle": "사진 미리보기",
   "imagePreviewPrevious": "이전 사진",

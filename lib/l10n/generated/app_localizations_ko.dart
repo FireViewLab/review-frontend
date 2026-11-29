@@ -1471,6 +1471,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get productImageNext => '다음 상품 이미지';
 
   @override
+  String productImagePosition(int current, int total) {
+    return '상품 이미지 $total개 중 $current번째';
+  }
+
+  @override
   String get imagePreviewOpen => '사진 확대';
 
   @override

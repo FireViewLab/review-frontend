@@ -1470,6 +1470,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get productImageNext => '次の商品画像';
 
   @override
+  String productImagePosition(int current, int total) {
+    return '商品画像 $total枚中$current枚目';
+  }
+
+  @override
   String get imagePreviewOpen => '画像を拡大';
 
   @override

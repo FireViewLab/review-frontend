@@ -461,6 +461,7 @@
   "productImageEnlarge": "商品画像を拡大",
   "productImagePrevious": "前の商品画像",
   "productImageNext": "次の商品画像",
+  "productImagePosition": "商品画像 {total}枚中{current}枚目",
   "imagePreviewOpen": "画像を拡大",
   "imagePreviewTitle": "画像プレビュー",
   "imagePreviewPrevious": "前の画像",

@@ -28,6 +28,7 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
   Timer? _autoSlideTimer;
   bool _reduceMotion = false;
   bool _ticksEnabled = true;
+  bool _hasThumbnailFocus = false;
 
   /// 마우스 위치. 이 값이 바뀔 때는 확대 렌즈와 미리보기만 다시 그린다.
   final _hoverPosition = ValueNotifier<Offset?>(null);
@@ -42,6 +43,7 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
     final images = productImageUrls(additional: widget.imageUrls);
     if (listEquals(oldImages, images)) return;
     _images = images;
+    if (_images.length <= 1) _hasThumbnailFocus = false;
     final selected = _selectedIndex < oldImages.length
         ? oldImages[_selectedIndex]
         : null;
@@ -70,7 +72,10 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
 
   void _startAutoSlide() {
     _autoSlideTimer?.cancel();
-    if (_reduceMotion || _hoverPosition.value != null || _images.length <= 1) {
+    if (_reduceMotion ||
+        _hasThumbnailFocus ||
+        _hoverPosition.value != null ||
+        _images.length <= 1) {
       return;
     }
     _autoSlideTimer = Timer.periodic(const Duration(seconds: 3), (_) {
@@ -226,42 +231,81 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
         ),
         if (images.length > 1) ...[
           const SizedBox(height: AppSpacing.sm),
-          SizedBox(
-            height: 68,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: images.length,
-              separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
-              itemBuilder: (context, index) {
-                final isSelected = index == _selectedIndex;
-                return GestureDetector(
-                  onTap: () => _goTo(index),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: isSelected
-                            ? AppColors.primary
-                            : AppColors.border,
-                        width: isSelected ? 2 : 1,
-                      ),
-                      borderRadius: AppRadius.small,
-                    ),
-                    child: ClipRRect(
-                      borderRadius: AppRadius.small,
-                      child: SizedBox.square(
-                        dimension: 66,
-                        child: AppNetworkImage(url: images[index]),
-                      ),
-                    ),
-                  ),
-                );
-              },
+          Focus(
+            canRequestFocus: false,
+            includeSemantics: false,
+            onFocusChange: (hasFocus) {
+              _hasThumbnailFocus = hasFocus;
+              _startAutoSlide();
+            },
+            child: SizedBox(
+              height: 68,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: images.length,
+                separatorBuilder: (_, _) =>
+                    const SizedBox(width: AppSpacing.xs),
+                itemBuilder: (context, index) => _GalleryThumbnail(
+                  url: images[index],
+                  label: AppLocalizations.of(
+                    context,
+                  ).productImagePosition(index + 1, images.length),
+                  isSelected: index == _selectedIndex,
+                  onPressed: () => _goTo(index),
+                ),
+              ),
             ),
           ),
         ],
       ],
     );
   }
+}
+
+class _GalleryThumbnail extends StatelessWidget {
+  const _GalleryThumbnail({
+    required this.url,
+    required this.label,
+    required this.isSelected,
+    required this.onPressed,
+  });
+
+  final String url;
+  final String label;
+  final bool isSelected;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: label,
+    selected: kIsWeb ? null : isSelected,
+    checked: kIsWeb ? isSelected : null,
+    child: SizedBox(
+      width: 66,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(Size.zero),
+          padding: const WidgetStatePropertyAll(EdgeInsets.all(2)),
+          shape: const WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: AppRadius.small),
+          ),
+          side: WidgetStateBorderSide.resolveWith((states) {
+            if (states.contains(WidgetState.focused)) {
+              return const BorderSide(color: AppColors.primaryDark, width: 2);
+            }
+            return BorderSide(
+              color: isSelected ? AppColors.primary : AppColors.border,
+              width: isSelected ? 2 : 1,
+            );
+          }),
+        ),
+        child: ExcludeSemantics(
+          child: AppNetworkImage(url: url, borderRadius: AppRadius.small),
+        ),
+      ),
+    ),
+  );
 }
 
 class _IndexIndicator extends StatelessWidget {
