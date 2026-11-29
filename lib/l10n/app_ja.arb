@@ -213,6 +213,7 @@
   "chatHistoryLoading": "以前の会話を読み込んでいます。",
   "chatHistoryEmpty": "以前の会話はありません。",
   "chatHistoryLoadError": "以前の会話を読み込めませんでした。もう一度お試しください。",
+  "chatHistoryLoadMoreError": "会話をさらに読み込めませんでした。",
   "chatHistoryLoadMore": "さらに読み込む",
   "chatHistoryUntitled": "タイトルのない会話",
   "adminUsersSubtitle": "登録ユーザーを登録日の新しい順に確認できます。",

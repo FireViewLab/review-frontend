@@ -669,6 +669,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatHistoryLoadError => '以前の会話を読み込めませんでした。もう一度お試しください。';
 
   @override
+  String get chatHistoryLoadMoreError => '会話をさらに読み込めませんでした。';
+
+  @override
   String get chatHistoryLoadMore => 'さらに読み込む';
 
   @override
