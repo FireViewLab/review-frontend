@@ -24,6 +24,11 @@ class ProductImageViewer extends StatefulWidget {
 }
 
 class _ProductImageViewerState extends State<ProductImageViewer> {
+  static const double _thumbnailWidth = 66;
+  static const double _thumbnailExtent = _thumbnailWidth + AppSpacing.xs;
+  final _thumbnailController = ScrollController();
+  bool _thumbnailRevealScheduled = false;
+  double? _thumbnailViewportWidth;
   int _selectedIndex = 0;
   Timer? _autoSlideTimer;
   bool _reduceMotion = false;
@@ -50,6 +55,7 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
     final next = selected == null ? -1 : _images.indexOf(selected);
     _selectedIndex = next < 0 ? 0 : next;
     _hoverPosition.value = null;
+    _scheduleThumbnailReveal();
     _startAutoSlide();
   }
 
@@ -81,16 +87,46 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
     _autoSlideTimer = Timer.periodic(const Duration(seconds: 3), (_) {
       // 다른 화면에 가려졌거나 화면 밖이면 다시 그리지 않는다.
       if (!mounted || !_ticksEnabled || !_isVisible) return;
-      setState(() {
-        _selectedIndex = (_selectedIndex + 1) % _images.length;
-      });
+      _selectImage((_selectedIndex + 1) % _images.length);
     });
   }
 
   void _goTo(int index) {
     _autoSlideTimer?.cancel();
-    setState(() => _selectedIndex = index);
+    _selectImage(index);
     _startAutoSlide();
+  }
+
+  void _selectImage(int index) {
+    setState(() => _selectedIndex = index);
+    _scheduleThumbnailReveal();
+  }
+
+  void _scheduleThumbnailReveal() {
+    if (_thumbnailRevealScheduled || _images.length <= 1) return;
+    _thumbnailRevealScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _thumbnailRevealScheduled = false;
+      if (!mounted || !_thumbnailController.hasClients) return;
+      final position = _thumbnailController.position;
+      if (!position.hasContentDimensions) return;
+
+      final start = _selectedIndex * _thumbnailExtent;
+      final end = start + _thumbnailWidth;
+      if (start >= position.pixels &&
+          end <= position.pixels + position.viewportDimension) {
+        return;
+      }
+      final target = start < position.pixels
+          ? start
+          : math.min(start, end - position.viewportDimension);
+      final offset = target.clamp(
+        position.minScrollExtent,
+        position.maxScrollExtent,
+      );
+      if (offset != position.pixels) _thumbnailController.jumpTo(offset);
+    });
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   void _openImageDialog() {
@@ -111,6 +147,7 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
   @override
   void dispose() {
     _autoSlideTimer?.cancel();
+    _thumbnailController.dispose();
     _hoverPosition.dispose();
     super.dispose();
   }
@@ -240,18 +277,34 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
             },
             child: SizedBox(
               height: 68,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: images.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(width: AppSpacing.xs),
-                itemBuilder: (context, index) => _GalleryThumbnail(
-                  url: images[index],
-                  label: AppLocalizations.of(
-                    context,
-                  ).productImagePosition(index + 1, images.length),
-                  isSelected: index == _selectedIndex,
-                  onPressed: () => _goTo(index),
+              child: NotificationListener<ScrollMetricsNotification>(
+                onNotification: (notification) {
+                  final width = notification.metrics.viewportDimension;
+                  if (_thumbnailViewportWidth != width) {
+                    _thumbnailViewportWidth = width;
+                    _scheduleThumbnailReveal();
+                  }
+                  return false;
+                },
+                child: ListView.builder(
+                  controller: _thumbnailController,
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.zero,
+                  itemExtent: _thumbnailExtent,
+                  itemCount: images.length,
+                  itemBuilder: (context, index) => Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      end: AppSpacing.xs,
+                    ),
+                    child: _GalleryThumbnail(
+                      url: images[index],
+                      label: AppLocalizations.of(
+                        context,
+                      ).productImagePosition(index + 1, images.length),
+                      isSelected: index == _selectedIndex,
+                      onPressed: () => _goTo(index),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -276,33 +329,33 @@ class _GalleryThumbnail extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: label,
-    selected: kIsWeb ? null : isSelected,
-    checked: kIsWeb ? isSelected : null,
-    child: SizedBox(
-      width: 66,
-      child: OutlinedButton(
-        onPressed: onPressed,
-        style: ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(Size.zero),
-          padding: const WidgetStatePropertyAll(EdgeInsets.all(2)),
-          shape: const WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: AppRadius.small),
-          ),
-          side: WidgetStateBorderSide.resolveWith((states) {
-            if (states.contains(WidgetState.focused)) {
-              return const BorderSide(color: AppColors.primaryDark, width: 2);
-            }
-            return BorderSide(
-              color: isSelected ? AppColors.primary : AppColors.border,
-              width: isSelected ? 2 : 1,
-            );
-          }),
-        ),
-        child: ExcludeSemantics(
-          child: AppNetworkImage(url: url, borderRadius: AppRadius.small),
-        ),
+  Widget build(BuildContext context) => OutlinedButton(
+    onPressed: onPressed,
+    style: ButtonStyle(
+      minimumSize: const WidgetStatePropertyAll(Size.zero),
+      padding: const WidgetStatePropertyAll(EdgeInsets.all(2)),
+      shape: const WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: AppRadius.small),
+      ),
+      side: WidgetStateBorderSide.resolveWith((states) {
+        if (states.contains(WidgetState.focused)) {
+          return BorderSide(
+            color: isSelected ? AppColors.primary : AppColors.primaryDark,
+            width: isSelected ? 3 : 2,
+          );
+        }
+        return BorderSide(
+          color: isSelected ? AppColors.primary : AppColors.border,
+          width: isSelected ? 2 : 1,
+        );
+      }),
+    ),
+    child: Semantics(
+      label: label,
+      selected: kIsWeb ? null : isSelected,
+      checked: kIsWeb ? isSelected : null,
+      child: ExcludeSemantics(
+        child: AppNetworkImage(url: url, borderRadius: AppRadius.small),
       ),
     ),
   );
