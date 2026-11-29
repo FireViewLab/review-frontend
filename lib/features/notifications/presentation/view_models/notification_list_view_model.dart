@@ -33,19 +33,20 @@ class NotificationListViewModel extends Notifier<NotificationListState> {
     state = state.copyWith(
       isLoading: true,
       isLoadingMore: false,
-      clearError: true,
+      clearLoadError: true,
       failedPage: false,
     );
     final result = await _repository.getNotifications(page: 0, size: _pageSize);
     if (!ref.mounted || generation != _generation) return;
     result.when(
-      success: (page) => state = NotificationListState(
+      success: (page) => state = state.copyWith(
         items: _merge(page.items),
         page: 0,
         isLast: page.isLast,
+        isLoading: false,
       ),
       failure: (f) =>
-          state = state.copyWith(isLoading: false, errorMessage: f.message),
+          state = state.copyWith(isLoading: false, loadError: f.message),
     );
     ref.invalidate(unreadNotificationCountProvider);
   }
@@ -72,12 +73,12 @@ class NotificationListViewModel extends Notifier<NotificationListState> {
         page: next,
         isLast: page.isLast,
         isLoadingMore: false,
-        clearError: true,
+        clearLoadError: true,
         failedPage: false,
       ),
       failure: (f) => state = state.copyWith(
         isLoadingMore: false,
-        errorMessage: f.message,
+        loadError: f.message,
         failedPage: true,
       ),
     );
@@ -93,7 +94,12 @@ class NotificationListViewModel extends Notifier<NotificationListState> {
         state.isMutating) {
       return;
     }
-    if (state.failedPage) {
+    final failedRead = state.readFailures.keys.lastOrNull;
+    if (failedRead != null) {
+      await markRead(failedRead);
+    } else if (state.readFailures.containsKey(null)) {
+      await markAllRead();
+    } else if (state.failedPage) {
       await _retryMore();
     } else {
       await refresh();
@@ -101,7 +107,7 @@ class NotificationListViewModel extends Notifier<NotificationListState> {
   }
 
   Future<void> _retryMore() async {
-    state = state.copyWith(clearError: true, failedPage: false);
+    state = state.copyWith(clearLoadError: true, failedPage: false);
     await loadMore();
   }
 
@@ -116,28 +122,35 @@ class NotificationListViewModel extends Notifier<NotificationListState> {
   Future<void> markRead(int id) async {
     if (state.isMarkingAll ||
         state.readingIds.contains(id) ||
-        !state.items.any((n) => n.id == id && !n.isRead)) {
+        !ref.read(isLoggedInProvider)) {
       return;
     }
+    final wasUnread = state.items.any((n) => n.id == id && !n.isRead);
+    if (!wasUnread && !state.readFailures.containsKey(id)) return;
+
     final generation = _generation;
     final count = _unreadCount;
-    _readIds.add(id);
-    _setRead({id}, read: true);
+    final addedReadId = _readIds.add(id);
     state = state.copyWith(
+      items: wasUnread ? _withRead({id}, read: true) : null,
       readingIds: {...state.readingIds, id},
-      clearError: true,
+      readFailures: {...state.readFailures}..remove(id),
     );
     final result = await _repository.markRead(id);
     // The persistent badge refreshes even when navigation disposed this list.
     count.synchronize();
     if (!ref.mounted || generation != _generation) return;
-    state = state.copyWith(readingIds: state.readingIds.difference({id}));
+
+    final remaining = state.readingIds.difference({id});
     result.when(
-      success: (_) {},
+      success: (_) => state = state.copyWith(readingIds: remaining),
       failure: (f) {
-        _readIds.remove(id);
-        _setRead({id}, read: false);
-        state = state.copyWith(errorMessage: f.message, failedPage: false);
+        if (addedReadId) _readIds.remove(id);
+        state = state.copyWith(
+          items: wasUnread ? _withRead({id}, read: false) : null,
+          readingIds: remaining,
+          readFailures: {...state.readFailures, id: f.message},
+        );
       },
     );
   }
@@ -155,28 +168,30 @@ class NotificationListViewModel extends Notifier<NotificationListState> {
       for (final n in state.items)
         if (!n.isRead) n.id,
     };
-    _setRead(unreadIds, read: true);
-    state = state.copyWith(isMarkingAll: true, clearError: true);
+    state = state.copyWith(
+      items: _withRead(unreadIds, read: true),
+      isMarkingAll: true,
+      readFailures: {...state.readFailures}..remove(null),
+    );
     final result = await _repository.markAllRead();
     count.synchronize();
     if (!ref.mounted || generation != _generation) return;
-    state = state.copyWith(isMarkingAll: false);
     result.when(
-      success: (_) => _readIds.addAll(unreadIds),
-      failure: (f) {
-        _setRead(unreadIds, read: false);
-        state = state.copyWith(errorMessage: f.message, failedPage: false);
+      success: (_) {
+        _readIds.addAll(unreadIds);
+        state = state.copyWith(isMarkingAll: false, readFailures: const {});
       },
+      failure: (f) => state = state.copyWith(
+        items: _withRead(unreadIds, read: false),
+        isMarkingAll: false,
+        readFailures: {...state.readFailures, null: f.message},
+      ),
     );
   }
 
-  /// [ids]에 해당하는 알림만 읽음 상태를 바꾼다. 그 사이 불러온 항목은 그대로 둔다.
-  void _setRead(Set<int> ids, {required bool read}) {
-    state = state.copyWith(
-      items: [
-        for (final n in state.items)
-          if (ids.contains(n.id)) n.withRead(read) else n,
-      ],
-    );
-  }
+  /// Leaves notifications outside [ids] in their current read state.
+  List<AppNotification> _withRead(Set<int> ids, {required bool read}) => [
+    for (final item in state.items)
+      if (ids.contains(item.id)) item.withRead(read) else item,
+  ];
 }
