@@ -58,82 +58,67 @@ class AnalysisReportTrendSectionState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacing.md,
+              runSpacing: AppSpacing.sm,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppLocalizations.of(context).detailTrend,
-                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          color: AppColors.textPrimary,
-                          fontWeight: FontWeight.w900,
-                        ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.detailTrend,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w900,
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        AppLocalizations.of(context).detailTrendDescription,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.textSecondary,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                // Period tabs
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceMuted,
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(2),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [7, 30, 90].map((d) {
-                        final selected = _selectedDays == d;
-                        return GestureDetector(
-                          onTap: () => setState(() => _selectedDays = d),
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 150),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: AppSpacing.xs,
-                              vertical: AppSpacing.xxs,
-                            ),
-                            decoration: BoxDecoration(
-                              color: selected
-                                  ? AppColors.surface
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(AppRadius.xs),
-                              boxShadow: selected
-                                  ? [
-                                      const BoxShadow(
-                                        color: AppColors.shadow,
-                                        blurRadius: 4,
-                                      ),
-                                    ]
-                                  : null,
-                            ),
-                            child: Text(
-                              AppLocalizations.of(context).adminPeriodDays(d),
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(
-                                    color: selected
-                                        ? AppColors.textPrimary
-                                        : AppColors.textTertiary,
-                                    fontWeight: selected
-                                        ? FontWeight.w800
-                                        : FontWeight.w500,
-                                    fontSize: 11,
-                                  ),
-                            ),
-                          ),
-                        );
-                      }).toList(),
                     ),
-                  ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.detailTrendDescription,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AppColors.textSecondary,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
+                ),
+                Wrap(
+                  spacing: AppSpacing.xxs,
+                  runSpacing: AppSpacing.xxs,
+                  children: [
+                    for (final days in const [7, 30, 90])
+                      ChoiceChip(
+                        label: Text(l10n.adminPeriodDays(days)),
+                        selected: _selectedDays == days,
+                        onSelected: (selected) {
+                          if (selected) setState(() => _selectedDays = days);
+                        },
+                        showCheckmark: false,
+                        backgroundColor: AppColors.surfaceMuted,
+                        selectedColor: AppColors.primary,
+                        labelStyle: Theme.of(context).textTheme.labelSmall
+                            ?.copyWith(
+                              color: _selectedDays == days
+                                  ? AppColors.onPrimary
+                                  : AppColors.textPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                        side: WidgetStateBorderSide.resolveWith(
+                          (states) => states.contains(WidgetState.focused)
+                              ? const BorderSide(
+                                  color: AppColors.primaryDark,
+                                  width: 2,
+                                )
+                              : BorderSide(
+                                  color: _selectedDays == days
+                                      ? AppColors.primary
+                                      : AppColors.borderStrong,
+                                ),
+                        ),
+                      ),
+                  ],
                 ),
               ],
             ),
