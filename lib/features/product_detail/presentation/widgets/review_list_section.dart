@@ -717,31 +717,50 @@ class _RtiBadgeSmall extends StatelessWidget {
         children: [
           Icon(Icons.verified_user_outlined, size: 11, color: color),
           const SizedBox(width: 3),
-          Text(
-            analysis?.isV2 == true
-                ? analysis!.badgeText(context)
-                : (score != null
-                      ? 'RTI $score'
-                      : AppLocalizations.of(context).externalUnanalyzed),
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w900,
-              fontSize: large ? 14 : 11,
+          Flexible(
+            child: Wrap(
+              spacing: 4,
+              runSpacing: 2,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  analysis?.isV2 == true
+                      ? analysis!.badgeText(context)
+                      : (score != null
+                            ? 'RTI $score'
+                            : AppLocalizations.of(context).externalUnanalyzed),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: color,
+                    fontWeight: FontWeight.w900,
+                    fontSize: large ? 14 : 11,
+                  ),
+                ),
+                if (score != null && label?.isNotEmpty == true)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 1,
+                        height: 9,
+                        color: color.withValues(alpha: 0.3),
+                      ),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          label!,
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: color,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
             ),
           ),
-          if (score != null && label?.isNotEmpty == true) ...[
-            const SizedBox(width: 4),
-            Container(width: 1, height: 9, color: color.withValues(alpha: 0.3)),
-            const SizedBox(width: 4),
-            Text(
-              label!,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: color,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
           if (hasDetail) ...[
             const SizedBox(width: 2),
             Icon(Icons.chevron_right, size: 10, color: color),
