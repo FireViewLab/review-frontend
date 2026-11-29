@@ -230,7 +230,7 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
               ),
             if (images.length > 1) ...[
               Positioned(
-                left: AppSpacing.xs,
+                left: 0,
                 top: 0,
                 bottom: 0,
                 child: Center(
@@ -243,7 +243,7 @@ class _ProductImageViewerState extends State<ProductImageViewer> {
                 ),
               ),
               Positioned(
-                right: AppSpacing.xs,
+                right: 0,
                 top: 0,
                 bottom: 0,
                 child: Center(
@@ -576,24 +576,30 @@ class _GalleryArrowButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.surface.withValues(alpha: 0.85),
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.border),
-      ),
-      child: SizedBox.square(
-        dimension: 32,
-        child: IconButton(
-          tooltip: icon == Icons.chevron_left
-              ? AppLocalizations.of(context).productImagePrevious
-              : AppLocalizations.of(context).productImageNext,
-          onPressed: onPressed,
-          icon: Icon(icon, size: 18),
-          padding: EdgeInsets.zero,
-          color: onPressed != null
-              ? AppColors.textPrimary
-              : AppColors.textTertiary,
+    return SizedBox.square(
+      dimension: kMinInteractiveDimension,
+      child: IconButton(
+        tooltip: icon == Icons.chevron_left
+            ? AppLocalizations.of(context).productImagePrevious
+            : AppLocalizations.of(context).productImageNext,
+        onPressed: onPressed,
+        padding: EdgeInsets.zero,
+        icon: DecoratedBox(
+          decoration: BoxDecoration(
+            color: AppColors.surface.withValues(alpha: 0.85),
+            shape: BoxShape.circle,
+            border: Border.all(color: AppColors.border),
+          ),
+          child: SizedBox.square(
+            dimension: 32,
+            child: Icon(
+              icon,
+              size: 18,
+              color: onPressed != null
+                  ? AppColors.textPrimary
+                  : AppColors.textTertiary,
+            ),
+          ),
         ),
       ),
     );
