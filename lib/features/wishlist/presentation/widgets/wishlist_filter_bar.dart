@@ -74,7 +74,7 @@ class WishlistFilterBar extends StatelessWidget {
                     ? priceDropCount
                     : null,
                 selected: selectedFilter == filter,
-                onTap: () {
+                onSelected: () {
                   if (filter == WishlistFilterOption.priceDrop &&
                       !items.any((item) => item.hasPriceDropInformation)) {
                     ScaffoldMessenger.of(context).showSnackBar(
@@ -128,68 +128,101 @@ class _FilterChip extends StatelessWidget {
   const _FilterChip({
     required this.label,
     required this.selected,
-    required this.onTap,
+    required this.onSelected,
     this.badge,
   });
 
   final String label;
   final bool selected;
-  final VoidCallback onTap;
+  final VoidCallback onSelected;
   final int? badge;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.sm,
-          vertical: AppSpacing.xs,
-        ),
-        decoration: BoxDecoration(
-          color: selected ? AppColors.primary : AppColors.surface,
-          borderRadius: BorderRadius.circular(999),
-          border: Border.all(
-            color: selected ? AppColors.primary : AppColors.borderStrong,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: selected ? AppColors.onPrimary : AppColors.textPrimary,
-                fontWeight: FontWeight.w700,
+    final chip = ChoiceChip(
+      selected: selected,
+      onSelected: (_) => onSelected(),
+      showCheckmark: false,
+      backgroundColor: AppColors.surface,
+      selectedColor: AppColors.primary,
+      shape: const StadiumBorder(),
+      side: WidgetStateBorderSide.resolveWith(
+        (states) => states.contains(WidgetState.focused)
+            ? const BorderSide(color: AppColors.primaryDark, width: 2)
+            : BorderSide(
+                color: selected ? AppColors.primary : AppColors.borderStrong,
+              ),
+      ),
+      labelPadding: EdgeInsets.zero,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
+      labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
+        color: selected ? AppColors.onPrimary : AppColors.textPrimary,
+        fontWeight: FontWeight.w700,
+      ),
+      label: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(label),
+          if (badge != null && badge! > 0) ...[
+            const SizedBox(width: AppSpacing.xxs),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: selected ? AppColors.onPrimary : AppColors.error,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.xxs,
+                  vertical: 1,
+                ),
+                child: Text(
+                  '$badge',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: selected ? AppColors.error : AppColors.onPrimary,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 11,
+                  ),
+                ),
               ),
             ),
-            if (badge != null && badge! > 0) ...[
-              const SizedBox(width: AppSpacing.xxs),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: selected ? AppColors.onPrimary : AppColors.error,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.xxs,
-                    vertical: 1,
-                  ),
-                  child: Text(
-                    '$badge',
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: selected ? AppColors.error : AppColors.onPrimary,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 11,
-                    ),
-                  ),
-                ),
-              ),
-            ],
           ],
-        ),
+        ],
       ),
+    );
+
+    return Focus(
+      canRequestFocus: false,
+      includeSemantics: false,
+      onFocusChange: (hasFocus) {
+        if (hasFocus) _revealInFilterRow(context);
+      },
+      child: chip,
+    );
+  }
+
+  void _revealInFilterRow(BuildContext context) {
+    final position = Scrollable.maybeOf(
+      context,
+      axis: Axis.horizontal,
+    )?.position;
+    final target = context.findRenderObject();
+    if (position == null ||
+        !position.hasContentDimensions ||
+        target == null ||
+        !target.attached) {
+      return;
+    }
+
+    position.ensureVisible(
+      target,
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+    );
+    position.ensureVisible(
+      target,
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart,
     );
   }
 }
