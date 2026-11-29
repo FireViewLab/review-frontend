@@ -333,6 +333,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeRecentSearchDeleteAll => '全て削除';
 
   @override
+  String homeRecentSearchDelete(String query) {
+    return '最近の検索から「$query」を削除';
+  }
+
+  @override
   String get homeRecentSearchEmpty => '最近の検索語がありません。';
 
   @override

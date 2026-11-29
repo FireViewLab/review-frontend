@@ -354,6 +354,9 @@
   "homeRecentSearchDeleteAll": "전체 삭제",
   "@homeRecentSearchDeleteAll": { "description": "최근 검색어 전체 삭제 버튼" },
 
+  "homeRecentSearchDelete": "최근 검색어 ‘{query}’ 삭제",
+  "@homeRecentSearchDelete": {"description": "최근 검색어 하나를 삭제하는 버튼의 접근성 레이블", "placeholders": {"query": {"type": "String"}}},
+
   "homeRecentSearchEmpty": "최근 검색어가 없습니다.",
   "@homeRecentSearchEmpty": { "description": "최근 검색어 없음 메시지" },
 

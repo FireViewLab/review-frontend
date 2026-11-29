@@ -334,6 +334,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeRecentSearchDeleteAll => '전체 삭제';
 
   @override
+  String homeRecentSearchDelete(String query) {
+    return '최근 검색어 ‘$query’ 삭제';
+  }
+
+  @override
   String get homeRecentSearchEmpty => '최근 검색어가 없습니다.';
 
   @override

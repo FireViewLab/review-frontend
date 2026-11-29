@@ -101,6 +101,7 @@
   "homeSearchSuggestionsHint": "2文字以上入力すると関連検索語が表示されます。",
   "homeRecentSearchTitle": "最近の検索",
   "homeRecentSearchDeleteAll": "全て削除",
+  "homeRecentSearchDelete": "最近の検索から「{query}」を削除",
   "homeRecentSearchEmpty": "最近の検索語がありません。",
   "homePopularSearchTitle": "人気検索",
   "homeSearchProductsTitle": "おすすめ商品",
