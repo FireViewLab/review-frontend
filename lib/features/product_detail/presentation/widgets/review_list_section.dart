@@ -395,110 +395,12 @@ class ReviewCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _Avatar(name: review.authorName),
-                  const SizedBox(width: AppSpacing.sm),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Text(
-                              review.authorName,
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(
-                                    color: AppColors.textPrimary,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                            ),
-                            if (review.isVerifiedPurchase) ...[
-                              const SizedBox(width: AppSpacing.xxs),
-                              _VerifiedBadge(),
-                            ],
-                          ],
-                        ),
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            for (var i = 0; i < 5; i++)
-                              Icon(
-                                i < review.rating
-                                    ? Icons.star
-                                    : Icons.star_border,
-                                color: const Color(0xFFF59E0B),
-                                size: 13,
-                              ),
-                            const SizedBox(width: AppSpacing.xs),
-                            Text(
-                              review.platform.isNotEmpty
-                                  ? '${review.createdAt} · ${review.platform}'
-                                  : review.createdAt,
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(
-                                    color: AppColors.textSecondary,
-                                    fontSize: 11,
-                                  ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  if (preferences?.rtiLabelStyle != 'NONE')
-                    GestureDetector(
-                      onTap: () => showReviewRtiAnalysisDialog(
-                        context,
-                        review,
-                        safeCount: safeCount,
-                        warnCount: warnCount,
-                        dangerCount: dangerCount,
-                        productId: productId,
-                        productName: productName,
-                      ),
-                      child: _RtiBadgeSmall(
-                        analysis: review.analysisDisplay,
-                        score: review.analysisDisplay.score?.round(),
-                        label: review.analysisDisplay.isV2
-                            ? review.analysisDisplay.gradeLabel(context)
-                            : review.rtiLabel,
-                        color: rtiColor,
-                        hasDetail: review.rtiDetail != null,
-                        large: preferences?.rtiLabelStyle == 'BADGE_LARGE',
-                      ),
-                    ),
-                  const SizedBox(width: AppSpacing.xxs),
-                  PopupMenuButton<String>(
-                    icon: Icon(
-                      Icons.more_vert,
-                      size: 18,
-                      color: AppColors.textTertiary,
-                    ),
-                    padding: EdgeInsets.zero,
-                    itemBuilder: (_) => [
-                      PopupMenuItem(
-                        value: 'ANALYSIS',
-                        child: Text(
-                          AppLocalizations.of(context).detailViewReviewAnalysis,
-                        ),
-                      ),
-                      PopupMenuItem(
-                        value: 'HELPFUL',
-                        child: Text(AppLocalizations.of(context).detailHelpful),
-                      ),
-                      PopupMenuItem(
-                        value: 'NOT_HELPFUL',
-                        child: Text(
-                          AppLocalizations.of(context).detailNotHelpful,
-                        ),
-                      ),
-                    ],
-                    onSelected: (value) async {
-                      if (value == 'ANALYSIS') {
-                        showReviewRtiAnalysisDialog(
+              _ReviewHeader(
+                review: review,
+                analysisBadge: preferences?.rtiLabelStyle == 'NONE'
+                    ? null
+                    : GestureDetector(
+                        onTap: () => showReviewRtiAnalysisDialog(
                           context,
                           review,
                           safeCount: safeCount,
@@ -506,30 +408,76 @@ class ReviewCard extends StatelessWidget {
                           dangerCount: dangerCount,
                           productId: productId,
                           productName: productName,
-                        );
-                        return;
-                      }
-                      if (onFeedback == null) return;
-                      final success = await onFeedback!(value);
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              success
-                                  ? AppLocalizations.of(
-                                      context,
-                                    ).detailFeedbackSubmitted
-                                  : AppLocalizations.of(
-                                      context,
-                                    ).detailFeedbackFailed,
-                            ),
-                            duration: const Duration(seconds: 2),
-                          ),
-                        );
-                      }
-                    },
+                        ),
+                        child: _RtiBadgeSmall(
+                          analysis: review.analysisDisplay,
+                          score: review.analysisDisplay.score?.round(),
+                          label: review.analysisDisplay.isV2
+                              ? review.analysisDisplay.gradeLabel(context)
+                              : review.rtiLabel,
+                          color: rtiColor,
+                          hasDetail: review.rtiDetail != null,
+                          large: preferences?.rtiLabelStyle == 'BADGE_LARGE',
+                        ),
+                      ),
+                menu: PopupMenuButton<String>(
+                  icon: Icon(
+                    Icons.more_vert,
+                    size: 18,
+                    color: AppColors.textTertiary,
                   ),
-                ],
+                  padding: EdgeInsets.zero,
+                  itemBuilder: (_) => [
+                    PopupMenuItem(
+                      value: 'ANALYSIS',
+                      child: Text(
+                        AppLocalizations.of(context).detailViewReviewAnalysis,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: 'HELPFUL',
+                      child: Text(AppLocalizations.of(context).detailHelpful),
+                    ),
+                    PopupMenuItem(
+                      value: 'NOT_HELPFUL',
+                      child: Text(
+                        AppLocalizations.of(context).detailNotHelpful,
+                      ),
+                    ),
+                  ],
+                  onSelected: (value) async {
+                    if (value == 'ANALYSIS') {
+                      showReviewRtiAnalysisDialog(
+                        context,
+                        review,
+                        safeCount: safeCount,
+                        warnCount: warnCount,
+                        dangerCount: dangerCount,
+                        productId: productId,
+                        productName: productName,
+                      );
+                      return;
+                    }
+                    if (onFeedback == null) return;
+                    final success = await onFeedback!(value);
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            success
+                                ? AppLocalizations.of(
+                                    context,
+                                  ).detailFeedbackSubmitted
+                                : AppLocalizations.of(
+                                    context,
+                                  ).detailFeedbackFailed,
+                          ),
+                          duration: const Duration(seconds: 2),
+                        ),
+                      );
+                    }
+                  },
+                ),
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(
@@ -572,6 +520,124 @@ class ReviewCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ReviewHeader extends StatelessWidget {
+  const _ReviewHeader({
+    required this.review,
+    required this.analysisBadge,
+    required this.menu,
+  });
+
+  final ProductReview review;
+  final Widget? analysisBadge;
+  final Widget menu;
+
+  @override
+  Widget build(BuildContext context) {
+    final labelStyle = Theme.of(context).textTheme.labelSmall;
+    final author = Text(
+      review.authorName,
+      style: labelStyle?.copyWith(
+        color: AppColors.textPrimary,
+        fontWeight: FontWeight.w800,
+      ),
+    );
+    final ratingAndMetadata = Wrap(
+      spacing: AppSpacing.xs,
+      runSpacing: 2,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < 5; i++)
+              Icon(
+                i < review.rating ? Icons.star : Icons.star_border,
+                color: const Color(0xFFF59E0B),
+                size: 13,
+              ),
+          ],
+        ),
+        Text(
+          review.platform.isEmpty
+              ? review.createdAt
+              : '${review.createdAt} · ${review.platform}',
+          style: labelStyle?.copyWith(
+            color: AppColors.textSecondary,
+            fontSize: 11,
+          ),
+        ),
+      ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const labelSize = 11.0;
+        final textScale =
+            MediaQuery.textScalerOf(context).scale(labelSize) / labelSize;
+        final narrow =
+            constraints.maxWidth < 420 * textScale.clamp(1, double.infinity);
+        final authorAndBadge = [
+          author,
+          if (review.isVerifiedPurchase) _VerifiedBadge(),
+        ];
+        final identity = narrow
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 2,
+                children: authorAndBadge,
+              )
+            : Wrap(
+                spacing: AppSpacing.xxs,
+                runSpacing: 2,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: authorAndBadge,
+              );
+        final titleAndActions = Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: narrow
+                  ? identity
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 2,
+                      children: [identity, ratingAndMetadata],
+                    ),
+            ),
+            if (analysisBadge != null) ...[
+              const SizedBox(width: AppSpacing.xs),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: constraints.maxWidth * .4,
+                ),
+                child: analysisBadge!,
+              ),
+              const SizedBox(width: AppSpacing.xxs),
+            ],
+            menu,
+          ],
+        );
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _Avatar(name: review.authorName),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: narrow
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 2,
+                      children: [titleAndActions, ratingAndMetadata],
+                    )
+                  : titleAndActions,
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -651,31 +717,50 @@ class _RtiBadgeSmall extends StatelessWidget {
         children: [
           Icon(Icons.verified_user_outlined, size: 11, color: color),
           const SizedBox(width: 3),
-          Text(
-            analysis?.isV2 == true
-                ? analysis!.badgeText(context)
-                : (score != null
-                      ? 'RTI $score'
-                      : AppLocalizations.of(context).externalUnanalyzed),
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w900,
-              fontSize: large ? 14 : 11,
+          Flexible(
+            child: Wrap(
+              spacing: 4,
+              runSpacing: 2,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  analysis?.isV2 == true
+                      ? analysis!.badgeText(context)
+                      : (score != null
+                            ? 'RTI $score'
+                            : AppLocalizations.of(context).externalUnanalyzed),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: color,
+                    fontWeight: FontWeight.w900,
+                    fontSize: large ? 14 : 11,
+                  ),
+                ),
+                if (score != null && label?.isNotEmpty == true)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 1,
+                        height: 9,
+                        color: color.withValues(alpha: 0.3),
+                      ),
+                      const SizedBox(width: 4),
+                      Flexible(
+                        child: Text(
+                          label!,
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
+                                color: color,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
             ),
           ),
-          if (score != null && label?.isNotEmpty == true) ...[
-            const SizedBox(width: 4),
-            Container(width: 1, height: 9, color: color.withValues(alpha: 0.3)),
-            const SizedBox(width: 4),
-            Text(
-              label!,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: color,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
           if (hasDetail) ...[
             const SizedBox(width: 2),
             Icon(Icons.chevron_right, size: 10, color: color),
