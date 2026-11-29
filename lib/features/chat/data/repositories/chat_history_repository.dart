@@ -19,8 +19,9 @@ class ChatHistoryRepository {
 
   // Replace local hiding here when DELETE /api/chat/sessions/{id} is available.
   Future<void> hideSessions(String owner, Iterable<int> sessionIds) async {
+    await AppStorage.init();
     final hidden = hiddenSessionIds(owner)..addAll(sessionIds);
-    AppStorage.write(
+    await AppStorage.writeConfirmed(
       'chat_hidden_sessions_$owner',
       jsonEncode(hidden.toList()),
     );

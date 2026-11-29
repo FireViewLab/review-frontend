@@ -1312,6 +1312,7 @@
   "chatHistoryDelete": "会話を削除",
   "chatHistoryDeleteAll": "すべて削除",
   "chatHistoryDeleteConfirm": "この端末の会話一覧から削除しますか？",
+  "chatHistoryDeleteAllProgress": "この端末の会話一覧を整理しています…",
   "chatHistoryDeleteAllConfirm": "この端末の会話一覧からすべて削除しますか？",
   "chatHistoryCancel": "キャンセル",
   "chatHistoryDeleteError": "会話を削除できませんでした。もう一度お試しください。",

@@ -7956,6 +7956,12 @@ abstract class AppLocalizations {
   /// **'이 기기의 대화 목록에서 삭제할까요?'**
   String get chatHistoryDeleteConfirm;
 
+  /// No description provided for @chatHistoryDeleteAllProgress.
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기기의 대화 목록을 정리하고 있어요.'**
+  String get chatHistoryDeleteAllProgress;
+
   /// No description provided for @chatHistoryDeleteAllConfirm.
   ///
   /// In ko, this message translates to:

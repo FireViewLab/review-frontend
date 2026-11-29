@@ -8,5 +8,7 @@ class AppStorage {
   static String? read(String key) => html.window.localStorage[key];
   static void write(String key, String value) =>
       html.window.localStorage[key] = value;
+  static Future<void> writeConfirmed(String key, String value) async =>
+      write(key, value);
   static void remove(String key) => html.window.localStorage.remove(key);
 }

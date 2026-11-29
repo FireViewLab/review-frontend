@@ -13,7 +13,7 @@ class ChatPanelHeader extends StatelessWidget {
     required this.onNew,
     required this.onClose,
     required this.onHistory,
-    required this.historyEnabled,
+    this.historyDisabledReason,
   });
 
   final ChatQuota? quota;
@@ -21,7 +21,7 @@ class ChatPanelHeader extends StatelessWidget {
   final VoidCallback onNew;
   final VoidCallback onClose;
   final VoidCallback? onHistory;
-  final bool historyEnabled;
+  final String? historyDisabledReason;
 
   @override
   Widget build(BuildContext context) {
@@ -94,11 +94,12 @@ class ChatPanelHeader extends StatelessWidget {
                   ),
                 if (onHistory != null)
                   Tooltip(
-                    message: historyEnabled
-                        ? l10n.chatPreviousConversations
-                        : l10n.chatHistoryWait,
+                    message:
+                        historyDisabledReason ?? l10n.chatPreviousConversations,
                     child: TextButton.icon(
-                      onPressed: historyEnabled ? onHistory : null,
+                      onPressed: historyDisabledReason == null
+                          ? onHistory
+                          : null,
                       icon: const Icon(Icons.history_rounded, size: 18),
                       label: Text(l10n.chatPreviousConversations),
                     ),

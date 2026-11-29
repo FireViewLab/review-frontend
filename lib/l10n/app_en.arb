@@ -1326,6 +1326,7 @@
   "chatHistoryDelete": "Delete conversation",
   "chatHistoryDeleteAll": "Delete all",
   "chatHistoryDeleteConfirm": "Remove this conversation from the list on this device?",
+  "chatHistoryDeleteAllProgress": "Removing conversations from this device’s list…",
   "chatHistoryDeleteAllConfirm": "Remove all conversations from the list on this device?",
   "chatHistoryCancel": "Cancel",
   "chatHistoryDeleteError": "Could not delete the conversation. Please try again.",

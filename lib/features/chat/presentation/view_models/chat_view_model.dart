@@ -208,7 +208,8 @@ class ChatViewModel extends Notifier<ChatState> {
     if (!ref.read(isLoggedInProvider) ||
         state.isSending ||
         state.isLoadingMessages ||
-        state.isLoadingSessions) {
+        state.isLoadingSessions ||
+        state.isHidingAllSessions) {
       return;
     }
     state = state.copyWith(
@@ -217,6 +218,7 @@ class ChatViewModel extends Notifier<ChatState> {
       sessionsPage: 0,
       clearFailedSessionsPage: true,
       isLastSessionPage: true,
+      hideAllSessionsFailed: false,
       clearHistoryError: true,
     );
     await _loadSessions(0);
@@ -225,6 +227,7 @@ class ChatViewModel extends Notifier<ChatState> {
   Future<void> loadMoreSessions() async {
     if (!state.isHistoryOpen ||
         state.isLastSessionPage ||
+        state.isHidingAllSessions ||
         state.isLoadingSessions ||
         state.isLoadingMessages ||
         !ref.read(isLoggedInProvider)) {
@@ -287,6 +290,7 @@ class ChatViewModel extends Notifier<ChatState> {
     );
     if (state.sessions.isEmpty &&
         !state.isLastSessionPage &&
+        !state.isHidingAllSessions &&
         state.historyError == null &&
         state.failedSessionsPage == null) {
       await _loadSessions(state.sessionsPage + 1);
@@ -308,36 +312,46 @@ class ChatViewModel extends Notifier<ChatState> {
   Future<bool> hideAllSessions() => _hideSessions(null);
 
   Future<bool> _hideSessions(List<int>? ids) async {
-    if (_isHiding || !ref.read(isLoggedInProvider) || state.isLoadingSessions) {
+    if (_isHiding ||
+        !ref.read(isLoggedInProvider) ||
+        state.isLoadingSessions ||
+        state.isLoadingMessages) {
       return false;
     }
     _isHiding = true;
     final auth = ref.read(authSessionProvider);
+    final hideAll = ids == null;
+    final all =
+        ids?.toSet() ?? state.sessions.map((session) => session.id).toSet();
+    var page = state.sessionsPage;
+    var last = state.isLastSessionPage;
+    if (hideAll) {
+      state = state.copyWith(
+        isHidingAllSessions: true,
+        hideAllSessionsFailed: false,
+      );
+    }
+    var saved = false;
     try {
+      if (ref.read(chatHistoryOwnerProvider).hasError) {
+        ref.invalidate(chatHistoryOwnerProvider);
+      }
       final owner = await ref.read(chatHistoryOwnerProvider.future);
       if (owner == null ||
           !ref.mounted ||
           ref.read(authSessionProvider) != auth) {
         return false;
       }
-      final all =
-          ids?.toSet() ?? state.sessions.map((session) => session.id).toSet();
-      if (ids == null) {
-        var page = state.sessionsPage;
-        var last = state.isLastSessionPage;
-        while (!last) {
-          final result = await _repository.getSessions(page: ++page, size: 20);
-          if (!ref.mounted || ref.read(authSessionProvider) != auth) {
-            return false;
-          }
-          final loaded = result.when(
-            success: (value) => value,
-            failure: (failure) => throw failure,
-          );
-          all.addAll(loaded.items.map((session) => session.id));
-          last = loaded.isLast;
-          page = loaded.page;
-        }
+      while (hideAll && !last) {
+        final result = await _repository.getSessions(page: page + 1, size: 20);
+        if (!ref.mounted || ref.read(authSessionProvider) != auth) return false;
+        final loaded = result.when(
+          success: (value) => value,
+          failure: (failure) => throw failure,
+        );
+        all.addAll(loaded.items.map((session) => session.id));
+        last = loaded.isLast;
+        page = loaded.page;
       }
       await ref.read(chatHistoryRepositoryProvider).hideSessions(owner, all);
       if (!ref.mounted || ref.read(authSessionProvider) != auth) return false;
@@ -345,14 +359,23 @@ class ChatViewModel extends Notifier<ChatState> {
         sessions: state.sessions
             .where((session) => !all.contains(session.id))
             .toList(),
-        isLastSessionPage: ids == null ? true : null,
-        clearFailedSessionsPage: ids == null,
+        sessionsPage: hideAll ? 0 : null,
+        isLastSessionPage: hideAll ? true : null,
+        clearFailedSessionsPage: hideAll,
+        clearHistoryError: hideAll,
       );
+      saved = true;
       return true;
     } catch (_) {
       return false;
     } finally {
       _isHiding = false;
+      if (hideAll && ref.mounted && ref.read(authSessionProvider) == auth) {
+        state = state.copyWith(
+          isHidingAllSessions: false,
+          hideAllSessionsFailed: !saved,
+        );
+      }
     }
   }
 
