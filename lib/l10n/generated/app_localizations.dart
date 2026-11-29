@@ -2862,6 +2862,12 @@ abstract class AppLocalizations {
   /// **'다음 상품 이미지'**
   String get productImageNext;
 
+  /// No description provided for @productImagePosition.
+  ///
+  /// In ko, this message translates to:
+  /// **'상품 이미지 {total}개 중 {current}번째'**
+  String productImagePosition(int current, int total);
+
   /// No description provided for @imagePreviewOpen.
   ///
   /// In ko, this message translates to:

@@ -475,6 +475,7 @@
   "productImageEnlarge": "Enlarge product image",
   "productImagePrevious": "Previous product image",
   "productImageNext": "Next product image",
+  "productImagePosition": "Product image {current} of {total}",
   "imagePreviewOpen": "Enlarge image",
   "imagePreviewTitle": "Image preview",
   "imagePreviewPrevious": "Previous image",
