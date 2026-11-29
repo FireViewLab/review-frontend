@@ -7,7 +7,8 @@ class NotificationListState {
     this.isLast = false,
     this.isLoading = false,
     this.isLoadingMore = false,
-    this.errorMessage,
+    this.loadError,
+    this.readFailures = const {},
     this.failedPage = false,
     this.readingIds = const {},
     this.isMarkingAll = false,
@@ -20,7 +21,11 @@ class NotificationListState {
   final bool isLast;
   final bool isLoading;
   final bool isLoadingMore;
-  final String? errorMessage;
+  final String? loadError;
+
+  /// Failed read requests in the order they failed. A null ID means mark all.
+  final Map<int?, String> readFailures;
+  String? get errorMessage => readFailures.values.lastOrNull ?? loadError;
   final bool failedPage;
   final Set<int> readingIds;
   final bool isMarkingAll;
@@ -34,8 +39,9 @@ class NotificationListState {
     bool? isLast,
     bool? isLoading,
     bool? isLoadingMore,
-    String? errorMessage,
-    bool clearError = false,
+    String? loadError,
+    bool clearLoadError = false,
+    Map<int?, String>? readFailures,
     bool? failedPage,
     Set<int>? readingIds,
     bool? isMarkingAll,
@@ -46,7 +52,8 @@ class NotificationListState {
       isLast: isLast ?? this.isLast,
       isLoading: isLoading ?? this.isLoading,
       isLoadingMore: isLoadingMore ?? this.isLoadingMore,
-      errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
+      loadError: clearLoadError ? null : (loadError ?? this.loadError),
+      readFailures: readFailures ?? this.readFailures,
       failedPage: failedPage ?? this.failedPage,
       readingIds: readingIds ?? this.readingIds,
       isMarkingAll: isMarkingAll ?? this.isMarkingAll,

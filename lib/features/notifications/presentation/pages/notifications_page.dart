@@ -33,6 +33,9 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(notificationListViewModelProvider);
     final vm = ref.read(notificationListViewModelProvider.notifier);
+    final retry = state.isLoading || state.isLoadingMore || state.isMutating
+        ? null
+        : vm.retry;
 
     final scrollView = NotificationListener<ScrollNotification>(
       // 바닥 근처까지 스크롤하면 다음 페이지를 불러온다.
@@ -61,19 +64,17 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.notificationsTitle,
-                          style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(
-                                color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                        ),
-                      ),
-                      TextButton.icon(
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final title = Text(
+                        l10n.notificationsTitle,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              color: AppColors.textPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                      );
+                      final markAll = TextButton.icon(
                         onPressed:
                             !_priceMode &&
                                 !state.isLoading &&
@@ -83,8 +84,31 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                             : null,
                         icon: const Icon(Icons.done_all_rounded, size: 18),
                         label: Text(l10n.notificationsMarkAllRead),
-                      ),
-                    ],
+                      );
+                      const labelSize = 14.0;
+                      final scaledLabelSize = MediaQuery.textScalerOf(
+                        context,
+                      ).scale(labelSize);
+                      if (constraints.maxWidth <
+                          320 * scaledLabelSize / labelSize) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            title,
+                            Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: markAll,
+                            ),
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          Expanded(child: title),
+                          markAll,
+                        ],
+                      );
+                    },
                   ),
                   const SizedBox(height: 16),
                   Wrap(
@@ -143,7 +167,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                         style: const TextStyle(color: AppColors.error),
                       ),
                       TextButton(
-                        onPressed: state.failedPage ? vm.retryMore : vm.refresh,
+                        onPressed: retry,
                         child: Text(AppLocalizations.of(context).actionRetry),
                       ),
                     ],
@@ -179,7 +203,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                 ? const PriceWatchSliver()
                 : _Body(
                     state: state,
-                    onRetry: vm.refresh,
+                    onRetry: retry,
                     onTap: (notification) {
                       vm.markRead(notification.id);
                       final route = notificationRoute(notification.targetUrl);
@@ -224,7 +248,7 @@ class _Body extends StatelessWidget {
   });
 
   final NotificationListState state;
-  final VoidCallback onRetry;
+  final VoidCallback? onRetry;
   final ValueChanged<AppNotification> onTap;
 
   @override
