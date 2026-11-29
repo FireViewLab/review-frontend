@@ -21,6 +21,8 @@ class ChatState {
     this.failedSessionsPage,
     this.isLastSessionPage = true,
     this.isLoadingSessions = false,
+    this.isHidingAllSessions = false,
+    this.hideAllSessionsFailed = false,
     this.isLoadingMessages = false,
     this.historyError,
     this.quota,
@@ -58,6 +60,8 @@ class ChatState {
   final int? failedSessionsPage;
   final bool isLastSessionPage;
   final bool isLoadingSessions;
+  final bool isHidingAllSessions;
+  final bool hideAllSessionsFailed;
   final bool isLoadingMessages;
   final String? historyError;
 
@@ -94,6 +98,7 @@ class ChatState {
     conversationRevision: conversationRevision + 1,
     isLoadingQuota: isLoadingQuota,
     quotaLoadFailed: quotaLoadFailed,
+    isHidingAllSessions: isHidingAllSessions,
   );
 
   bool get hasConversation => messages.isNotEmpty;
@@ -118,6 +123,8 @@ class ChatState {
     bool clearFailedSessionsPage = false,
     bool? isLastSessionPage,
     bool? isLoadingSessions,
+    bool? isHidingAllSessions,
+    bool? hideAllSessionsFailed,
     bool? isLoadingMessages,
     String? historyError,
     bool clearHistoryError = false,
@@ -138,6 +145,9 @@ class ChatState {
           : failedSessionsPage ?? this.failedSessionsPage,
       isLastSessionPage: isLastSessionPage ?? this.isLastSessionPage,
       isLoadingSessions: isLoadingSessions ?? this.isLoadingSessions,
+      isHidingAllSessions: isHidingAllSessions ?? this.isHidingAllSessions,
+      hideAllSessionsFailed:
+          hideAllSessionsFailed ?? this.hideAllSessionsFailed,
       isLoadingMessages: isLoadingMessages ?? this.isLoadingMessages,
       historyError: clearHistoryError
           ? null

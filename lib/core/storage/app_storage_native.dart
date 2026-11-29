@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppStorage {
@@ -32,21 +30,26 @@ class AppStorage {
     if (backend != null) _persist(() => backend.setString(key, value));
   }
 
+  static Future<void> writeConfirmed(String key, String value) async {
+    await init();
+    final backend = _backend;
+    if (backend == null) throw StateError('Persistent storage unavailable');
+    await _persist(() async {
+      await backend.setString(key, value);
+      _memory[key] = value;
+    });
+  }
+
   static void remove(String key) {
     _memory.remove(key);
     final backend = _backend;
     if (backend != null) _persist(() => backend.remove(key));
   }
 
-  static void _persist(Future<void> Function() operation) {
+  static Future<void> _persist(Future<void> Function() operation) {
     // 연속 저장·삭제가 호출 순서대로 반영되도록 한다.
-    _pending = _pending.then((_) async {
-      try {
-        await operation();
-      } on Object {
-        return;
-      }
-    });
-    unawaited(_pending);
+    final result = _pending.then((_) => operation());
+    _pending = result.then<void>((_) {}, onError: (Object _, StackTrace _) {});
+    return result;
   }
 }
