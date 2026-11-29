@@ -86,8 +86,21 @@ class NotificationListViewModel extends Notifier<NotificationListState> {
   UnreadNotificationCount get _unreadCount =>
       ref.read(unreadNotificationCountProvider.notifier);
 
-  Future<void> retryMore() async {
-    if (!state.failedPage) return;
+  Future<void> retry() async {
+    if (state.errorMessage == null ||
+        state.isLoading ||
+        state.isLoadingMore ||
+        state.isMutating) {
+      return;
+    }
+    if (state.failedPage) {
+      await _retryMore();
+    } else {
+      await refresh();
+    }
+  }
+
+  Future<void> _retryMore() async {
     state = state.copyWith(clearError: true, failedPage: false);
     await loadMore();
   }
