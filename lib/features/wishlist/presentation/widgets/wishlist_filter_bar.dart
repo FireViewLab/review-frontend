@@ -139,7 +139,7 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChoiceChip(
+    final chip = ChoiceChip(
       selected: selected,
       onSelected: (_) => onSelected(),
       showCheckmark: false,
@@ -191,6 +191,38 @@ class _FilterChip extends StatelessWidget {
           ],
         ],
       ),
+    );
+
+    return Focus(
+      canRequestFocus: false,
+      includeSemantics: false,
+      onFocusChange: (hasFocus) {
+        if (hasFocus) _revealInFilterRow(context);
+      },
+      child: chip,
+    );
+  }
+
+  void _revealInFilterRow(BuildContext context) {
+    final position = Scrollable.maybeOf(
+      context,
+      axis: Axis.horizontal,
+    )?.position;
+    final target = context.findRenderObject();
+    if (position == null ||
+        !position.hasContentDimensions ||
+        target == null ||
+        !target.attached) {
+      return;
+    }
+
+    position.ensureVisible(
+      target,
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+    );
+    position.ensureVisible(
+      target,
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart,
     );
   }
 }
