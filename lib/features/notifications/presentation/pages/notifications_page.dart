@@ -64,19 +64,17 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.notificationsTitle,
-                          style: Theme.of(context).textTheme.headlineSmall
-                              ?.copyWith(
-                                color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                        ),
-                      ),
-                      TextButton.icon(
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final title = Text(
+                        l10n.notificationsTitle,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
+                              color: AppColors.textPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                      );
+                      final markAll = TextButton.icon(
                         onPressed:
                             !_priceMode &&
                                 !state.isLoading &&
@@ -86,8 +84,31 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                             : null,
                         icon: const Icon(Icons.done_all_rounded, size: 18),
                         label: Text(l10n.notificationsMarkAllRead),
-                      ),
-                    ],
+                      );
+                      const labelSize = 14.0;
+                      final scaledLabelSize = MediaQuery.textScalerOf(
+                        context,
+                      ).scale(labelSize);
+                      if (constraints.maxWidth <
+                          320 * scaledLabelSize / labelSize) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            title,
+                            Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: markAll,
+                            ),
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          Expanded(child: title),
+                          markAll,
+                        ],
+                      );
+                    },
                   ),
                   const SizedBox(height: 16),
                   Wrap(
