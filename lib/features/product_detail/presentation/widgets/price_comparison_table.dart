@@ -4,7 +4,7 @@ import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/product_detail.dart';
 import 'package:re_view_front/shared/presentation/product_formatters.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:re_view_front/shared/presentation/purchase_link.dart';
 
 class PriceComparisonTable extends StatefulWidget {
   const PriceComparisonTable({
@@ -285,10 +285,8 @@ class _BuyButton extends StatelessWidget {
     const tapTarget = MaterialTapTargetSize.shrinkWrap;
 
     final l10n = AppLocalizations.of(context);
-    final uri = _purchaseUri(comparison.url);
-    final onPressed = uri == null
-        ? null
-        : () => _openPurchaseLink(context, uri);
+    final uri = purchaseLinkUri(comparison.url);
+    final onPressed = uri == null ? null : () => openPurchaseLink(context, uri);
     final label = Text(
       uri == null ? l10n.detailPurchaseLinkUnavailable : comparison.linkLabel,
       textAlign: TextAlign.center,
@@ -332,47 +330,6 @@ class _BuyButton extends StatelessWidget {
       child: label,
     );
   }
-}
-
-final _invalidUrlCharacters = RegExp(
-  r'[\s\x00-\x1f\x7f\\]|%(?![0-9a-fA-F]{2})',
-);
-final _invalidHostCharacters = RegExp(r'[\s\x00-\x1f\x7f%/#?@<>^|\\]');
-
-Uri? _purchaseUri(String? value) {
-  final url = value?.trim();
-  if (url == null || _invalidUrlCharacters.hasMatch(url)) return null;
-  final uri = Uri.tryParse(url);
-  if (uri == null ||
-      (!uri.isScheme('http') && !uri.isScheme('https')) ||
-      uri.host.isEmpty ||
-      uri.userInfo.isNotEmpty) {
-    return null;
-  }
-
-  try {
-    if (uri.port < 0 ||
-        uri.port > 65535 ||
-        _invalidHostCharacters.hasMatch(Uri.decodeComponent(uri.host))) {
-      return null;
-    }
-  } on FormatException {
-    return null;
-  }
-  return uri;
-}
-
-Future<void> _openPurchaseLink(BuildContext context, Uri uri) async {
-  try {
-    if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
-  } catch (_) {
-    // Launch errors and platform rejections use the same feedback.
-  }
-  if (!context.mounted) return;
-  final l10n = AppLocalizations.of(context);
-  ScaffoldMessenger.maybeOf(
-    context,
-  )?.showSnackBar(SnackBar(content: Text(l10n.detailPurchaseLinkFailed)));
 }
 
 class _ExpandButton extends StatelessWidget {

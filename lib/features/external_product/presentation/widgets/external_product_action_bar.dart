@@ -8,6 +8,7 @@ import 'package:re_view_front/features/external_product/domain/entities/external
 import 'package:re_view_front/features/external_product/presentation/view_models/external_actions_view_model.dart';
 import 'package:re_view_front/features/external_product/presentation/widgets/external_action_notice.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
+import 'package:re_view_front/shared/widgets/product_compact_actions.dart';
 
 VoidCallback? externalProductShopAction(ExternalProduct product) {
   final url = Uri.tryParse(product.url ?? '');
@@ -82,46 +83,15 @@ class _ExternalProductActionBar extends ConsumerWidget {
     }
 
     if (compact) {
-      return Row(
-        children: [
-          IconButton.outlined(
-            isSelected: state.wished,
-            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-            onPressed: state.busy || state.initializing
-                ? null
-                : () => act(true),
-            tooltip: state.wished ? l.externalWishRemove : l.externalWishAdd,
-            icon: Icon(state.wished ? Icons.favorite : Icons.favorite_border),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: FilledButton(
-              style: FilledButton.styleFrom(padding: const EdgeInsets.all(8)),
-              onPressed: state.busy || state.initializing || state.cartAdded
-                  ? null
-                  : () => act(false),
-              child: Text(
-                state.cartAdded ? l.externalCartAdded : l.externalCartAdd,
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ),
-          if (onVisitShop != null) ...[
-            const SizedBox(width: 8),
-            Expanded(
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.all(8),
-                ),
-                onPressed: onVisitShop,
-                child: Text(
-                  l.extProductVisitShopGeneric,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
-          ],
-        ],
+      return ProductCompactActions(
+        wished: state.wished,
+        cartAdded: state.cartAdded,
+        onWishlist: state.busy || state.initializing ? null : () => act(true),
+        onCart: state.busy || state.initializing || state.cartAdded
+            ? null
+            : () => act(false),
+        shopLabel: onVisitShop == null ? null : l.extProductVisitShopGeneric,
+        onVisitShop: onVisitShop,
       );
     }
 
