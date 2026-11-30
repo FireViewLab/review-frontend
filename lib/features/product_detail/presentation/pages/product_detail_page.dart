@@ -5,6 +5,8 @@ import 'package:re_view_front/features/product_detail/domain/entities/product_an
 import 'package:re_view_front/shared/widgets/product_report_card.dart';
 import 'package:re_view_front/features/external_product/domain/entities/external_product_ref.dart';
 import 'package:flutter/material.dart';
+import 'package:re_view_front/app/responsive/breakpoints.dart';
+import 'package:re_view_front/features/product_detail/presentation/widgets/product_detail_page/legacy_product_sticky_actions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
@@ -68,8 +70,19 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
       return const Center(child: CircularProgressIndicator());
     }
 
+    final media = MediaQuery.sizeOf(context);
+    final compact = media.width < AppBreakpoints.tabletMin;
     return Scaffold(
-      floatingActionButton: ScrollToTopButton(controller: _scrollController),
+      floatingActionButton: ScrollToTopButton(
+        controller: _scrollController,
+        besideChat: compact && media.height < 480,
+      ),
+      bottomNavigationBar: compact && state is ProductDetailSuccess
+          ? LegacyProductStickyActions(
+              key: ValueKey(state.detail.id),
+              detail: state.detail,
+            )
+          : null,
       backgroundColor: AppColors.surface,
       body: CustomScrollView(
         controller: _scrollController,
@@ -109,6 +122,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
                 ) =>
                   _DetailContent(
                     detail: detail,
+                    showGalleryWishlist: !compact,
                     reviews: reviews,
                     reviewInsight: reviewInsight,
                     similarProducts: similarProducts,
@@ -139,6 +153,7 @@ class _ProductDetailPageState extends ConsumerState<ProductDetailPage> {
 class _DetailContent extends StatelessWidget {
   const _DetailContent({
     required this.detail,
+    required this.showGalleryWishlist,
     required this.reviews,
     required this.reviewInsight,
     required this.similarProducts,
@@ -154,6 +169,7 @@ class _DetailContent extends StatelessWidget {
 
   final List<AnalysisTrendPoint> trend;
   final ProductDetail detail;
+  final bool showGalleryWishlist;
   final List<ProductReview> reviews;
   final ReviewInsight reviewInsight;
   final List<SimilarProduct> similarProducts;
@@ -178,6 +194,7 @@ class _DetailContent extends StatelessWidget {
           gallery: ProductImageGallery(
             productId: detail.id,
             imageUrls: detail.imageUrls,
+            showWishlist: showGalleryWishlist,
           ),
           information: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

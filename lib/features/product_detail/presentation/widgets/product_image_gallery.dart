@@ -11,13 +11,15 @@ class ProductImageGallery extends StatelessWidget {
     super.key,
     required this.productId,
     required this.imageUrls,
+    this.showWishlist = true,
   });
   final int productId;
   final List<String> imageUrls;
+  final bool showWishlist;
   @override
   Widget build(BuildContext context) => ProductImageViewer(
     imageUrls: imageUrls,
-    trailingAction: _WishlistButton(productId: productId),
+    trailingAction: showWishlist ? _WishlistButton(productId: productId) : null,
   );
 }
 
