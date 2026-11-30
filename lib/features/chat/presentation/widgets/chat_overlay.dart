@@ -160,7 +160,7 @@ class _ChatLauncherLayout extends ConsumerWidget {
     final edge = isMobile ? AppSpacing.md : AppSpacing.lg;
     final uri = router.routerDelegate.currentConfiguration.uri;
     final actionPath = ExternalProductRef.fromRoute(uri)?.routePath ?? uri.path;
-    final actionBarHeight = isMobile
+    final actionBarHeight = media.size.width < AppBreakpoints.tabletMin
         ? ref.watch(bottomActionBarHeightProvider(actionPath))
         : 0.0;
     final bottom =

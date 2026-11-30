@@ -1,6 +1,7 @@
 import 'package:re_view_front/shared/presentation/action_feedback.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:re_view_front/core/providers/core_providers.dart';
+import 'package:re_view_front/core/result/result.dart';
 import 'package:re_view_front/features/cart/data/datasources/cart_remote_data_source.dart';
 import 'package:re_view_front/features/cart/data/repositories/cart_repository_impl.dart';
 import 'package:re_view_front/features/cart/domain/entities/cart_item.dart';
@@ -85,16 +86,16 @@ class CartButtonNotifier extends AsyncNotifier<bool> {
     return productIds.contains(_productId);
   }
 
-  Future<void> add() async {
-    if (_isAdding || state.value == true) return;
-    if (_productId <= 0) return;
-    if (!ref.read(isLoggedInProvider)) return;
+  Future<Result<void>?> add() async {
+    if (_isAdding || state.value == true) return null;
+    if (_productId <= 0) return null;
+    if (!ref.read(isLoggedInProvider)) return null;
 
     final generation = _generation;
     _isAdding = true;
     final result = await ref.read(updateCartUseCaseProvider).add(_productId);
 
-    if (!ref.mounted || generation != _generation) return;
+    if (!ref.mounted || generation != _generation) return null;
     _isAdding = false;
     result.when(
       success: (_) {
@@ -104,6 +105,7 @@ class CartButtonNotifier extends AsyncNotifier<bool> {
       },
       failure: (_) => state = const AsyncData(false),
     );
+    return result;
   }
 }
 
