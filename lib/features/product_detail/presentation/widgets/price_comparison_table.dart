@@ -284,58 +284,95 @@ class _BuyButton extends StatelessWidget {
     const padding = EdgeInsets.symmetric(horizontal: AppSpacing.sm);
     const tapTarget = MaterialTapTargetSize.shrinkWrap;
 
-    void openUrl() {
-      final url = comparison.url;
-      if (url != null && url.isNotEmpty) {
-        launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-      }
-    }
+    final l10n = AppLocalizations.of(context);
+    final uri = _purchaseUri(comparison.url);
+    final onPressed = uri == null
+        ? null
+        : () => _openPurchaseLink(context, uri);
+    final label = Text(
+      uri == null ? l10n.detailPurchaseLinkUnavailable : comparison.linkLabel,
+      textAlign: TextAlign.center,
+    );
+    final labelStyle = Theme.of(context).textTheme.labelSmall;
 
     if (comparison.isLowest) {
       return FilledButton(
-        onPressed: openUrl,
+        onPressed: onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: AppColors.onPrimary,
           elevation: 0,
           padding: padding,
           minimumSize: buttonSize,
-
-          tapTargetSize: tapTarget,
-          shape: shape,
-        ),
-        child: Text(
-          comparison.linkLabel,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: AppColors.onPrimary,
+          textStyle: labelStyle?.copyWith(
             fontWeight: FontWeight.w800,
             fontSize: 11,
           ),
+          tapTargetSize: tapTarget,
+          shape: shape,
         ),
+        child: label,
       );
     }
 
     return OutlinedButton(
-      onPressed: openUrl,
+      onPressed: onPressed,
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primary,
-        side: const BorderSide(color: AppColors.primary),
+        side: uri == null ? null : const BorderSide(color: AppColors.primary),
         padding: padding,
         minimumSize: buttonSize,
-
-        tapTargetSize: tapTarget,
-        shape: shape,
-      ),
-      child: Text(
-        comparison.linkLabel,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: AppColors.primary,
+        textStyle: labelStyle?.copyWith(
           fontWeight: FontWeight.w700,
           fontSize: 11,
         ),
+        tapTargetSize: tapTarget,
+        shape: shape,
       ),
+      child: label,
     );
   }
+}
+
+final _invalidUrlCharacters = RegExp(
+  r'[\s\x00-\x1f\x7f\\]|%(?![0-9a-fA-F]{2})',
+);
+final _invalidHostCharacters = RegExp(r'[\s\x00-\x1f\x7f%/#?@<>^|\\]');
+
+Uri? _purchaseUri(String? value) {
+  final url = value?.trim();
+  if (url == null || _invalidUrlCharacters.hasMatch(url)) return null;
+  final uri = Uri.tryParse(url);
+  if (uri == null ||
+      (!uri.isScheme('http') && !uri.isScheme('https')) ||
+      uri.host.isEmpty ||
+      uri.userInfo.isNotEmpty) {
+    return null;
+  }
+
+  try {
+    if (uri.port < 0 ||
+        uri.port > 65535 ||
+        _invalidHostCharacters.hasMatch(Uri.decodeComponent(uri.host))) {
+      return null;
+    }
+  } on FormatException {
+    return null;
+  }
+  return uri;
+}
+
+Future<void> _openPurchaseLink(BuildContext context, Uri uri) async {
+  try {
+    if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
+  } catch (_) {
+    // Launch errors and platform rejections use the same feedback.
+  }
+  if (!context.mounted) return;
+  final l10n = AppLocalizations.of(context);
+  ScaffoldMessenger.maybeOf(
+    context,
+  )?.showSnackBar(SnackBar(content: Text(l10n.detailPurchaseLinkFailed)));
 }
 
 class _ExpandButton extends StatelessWidget {
