@@ -3563,6 +3563,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailLowestPrice => '最低价';
 
   @override
+  String get detailPurchaseLinkUnavailable => '购买链接不可用';
+
+  @override
+  String get detailPurchaseLinkFailed => '无法打开购买链接，请重试。';
+
+  @override
   String get detailShipping => '配送';
 
   @override

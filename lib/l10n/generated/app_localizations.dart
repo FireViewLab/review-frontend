@@ -6846,6 +6846,18 @@ abstract class AppLocalizations {
   /// **'최저가'**
   String get detailLowestPrice;
 
+  /// No description provided for @detailPurchaseLinkUnavailable.
+  ///
+  /// In ko, this message translates to:
+  /// **'구매 링크 이용 불가'**
+  String get detailPurchaseLinkUnavailable;
+
+  /// No description provided for @detailPurchaseLinkFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'구매 링크를 열지 못했습니다. 다시 시도해 주세요.'**
+  String get detailPurchaseLinkFailed;
+
   /// No description provided for @detailShipping.
   ///
   /// In ko, this message translates to:

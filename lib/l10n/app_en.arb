@@ -1140,6 +1140,8 @@
   "detailShowHiddenReviews": "Show {count} reviews below your threshold",
   "detailMoreReviewsRemaining": "More reviews ({count} remaining)",
   "detailLowestPrice": "Lowest price",
+  "detailPurchaseLinkUnavailable": "Link unavailable",
+  "detailPurchaseLinkFailed": "Could not open the purchase link. Please try again.",
   "detailShipping": "Shipping",
   "detailCompareAllSellers": "Compare prices from all {count} sellers",
   "detailInsights": "Review insights",

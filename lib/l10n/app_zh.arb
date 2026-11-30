@@ -1126,6 +1126,8 @@
   "detailShowHiddenReviews": "显示低于设置门槛的 {count} 条评价",
   "detailMoreReviewsRemaining": "查看更多评价（剩余 {count} 条）",
   "detailLowestPrice": "最低价",
+  "detailPurchaseLinkUnavailable": "购买链接不可用",
+  "detailPurchaseLinkFailed": "无法打开购买链接，请重试。",
   "detailShipping": "配送",
   "detailCompareAllSellers": "比较全部 {count} 家卖家的价格",
   "detailInsights": "评价洞察",

@@ -3767,6 +3767,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailLowestPrice => 'Lowest price';
 
   @override
+  String get detailPurchaseLinkUnavailable => 'Link unavailable';
+
+  @override
+  String get detailPurchaseLinkFailed =>
+      'Could not open the purchase link. Please try again.';
+
+  @override
   String get detailShipping => 'Shipping';
 
   @override
