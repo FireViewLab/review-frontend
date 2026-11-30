@@ -156,12 +156,19 @@ class _WebImage extends StatefulWidget {
   State<_WebImage> createState() => _WebImageState();
 }
 
+enum _WebImageSource { thumbnail, original, placeholder }
+
 class _WebImageState extends State<_WebImage> {
   double? _aspectRatio;
-  bool _failed = false;
-  bool _thumbnailFailed = false;
+  late _WebImageSource _source = _initialSource;
+  // A URL can reappear after a swap, so each display attempt gets a new key.
   Object _attempt = Object();
   Object? _activeInstance;
+
+  _WebImageSource get _initialSource =>
+      widget.thumbnailUrl != null && widget.thumbnailUrl != widget.url
+      ? _WebImageSource.thumbnail
+      : _WebImageSource.original;
 
   @override
   void didUpdateWidget(_WebImage oldWidget) {
@@ -169,10 +176,7 @@ class _WebImageState extends State<_WebImage> {
     final urlsChanged =
         oldWidget.url != widget.url ||
         oldWidget.thumbnailUrl != widget.thumbnailUrl;
-    if (urlsChanged) {
-      _failed = false;
-      _thumbnailFailed = false;
-    }
+    if (urlsChanged) _source = _initialSource;
     if (urlsChanged || oldWidget.intrinsicHeight != widget.intrinsicHeight) {
       _invalidateAttempt();
     }
@@ -191,11 +195,11 @@ class _WebImageState extends State<_WebImage> {
 
   @override
   Widget build(BuildContext context) {
-    if (_failed) return _withAspectRatio(widget.placeholder);
-    final thumbnailUrl = widget.thumbnailUrl;
-    final useThumbnail =
-        thumbnailUrl != null && thumbnailUrl != widget.url && !_thumbnailFailed;
-    final loadedUrl = useThumbnail ? thumbnailUrl : widget.url;
+    if (_source == _WebImageSource.placeholder) {
+      return _withAspectRatio(widget.placeholder);
+    }
+    final useThumbnail = _source == _WebImageSource.thumbnail;
+    final loadedUrl = useThumbnail ? widget.thumbnailUrl! : widget.url;
     final attempt = _attempt;
     final intrinsicHeight = widget.intrinsicHeight;
     final objectFit = widget.objectFit;
@@ -235,12 +239,9 @@ class _WebImageState extends State<_WebImage> {
                   if (!_isCurrent(attempt, instance)) return;
                   setState(() {
                     _invalidateAttempt();
-                    // Retry a failed thumbnail once with the original URL.
-                    if (useThumbnail) {
-                      _thumbnailFailed = true;
-                    } else {
-                      _failed = true;
-                    }
+                    _source = useThumbnail
+                        ? _WebImageSource.original
+                        : _WebImageSource.placeholder;
                   });
                 },
               );
