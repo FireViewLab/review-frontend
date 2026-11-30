@@ -47,6 +47,12 @@ class AnalysisDisplay {
   }
 
   bool get isV2 => contractVersion == 'v2';
+
+  bool get isAttentionReview {
+    final reportedLevel = (reportedLevelV4 ?? level)?.trim().toUpperCase();
+    return isV2 && (reportedLevel == 'WARN' || reportedLevel == 'DANGER');
+  }
+
   bool get hasResult =>
       isV2 || score != null || level != null || reasons.isNotEmpty;
   List<String> get displayReasons =>

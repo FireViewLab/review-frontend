@@ -377,7 +377,7 @@ class _Ready extends ConsumerStatefulWidget {
 
 class _ReadyState extends ConsumerState<_Ready> {
   // The last list filter stays independent of the gallery view.
-  bool _photoOnly = false, _photoView = false;
+  bool _photoOnly = false, _photoView = false, _attentionOnly = false;
   ExternalProductState get state => widget.state;
   ExternalProduct get product => widget.product;
   VoidCallback get onLoadMore => widget.onLoadMore;
@@ -385,7 +385,7 @@ class _ReadyState extends ConsumerState<_Ready> {
   List<ExternalReview>? _cachedSource;
   Object? _cachedOptions;
   List<ExternalReview> _cachedReviews = const [];
-  int _photoReviewCount = 0;
+  int _photoReviewCount = 0, _attentionReviewCount = 0;
   // 섹션 바로가기 대상.
   final _progressKey = GlobalKey();
   final _summaryKey = GlobalKey();
@@ -393,7 +393,12 @@ class _ReadyState extends ConsumerState<_Ready> {
   final _reviewsKey = GlobalKey();
   final _descriptionKey = GlobalKey();
   List<ExternalReview> _prepareReviews(String? sortOrder, bool hasPreferences) {
-    final options = (sortOrder, hasPreferences, _photoOnly || _photoView);
+    final options = (
+      sortOrder,
+      hasPreferences,
+      _photoOnly || _photoView,
+      _attentionOnly,
+    );
     if (identical(_cachedSource, state.reviews) && _cachedOptions == options) {
       return _cachedReviews;
     }
@@ -404,7 +409,12 @@ class _ReadyState extends ConsumerState<_Ready> {
         review: validReviewImages(review.images).isNotEmpty,
     };
     _photoReviewCount = hasPhotos.values.where((v) => v).length;
-    final reviews = state.reviews.indexed.toList();
+    final attentionReviews = state.reviews
+        .where((review) => review.analysisDisplay.isAttentionReview)
+        .toList();
+    _attentionReviewCount = attentionReviews.length;
+    final reviews = (_attentionOnly ? attentionReviews : state.reviews).indexed
+        .toList();
     if (hasPreferences) {
       reviews.sort((a, b) {
         if (sortOrder == 'HELPFUL') {
@@ -445,6 +455,12 @@ class _ReadyState extends ConsumerState<_Ready> {
       preferences?.reviewSortOrder,
       preferences != null,
     );
+    final hasNoReviews =
+        state.reviews.isEmpty &&
+        state.phase == ExternalProductPhase.ready &&
+        state.collectionError == null;
+    final hasNoAttentionMatches =
+        _attentionOnly && state.reviews.isNotEmpty && visibleReviews.isEmpty;
     final image = ProductImageViewer(imageUrls: product.galleryImages);
 
     final summary = ExternalProductSummary(
@@ -571,10 +587,14 @@ class _ReadyState extends ConsumerState<_Ready> {
               ReviewPhotoToolbar(
                 photoOnly: _photoOnly,
                 photoView: _photoView,
+                attentionOnly: _attentionOnly,
                 loadedCount: state.reviews.length,
                 photoReviewCount: _photoReviewCount,
+                attentionReviewCount: _attentionReviewCount,
                 onPhotoOnlyChanged: (v) => setState(() => _photoOnly = v),
                 onPhotoViewChanged: (v) => setState(() => _photoView = v),
+                onAttentionOnlyChanged: (v) =>
+                    setState(() => _attentionOnly = v),
               ),
               const SizedBox(height: AppSpacing.sm),
               if (collectionStatus != null) ...[
@@ -584,14 +604,14 @@ class _ReadyState extends ConsumerState<_Ready> {
             ],
           ),
         ),
-        if (state.reviews.isEmpty &&
-            state.phase == ExternalProductPhase.ready &&
-            state.collectionError == null)
+        if (hasNoReviews || hasNoAttentionMatches)
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
               child: Text(
-                l10n.extProductReviewsEmpty,
+                hasNoReviews
+                    ? l10n.extProductReviewsEmpty
+                    : l10n.detailNoMatchingReviews,
                 textAlign: TextAlign.center,
                 style: textTheme.bodyMedium?.copyWith(
                   color: AppColors.textSecondary,
