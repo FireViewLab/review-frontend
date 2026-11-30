@@ -3613,6 +3613,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get detailLowestPrice => '最安値';
 
   @override
+  String get detailPurchaseLinkUnavailable => '購入リンクなし';
+
+  @override
+  String get detailPurchaseLinkFailed => '購入リンクを開けませんでした。もう一度お試しください。';
+
+  @override
   String get detailShipping => '配送';
 
   @override

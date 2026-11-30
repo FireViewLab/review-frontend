@@ -1951,6 +1951,8 @@
   "detailMoreReviewsRemaining": "리뷰 더보기 ({count}개 남음)",
   "@detailMoreReviewsRemaining": {"placeholders": {"count": {"type": "int"}}},
   "detailLowestPrice": "최저가",
+  "detailPurchaseLinkUnavailable": "구매 링크 이용 불가",
+  "detailPurchaseLinkFailed": "구매 링크를 열지 못했습니다. 다시 시도해 주세요.",
   "detailShipping": "배송",
   "detailCompareAllSellers": "전체 {count}개 판매처 가격 비교",
   "@detailCompareAllSellers": {"placeholders": {"count": {"type": "int"}}},

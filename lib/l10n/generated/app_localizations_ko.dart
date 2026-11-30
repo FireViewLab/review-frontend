@@ -3615,6 +3615,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get detailLowestPrice => '최저가';
 
   @override
+  String get detailPurchaseLinkUnavailable => '구매 링크 이용 불가';
+
+  @override
+  String get detailPurchaseLinkFailed => '구매 링크를 열지 못했습니다. 다시 시도해 주세요.';
+
+  @override
   String get detailShipping => '배송';
 
   @override

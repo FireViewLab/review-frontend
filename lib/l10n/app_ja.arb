@@ -1126,6 +1126,8 @@
   "detailShowHiddenReviews": "設定基準未満のレビュー{count}件を表示",
   "detailMoreReviewsRemaining": "レビューをもっと見る（残り{count}件）",
   "detailLowestPrice": "最安値",
+  "detailPurchaseLinkUnavailable": "購入リンクなし",
+  "detailPurchaseLinkFailed": "購入リンクを開けませんでした。もう一度お試しください。",
   "detailShipping": "配送",
   "detailCompareAllSellers": "全{count}店舗の価格を比較",
   "detailInsights": "レビューのインサイト",
