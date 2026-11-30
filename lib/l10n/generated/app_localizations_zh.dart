@@ -332,6 +332,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeRecentSearchDeleteAll => '全部删除';
 
   @override
+  String homeRecentSearchDelete(String query) {
+    return '从最近搜索中删除“$query”';
+  }
+
+  @override
   String get homeRecentSearchEmpty => '暂无最近搜索词。';
 
   @override

@@ -110,6 +110,7 @@
   "homeSearchSuggestionsHint": "Type at least 2 characters to see related searches.",
   "homeRecentSearchTitle": "Recent Searches",
   "homeRecentSearchDeleteAll": "Clear All",
+  "homeRecentSearchDelete": "Remove “{query}” from recent searches",
   "homeRecentSearchEmpty": "No recent searches.",
   "homePopularSearchTitle": "Popular",
   "homeSearchProductsTitle": "Suggested Products",

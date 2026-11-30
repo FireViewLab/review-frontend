@@ -101,6 +101,7 @@
   "homeSearchSuggestionsHint": "输入2个以上字符即可显示相关搜索词。",
   "homeRecentSearchTitle": "最近搜索",
   "homeRecentSearchDeleteAll": "全部删除",
+  "homeRecentSearchDelete": "从最近搜索中删除“{query}”",
   "homeRecentSearchEmpty": "暂无最近搜索词。",
   "homePopularSearchTitle": "热门搜索",
   "homeSearchProductsTitle": "推荐商品",

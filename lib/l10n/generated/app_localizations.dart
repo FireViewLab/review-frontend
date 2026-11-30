@@ -708,6 +708,12 @@ abstract class AppLocalizations {
   /// **'전체 삭제'**
   String get homeRecentSearchDeleteAll;
 
+  /// 최근 검색어 하나를 삭제하는 버튼의 접근성 레이블
+  ///
+  /// In ko, this message translates to:
+  /// **'최근 검색어 ‘{query}’ 삭제'**
+  String homeRecentSearchDelete(String query);
+
   /// 최근 검색어 없음 메시지
   ///
   /// In ko, this message translates to:

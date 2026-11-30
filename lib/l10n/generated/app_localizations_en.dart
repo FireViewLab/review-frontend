@@ -342,6 +342,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeRecentSearchDeleteAll => 'Clear All';
 
   @override
+  String homeRecentSearchDelete(String query) {
+    return 'Remove “$query” from recent searches';
+  }
+
+  @override
   String get homeRecentSearchEmpty => 'No recent searches.';
 
   @override

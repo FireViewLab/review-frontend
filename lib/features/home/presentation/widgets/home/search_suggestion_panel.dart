@@ -136,17 +136,20 @@ class SearchSuggestionPanel extends StatelessWidget {
                   message: AppLocalizations.of(context).homeRecentSearchEmpty,
                 )
               else
-                Wrap(
-                  spacing: AppSpacing.xs,
-                  runSpacing: AppSpacing.xs,
-                  children: [
-                    for (final query in recentQueries)
-                      _RecentSearchChip(
-                        label: query,
-                        onPressed: () => onRecentQueryPressed(query),
-                        onDeleted: () => onRecentQueryDeleted(query),
-                      ),
-                  ],
+                FocusTraversalGroup(
+                  policy: WidgetOrderTraversalPolicy(),
+                  child: Wrap(
+                    spacing: AppSpacing.xs,
+                    runSpacing: AppSpacing.xs,
+                    children: [
+                      for (final query in recentQueries)
+                        _RecentSearchChip(
+                          label: query,
+                          onPressed: () => onRecentQueryPressed(query),
+                          onDeleted: () => onRecentQueryDeleted(query),
+                        ),
+                    ],
+                  ),
                 ),
               const SizedBox(height: AppSpacing.md),
               const Divider(height: 1, color: AppColors.border),
@@ -301,61 +304,89 @@ class _RecentSearchChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _PlainPanelChip(
-      onPressed: onPressed,
-      backgroundColor: AppColors.background,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.access_time,
-            size: 14,
-            color: AppColors.textTertiary,
-          ),
-          const SizedBox(width: 4),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: AppColors.textPrimary,
-                fontWeight: FontWeight.w600,
+    final removeLabel = AppLocalizations.of(
+      context,
+    ).homeRecentSearchDelete(label);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 220),
+      child: Material(
+        color: AppColors.background,
+        shape: const StadiumBorder(side: BorderSide(color: AppColors.border)),
+        clipBehavior: Clip.antiAlias,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: TextButton(
+                onPressed: onPressed,
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(0, kMinInteractiveDimension),
+                  padding: const EdgeInsetsDirectional.only(
+                    start: AppSpacing.sm,
+                    end: AppSpacing.xxs,
+                  ),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  foregroundColor: AppColors.textPrimary,
+                  textStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.access_time,
+                      size: 14,
+                      color: AppColors.textTertiary,
+                    ),
+                    const SizedBox(width: AppSpacing.xxs),
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 4),
-          InkWell(
-            borderRadius: BorderRadius.circular(999),
-            onTap: onDeleted,
-            child: const Padding(
-              padding: EdgeInsets.all(2),
-              child: Icon(Icons.close, size: 14, color: AppColors.textTertiary),
+            Tooltip(
+              message: removeLabel,
+              excludeFromSemantics: true,
+              child: SizedBox.square(
+                dimension: kMinInteractiveDimension,
+                child: IconButton(
+                  onPressed: onDeleted,
+                  padding: EdgeInsets.zero,
+                  icon: Icon(
+                    Icons.close,
+                    size: 14,
+                    color: AppColors.textTertiary,
+                    semanticLabel: removeLabel,
+                  ),
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 }
 
 class _PlainPanelChip extends StatelessWidget {
-  const _PlainPanelChip({
-    required this.child,
-    required this.onPressed,
-    this.backgroundColor = AppColors.surface,
-  });
+  const _PlainPanelChip({required this.child, required this.onPressed});
 
   final Widget child;
   final VoidCallback onPressed;
-  final Color backgroundColor;
 
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 220),
       child: Material(
-        color: backgroundColor,
+        color: AppColors.surface,
         shape: const StadiumBorder(side: BorderSide(color: AppColors.border)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

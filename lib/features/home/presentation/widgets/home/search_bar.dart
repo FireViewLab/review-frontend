@@ -217,6 +217,7 @@ class _SearchBarState extends State<SearchBar> {
       _controller.text = query;
       _controller.selection = TextSelection.collapsed(offset: query.length);
     }
+    _suggestions.close();
     _effectiveFocusNode.unfocus();
     _saveRecentQuery(query);
     if (byIcon && widget.onSearchPressed != null) {
