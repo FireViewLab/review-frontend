@@ -1544,6 +1544,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get recentRecordUnavailable => '최근 본 기록에 필요한 상품 식별 정보를 확인하지 못했어요.';
 
   @override
+  String reviewAttentionOnly(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '주의 필요 리뷰만 ($countString)';
+  }
+
+  @override
   String get reviewPhotoOnly => '사진 있는 리뷰';
 
   @override

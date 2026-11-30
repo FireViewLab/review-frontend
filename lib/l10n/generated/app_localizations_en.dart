@@ -1585,6 +1585,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'The product ID needed for server view history is unavailable.';
 
   @override
+  String reviewAttentionOnly(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Needs attention only ($countString)';
+  }
+
+  @override
   String get reviewPhotoOnly => 'Reviews with photos';
 
   @override

@@ -1541,6 +1541,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get recentRecordUnavailable => '閲覧履歴に必要な商品識別情報を確認できません。';
 
   @override
+  String reviewAttentionOnly(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '要注意のレビューのみ（$countString件）';
+  }
+
+  @override
   String get reviewPhotoOnly => '写真付きレビュー';
 
   @override
