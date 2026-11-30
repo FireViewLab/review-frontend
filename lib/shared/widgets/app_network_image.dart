@@ -156,29 +156,54 @@ class _WebImage extends StatefulWidget {
   State<_WebImage> createState() => _WebImageState();
 }
 
+enum _WebImageSource { thumbnail, original, placeholder }
+
 class _WebImageState extends State<_WebImage> {
   double? _aspectRatio;
-  bool _failed = false;
-  bool _thumbnailFailed = false;
+  late _WebImageSource _source = _initialSource;
+  // A URL can reappear after a swap, so each display attempt gets a new key.
+  Object _attempt = Object();
+  Object? _activeInstance;
+
+  _WebImageSource get _initialSource =>
+      widget.thumbnailUrl != null && widget.thumbnailUrl != widget.url
+      ? _WebImageSource.thumbnail
+      : _WebImageSource.original;
 
   @override
   void didUpdateWidget(_WebImage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.url != widget.url ||
-        oldWidget.thumbnailUrl != widget.thumbnailUrl) {
-      _failed = false;
-      _thumbnailFailed = false;
-      _aspectRatio = null;
+    final urlsChanged =
+        oldWidget.url != widget.url ||
+        oldWidget.thumbnailUrl != widget.thumbnailUrl;
+    if (urlsChanged) _source = _initialSource;
+    if (urlsChanged || oldWidget.intrinsicHeight != widget.intrinsicHeight) {
+      _invalidateAttempt();
     }
   }
 
+  void _invalidateAttempt() {
+    _attempt = Object();
+    _activeInstance = null;
+    _aspectRatio = null;
+  }
+
+  bool _isCurrent(Object attempt, Object instance) =>
+      mounted &&
+      identical(_attempt, attempt) &&
+      identical(_activeInstance, instance);
+
   @override
   Widget build(BuildContext context) {
-    if (_failed) return _withAspectRatio(widget.placeholder);
-    final thumbnailUrl = widget.thumbnailUrl;
-    final useThumbnail =
-        thumbnailUrl != null && thumbnailUrl != widget.url && !_thumbnailFailed;
-    final loadedUrl = useThumbnail ? thumbnailUrl : widget.url;
+    if (_source == _WebImageSource.placeholder) {
+      return _withAspectRatio(widget.placeholder);
+    }
+    final useThumbnail = _source == _WebImageSource.thumbnail;
+    final loadedUrl = useThumbnail ? widget.thumbnailUrl! : widget.url;
+    final attempt = _attempt;
+    final intrinsicHeight = widget.intrinsicHeight;
+    final objectFit = widget.objectFit;
+    final borderRadius = widget.cssBorderRadius;
     return _withAspectRatio(
       ClipRect(
         child: ColoredBox(
@@ -186,36 +211,41 @@ class _WebImageState extends State<_WebImage> {
           child: HtmlElementView.fromTagName(
             // Images are display content; Flutter owns card/chat/zoom input.
             hitTestBehavior: PlatformViewHitTestBehavior.transparent,
-            // Keep a DOM viewport separate from the image's intrinsic dimensions.
-            key: ValueKey(loadedUrl),
+            key: ObjectKey(attempt),
             tagName: 'div',
-            onElementCreated: (element) => configureWebImageElement(
-              element,
-              url: loadedUrl,
-              objectFit: widget.objectFit,
-              objectPosition: widget.intrinsicHeight ? 'center top' : 'center',
-              onLoad: widget.intrinsicHeight
-                  ? (width, height) {
-                      if (!mounted || width <= 0 || height <= 0) return;
-                      final ratio = width / height;
-                      if (_aspectRatio != ratio) {
-                        setState(() => _aspectRatio = ratio);
+            onElementCreated: (element) {
+              if (!mounted || !identical(_attempt, attempt)) return;
+              final instance = _activeInstance = Object();
+              configureWebImageElement(
+                element,
+                url: loadedUrl,
+                objectFit: objectFit,
+                objectPosition: intrinsicHeight ? 'center top' : 'center',
+                onLoad: intrinsicHeight
+                    ? (width, height) {
+                        if (!_isCurrent(attempt, instance) ||
+                            width <= 0 ||
+                            height <= 0) {
+                          return;
+                        }
+                        final ratio = width / height;
+                        if (_aspectRatio != ratio) {
+                          setState(() => _aspectRatio = ratio);
+                        }
                       }
-                    }
-                  : null,
-              borderRadius: widget.cssBorderRadius,
-              onError: () {
-                if (!mounted) return;
-                setState(() {
-                  // 축소 주소가 실패하면 원본으로 한 번 더 받는다.
-                  if (useThumbnail) {
-                    _thumbnailFailed = true;
-                  } else {
-                    _failed = true;
-                  }
-                });
-              },
-            ),
+                    : null,
+                borderRadius: borderRadius,
+                onError: () {
+                  if (!_isCurrent(attempt, instance)) return;
+                  setState(() {
+                    _invalidateAttempt();
+                    _source = useThumbnail
+                        ? _WebImageSource.original
+                        : _WebImageSource.placeholder;
+                  });
+                },
+              );
+            },
           ),
         ),
       ),
