@@ -483,6 +483,7 @@
   "extProductPreviousSummary": "以前表示した商品情報です。最新の詳細情報とレビューを確認しています。",
   "recentRecordFailed": "閲覧履歴を確認できませんでした。再試行",
   "recentRecordUnavailable": "閲覧履歴に必要な商品識別情報を確認できません。",
+  "reviewAttentionOnly": "要注意のレビューのみ（{count}件）",
   "reviewPhotoOnly": "写真付きレビュー",
   "reviewListView": "レビュー一覧",
   "reviewPhotosView": "写真一覧",

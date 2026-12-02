@@ -2994,6 +2994,12 @@ abstract class AppLocalizations {
   /// **'최근 본 기록에 필요한 상품 식별 정보를 확인하지 못했어요.'**
   String get recentRecordUnavailable;
 
+  /// 불러온 주의 필요 리뷰 개수를 포함한 필터
+  ///
+  /// In ko, this message translates to:
+  /// **'주의 필요 리뷰만 ({count})'**
+  String reviewAttentionOnly(int count);
+
   /// No description provided for @reviewPhotoOnly.
   ///
   /// In ko, this message translates to:

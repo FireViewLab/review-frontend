@@ -50,7 +50,7 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
   List<ProductReview>? _cachedSource;
   Object? _cachedOptions;
   List<ProductReview> _cachedReviews = const [];
-  int _hiddenCount = 0, _photoReviewCount = 0;
+  int _hiddenCount = 0, _photoReviewCount = 0, _attentionReviewCount = 0;
   ReviewSortOption get _sortOption =>
       _selectedSort ??
       (_preferences?.reviewSortOrder == 'HELPFUL'
@@ -67,6 +67,7 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
   // The last list filter stays independent of the gallery view.
   bool _photoOnly = false;
   bool _photoView = false;
+  bool _attentionOnly = false;
   int _visibleCount = _pageSize;
 
   List<ProductReview> get _filteredSortedReviews {
@@ -75,6 +76,7 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
       _selectedSort,
       _showHidden,
       _photoOnly || _photoView,
+      _attentionOnly,
       settings?.hideRiskyReviews,
       settings?.rtiThreshold,
       settings?.prioritizeVerifiedReviews,
@@ -91,7 +93,14 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
     };
     _photoReviewCount = hasPhotos.values.where((v) => v).length;
     _hiddenCount = widget.reviews.where(_isHidden).length;
-    var list = widget.reviews.where((r) => !_isHidden(r)).toList();
+    final availableReviews = widget.reviews
+        .where((r) => !_isHidden(r))
+        .toList();
+    final attentionReviews = availableReviews
+        .where((r) => r.analysisDisplay.isAttentionReview)
+        .toList();
+    _attentionReviewCount = attentionReviews.length;
+    var list = _attentionOnly ? attentionReviews : availableReviews;
     final dates = {
       for (final r in list)
         r: DateTime.tryParse(r.createdAt.replaceAll('.', '-')),
@@ -172,10 +181,16 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
         ReviewPhotoToolbar(
           photoOnly: _photoOnly,
           photoView: _photoView,
+          attentionOnly: _attentionOnly,
           loadedCount: widget.reviews.length,
           photoReviewCount: _photoReviewCount,
+          attentionReviewCount: _attentionReviewCount,
           onPhotoOnlyChanged: (v) => setState(() => _photoOnly = v),
           onPhotoViewChanged: (v) => setState(() => _photoView = v),
+          onAttentionOnlyChanged: (v) => setState(() {
+            _attentionOnly = v;
+            _visibleCount = _pageSize;
+          }),
           sortControls: _FilterRow(
             sortOption: _sortOption,
             onSortChanged: (v) => setState(() {

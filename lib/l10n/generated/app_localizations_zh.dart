@@ -1534,6 +1534,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get recentRecordUnavailable => '无法获取服务器浏览记录所需的商品标识。';
 
   @override
+  String reviewAttentionOnly(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '仅看需注意的评论（$countString）';
+  }
+
+  @override
   String get reviewPhotoOnly => '带图评论';
 
   @override

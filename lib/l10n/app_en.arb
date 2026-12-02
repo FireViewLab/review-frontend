@@ -497,6 +497,7 @@
   "extProductPreviousSummary": "Previously viewed product information. Checking current details and reviews.",
   "recentRecordFailed": "Could not confirm recently viewed history. Retry",
   "recentRecordUnavailable": "The product ID needed for server view history is unavailable.",
+  "reviewAttentionOnly": "Needs attention only ({count})",
   "reviewPhotoOnly": "Reviews with photos",
   "reviewListView": "Review list",
   "reviewPhotosView": "Photo gallery",

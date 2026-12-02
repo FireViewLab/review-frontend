@@ -31,15 +31,19 @@ class ReviewPhotoToolbar extends StatelessWidget {
     super.key,
     required this.photoOnly,
     required this.photoView,
+    required this.attentionOnly,
     required this.onPhotoOnlyChanged,
     required this.onPhotoViewChanged,
+    required this.onAttentionOnlyChanged,
     required this.loadedCount,
     required this.photoReviewCount,
+    required this.attentionReviewCount,
     this.sortControls,
   });
-  final bool photoOnly, photoView;
+  final bool photoOnly, photoView, attentionOnly;
   final ValueChanged<bool> onPhotoOnlyChanged, onPhotoViewChanged;
-  final int loadedCount, photoReviewCount;
+  final ValueChanged<bool> onAttentionOnlyChanged;
+  final int loadedCount, photoReviewCount, attentionReviewCount;
   final Widget? sortControls;
   @override
   Widget build(BuildContext context) {
@@ -93,6 +97,16 @@ class ReviewPhotoToolbar extends StatelessWidget {
                   onSelected: onPhotoOnlyChanged,
                   materialTapTargetSize: MaterialTapTargetSize.padded,
                 ),
+              FilterChip(
+                label: Text(
+                  l.reviewAttentionOnly(attentionReviewCount),
+                  softWrap: true,
+                  maxLines: 3,
+                ),
+                selected: attentionOnly,
+                onSelected: onAttentionOnlyChanged,
+                materialTapTargetSize: MaterialTapTargetSize.padded,
+              ),
               ?sortControls,
             ],
           ),
