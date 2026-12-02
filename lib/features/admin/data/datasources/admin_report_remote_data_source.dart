@@ -41,7 +41,7 @@ class AdminReportRemoteDataSourceImpl implements AdminReportRemoteDataSource {
     final response = await _apiClient.get(
       _basePath,
       queryParameters: {
-        if (status != null) 'status': status,
+        'status': ?status,
         'page': page,
         'size': size,
       },
