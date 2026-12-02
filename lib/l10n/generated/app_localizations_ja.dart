@@ -446,6 +446,125 @@ class AppLocalizationsJa extends AppLocalizations {
   String get adminMenuUsers => 'ユーザー管理';
 
   @override
+  String get adminMenuBanners => 'バナー管理';
+
+  @override
+  String get adminBannersSubtitle => 'ホームのバナーを登録し、表示順と公開状態を管理します。';
+
+  @override
+  String get adminBannerSetupNotice =>
+      'バナーサービスに接続されていないため、保存できません。入力とプレビューは利用できます。画像のアップロードには対応していないため、公開 HTTPS 画像の URL を入力してください。';
+
+  @override
+  String get adminBannerNew => '新規バナー';
+
+  @override
+  String get adminBannerRefreshList => '一覧を更新';
+
+  @override
+  String get adminBannersEmpty => 'バナーはまだ登録されていません。';
+
+  @override
+  String adminBannerListDetails(int order, String status, String target) {
+    return '表示順 $order · $status\n$target';
+  }
+
+  @override
+  String get adminBannerActive => '公開中';
+
+  @override
+  String get adminBannerInactive => '非公開';
+
+  @override
+  String get adminBannerCreate => 'バナーを登録';
+
+  @override
+  String get adminBannerEdit => 'バナーを編集';
+
+  @override
+  String get adminBannerTitle => 'タイトル';
+
+  @override
+  String get adminBannerTitleHint => '管理とアクセシビリティに使用します。';
+
+  @override
+  String get adminBannerTitleRequired => 'タイトルを入力してください。';
+
+  @override
+  String get adminBannerImageUrl => '画像 URL';
+
+  @override
+  String get adminBannerImageHint => '公開 HTTPS 画像。既存バナーの縦横比は約 2.33:1 です。';
+
+  @override
+  String get adminBannerImageInvalid => '公開 HTTPS 画像の URL を入力してください。';
+
+  @override
+  String get adminBannerMobileImageUrl => 'モバイル URL';
+
+  @override
+  String get adminBannerMobileImageUrlHint => 'モバイル用画像の URL です。入力は任意です。';
+
+  @override
+  String get adminBannerMobileImageInvalid => 'HTTPS 画像の URL を入力してください。';
+
+  @override
+  String get adminBannerTarget => 'リンク先';
+
+  @override
+  String get adminBannerTargetHint => '/search?q=… のようなアプリ内パス、または HTTPS URL。';
+
+  @override
+  String get adminBannerTargetInvalid => 'アプリ内パスまたは HTTPS URL を入力してください。';
+
+  @override
+  String get adminBannerDisplayOrder => '表示順';
+
+  @override
+  String get adminBannerDisplayOrderHint => '数字の小さい順に表示されます。';
+
+  @override
+  String get adminBannerDisplayOrderInvalid => '0 以上の有効な表示順を入力してください。';
+
+  @override
+  String get adminBannerShowOnHome => '公開（ホームに表示）';
+
+  @override
+  String get adminBannerPreview => 'プレビュー';
+
+  @override
+  String adminBannerPreviewTarget(String target) {
+    return 'リンク先：$target';
+  }
+
+  @override
+  String get adminBannerPreviewHint =>
+      'ホームでは画像の中央を基準にカード全体を埋めます。重要な内容は画像の中央付近に配置してください。';
+
+  @override
+  String get adminBannerSaving => '保存中…';
+
+  @override
+  String get adminBannerSaved => 'バナーを保存しました。';
+
+  @override
+  String get adminBannerApiUnavailable =>
+      'バナーサービスに接続されていないため、一覧の取得と保存ができません。入力とプレビューは利用できます。';
+
+  @override
+  String get adminBannerForbidden => 'バナーを管理する権限がありません。';
+
+  @override
+  String get adminBannerRequestFailed => 'バナーの処理を完了できませんでした。もう一度お試しください。';
+
+  @override
+  String get adminBannerBusy => '処理中のリクエストが完了してから、もう一度お試しください。';
+
+  @override
+  String get adminBannerInvalid =>
+      'バナーのタイトル、HTTPS 画像の URL、リンク先、表示順（0 以上）を確認してください。';
+
+  @override
   String get adminMenuLogout => 'ログアウト';
 
   @override

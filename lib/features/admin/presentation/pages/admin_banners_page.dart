@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:re_view_front/core/error/failure.dart';
 import 'package:re_view_front/features/admin/presentation/widgets/admin_page_scaffold.dart';
 import 'package:re_view_front/features/banners/domain/entities/managed_banner.dart';
 import 'package:re_view_front/features/banners/presentation/providers/banner_providers.dart';
+import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/widgets/app_network_image.dart';
 
 class AdminBannersPage extends ConsumerStatefulWidget {
@@ -53,17 +55,18 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
         .read(adminBannerViewModelProvider.notifier)
         .save(_draft(), id: _editingId);
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
     result.when(
       success: (saved) {
         _edit(saved);
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('배너를 저장했습니다.')));
+        ).showSnackBar(SnackBar(content: Text(l10n.adminBannerSaved)));
       },
       failure: (f) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(f.message)));
+        ).showSnackBar(SnackBar(content: Text(_failureMessage(f, l10n))));
       },
     );
   }
@@ -78,24 +81,23 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final state = ref.watch(adminBannerViewModelProvider);
     final contract = ref.watch(bannerApiContractProvider);
     final busy = state.loading || state.saving;
     final preview = _preview;
     return AdminPageScaffold(
-      title: '배너 관리',
-      subtitle: '홈 배너를 등록하고 노출 순서와 활성 여부를 관리합니다.',
+      title: l10n.adminMenuBanners,
+      subtitle: l10n.adminBannersSubtitle,
       scrollable: true,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (contract == null)
-            const Card(
+            Card(
               child: Padding(
-                padding: EdgeInsets.all(16),
-                child: Text(
-                  '배너 등록 서버 연결이 준비되지 않아 저장할 수 없습니다. 입력과 미리보기는 사용할 수 있습니다. 이미지 업로드는 지원되지 않으며 공개 HTTPS 이미지 URL을 입력해주세요.',
-                ),
+                padding: const EdgeInsets.all(16),
+                child: Text(l10n.adminBannerSetupNotice),
               ),
             ),
           Wrap(
@@ -104,7 +106,7 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
             children: [
               OutlinedButton(
                 onPressed: busy ? null : () => _edit(null),
-                child: const Text('새 배너'),
+                child: Text(l10n.adminBannerNew),
               ),
               OutlinedButton(
                 onPressed: busy || contract == null
@@ -112,7 +114,7 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
                     : () => ref
                           .read(adminBannerViewModelProvider.notifier)
                           .loadList(),
-                child: const Text('목록 새로고침'),
+                child: Text(l10n.adminBannerRefreshList),
               ),
             ],
           ),
@@ -121,25 +123,31 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                state.failure!.message,
+                _failureMessage(state.failure!, l10n),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
           if (!state.loading && state.failure == null && state.items.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 12),
-              child: Text('등록된 배너가 없습니다.'),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Text(l10n.adminBannersEmpty),
             ),
           for (final banner in state.items)
             Card(
               child: ListTile(
                 title: Text(banner.title),
                 subtitle: Text(
-                  '순서 ${banner.displayOrder} · ${banner.active ? "활성" : "비활성"}\n${banner.targetUrl}',
+                  l10n.adminBannerListDetails(
+                    banner.displayOrder,
+                    banner.active
+                        ? l10n.adminBannerActive
+                        : l10n.adminBannerInactive,
+                    banner.targetUrl,
+                  ),
                 ),
                 isThreeLine: true,
                 trailing: IconButton(
-                  tooltip: '배너 수정',
+                  tooltip: l10n.adminBannerEdit,
                   onPressed: busy ? null : () => _edit(banner),
                   icon: const Icon(Icons.edit_outlined),
                 ),
@@ -147,7 +155,7 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
             ),
           const SizedBox(height: 20),
           Text(
-            _editingId == null ? '배너 등록' : '배너 수정',
+            _editingId == null ? l10n.adminBannerCreate : l10n.adminBannerEdit,
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: 12),
@@ -160,22 +168,35 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
                   controller: _title,
                   enabled: !busy,
                   maxLength: 120,
-                  decoration: const InputDecoration(labelText: '제목 (관리·접근성)'),
-                  validator: (v) =>
-                      v == null || v.trim().isEmpty ? '제목을 입력해주세요.' : null,
+                  decoration: InputDecoration(
+                    labelText: l10n.adminBannerTitle,
+                    errorMaxLines: 6,
+                  ),
+                  validator: (v) => v == null || v.trim().isEmpty
+                      ? l10n.adminBannerTitleRequired
+                      : null,
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    l10n.adminBannerTitleHint,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
                   controller: _image,
                   enabled: !busy,
                   keyboardType: TextInputType.url,
-                  decoration: const InputDecoration(
-                    labelText: '배너 이미지 URL',
-                    helperText: '공개 HTTPS 이미지. 기존 배너 비율 약 2.33:1.',
+                  decoration: InputDecoration(
+                    labelText: l10n.adminBannerImageUrl,
+                    helperText: l10n.adminBannerImageHint,
+                    helperMaxLines: 6,
+                    errorMaxLines: 6,
                   ),
                   validator: (v) => BannerDraft.isImageUrl(v ?? '')
                       ? null
-                      : '공개 HTTPS 이미지 URL을 입력해주세요.',
+                      : l10n.adminBannerImageInvalid,
                 ),
                 if (contract?.supportsMobileImages == true) ...[
                   const SizedBox(height: 12),
@@ -183,15 +204,18 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
                     controller: _mobileImage,
                     enabled: !busy,
                     keyboardType: TextInputType.url,
-                    decoration: const InputDecoration(
-                      labelText: '모바일 이미지 URL (선택)',
+                    decoration: InputDecoration(
+                      labelText: l10n.adminBannerMobileImageUrl,
+                      helperText: l10n.adminBannerMobileImageUrlHint,
+                      helperMaxLines: 6,
+                      errorMaxLines: 6,
                     ),
                     validator: (v) =>
                         v == null ||
                             v.trim().isEmpty ||
                             BannerDraft.isImageUrl(v)
                         ? null
-                        : 'HTTPS 이미지 URL을 입력해주세요.',
+                        : l10n.adminBannerMobileImageInvalid,
                   ),
                 ],
                 const SizedBox(height: 12),
@@ -199,13 +223,15 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
                   controller: _target,
                   enabled: !busy,
                   keyboardType: TextInputType.url,
-                  decoration: const InputDecoration(
-                    labelText: '클릭 대상',
-                    helperText: '/search?q=… 같은 앱 경로 또는 HTTPS 주소.',
+                  decoration: InputDecoration(
+                    labelText: l10n.adminBannerTarget,
+                    helperText: l10n.adminBannerTargetHint,
+                    helperMaxLines: 6,
+                    errorMaxLines: 6,
                   ),
                   validator: (v) => BannerDraft.isTargetUrl(v ?? '')
                       ? null
-                      : '앱 내부 경로나 HTTPS 주소를 입력해주세요.',
+                      : l10n.adminBannerTargetInvalid,
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -213,19 +239,22 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
                   enabled: !busy,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: const InputDecoration(
-                    labelText: '노출 순서 (작은 숫자부터)',
+                  decoration: InputDecoration(
+                    labelText: l10n.adminBannerDisplayOrder,
+                    helperText: l10n.adminBannerDisplayOrderHint,
+                    helperMaxLines: 6,
+                    errorMaxLines: 6,
                   ),
                   validator: (v) {
                     final n = int.tryParse(v ?? '');
                     return n != null && n >= 0 && n <= 2147483647
                         ? null
-                        : '0 이상의 유효한 순서를 입력해주세요.';
+                        : l10n.adminBannerDisplayOrderInvalid;
                   },
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('활성 (홈에 노출)'),
+                  title: Text(l10n.adminBannerShowOnHome),
                   value: _active,
                   onChanged: busy
                       ? null
@@ -243,11 +272,13 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
                                 setState(() => _preview = _draft());
                               }
                             },
-                      child: const Text('미리보기'),
+                      child: Text(l10n.adminBannerPreview),
                     ),
                     FilledButton(
                       onPressed: busy || contract == null ? null : _save,
-                      child: Text(state.saving ? '저장 중…' : '저장'),
+                      child: Text(
+                        state.saving ? l10n.adminBannerSaving : l10n.actionSave,
+                      ),
                     ),
                   ],
                 ),
@@ -273,13 +304,22 @@ class _AdminBannersPageState extends ConsumerState<AdminBannersPage> {
                   fit: BoxFit.contain,
                 ),
               ),
-            SelectableText('클릭 대상: ${preview.targetUrl}'),
-            const Text(
-              '홈에서는 카드 크기에 맞춰 이미지 중앙을 기준으로 채웁니다. 중요한 내용은 이미지 중앙에 배치해주세요.',
-            ),
+            SelectableText(l10n.adminBannerPreviewTarget(preview.targetUrl)),
+            Text(l10n.adminBannerPreviewHint),
           ],
         ],
       ),
     );
   }
 }
+
+String _failureMessage(Failure failure, AppLocalizations l10n) =>
+    switch ((failure.code, failure.statusCode)) {
+      ('BANNER_API_UNAVAILABLE', _) => l10n.adminBannerApiUnavailable,
+      ('BANNER_BUSY', _) => l10n.adminBannerBusy,
+      ('BANNER_VALIDATION', _) => l10n.adminBannerInvalid,
+      ('BANNER_REQUEST_FAILED', 401) => l10n.homeLoginRequired,
+      (null || 'BANNER_REQUEST_FAILED', 403) => l10n.adminBannerForbidden,
+      ('BANNER_REQUEST_FAILED', _) => l10n.adminBannerRequestFailed,
+      _ => failure.message,
+    };

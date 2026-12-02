@@ -25,15 +25,20 @@ class _AdminShellState extends ConsumerState<AdminShell> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final isDesktop = !AppBreakpoints.isMobile(width) &&
-        !AppBreakpoints.isTablet(width);
+    final isDesktop =
+        !AppBreakpoints.isMobile(width) && !AppBreakpoints.isTablet(width);
     final currentLocation = GoRouterState.of(context).matchedLocation;
     final l10n = AppLocalizations.of(context);
     final items = _AdminMenuItem.all(l10n);
     final tokenStore = ref.read(authTokenStoreProvider.notifier);
+    final role = tokenStore.role ?? 'ADMIN';
     final profile = _AdminProfile(
       nickname: tokenStore.nickname ?? l10n.adminSidebarTitle,
-      role: tokenStore.role ?? 'ADMIN',
+      role: switch (role.toUpperCase()) {
+        'ADMIN' => l10n.adminSidebarTitle,
+        'USER' => l10n.adminUserRole,
+        _ => role,
+      },
     );
 
     final sidebar = _AdminSidebar(
@@ -243,8 +248,9 @@ class _AdminMenuTile extends StatelessWidget {
                         item.label,
                         style: TextStyle(
                           fontSize: 14,
-                          fontWeight:
-                              isActive ? FontWeight.w600 : FontWeight.w500,
+                          fontWeight: isActive
+                              ? FontWeight.w600
+                              : FontWeight.w500,
                           color: isActive
                               ? AppColors.primary
                               : AppColors.textPrimary,
@@ -359,35 +365,35 @@ class _AdminMenuItem {
   final IconData icon;
 
   static List<_AdminMenuItem> all(AppLocalizations l10n) => [
-        _AdminMenuItem(
-          path: RoutePaths.admin,
-          label: l10n.adminMenuDashboard,
-          icon: Icons.dashboard_outlined,
-        ),
-        _AdminMenuItem(
-          path: RoutePaths.adminReviews,
-          label: l10n.adminMenuSuspiciousReviews,
-          icon: Icons.rate_review_outlined,
-        ),
-        _AdminMenuItem(
-          path: RoutePaths.adminReports,
-          label: l10n.adminMenuReports,
-          icon: Icons.flag_outlined,
-        ),
-        _AdminMenuItem(
-          path: RoutePaths.adminAnalysisFeedbacks,
-          label: l10n.adminMenuAnalysisFeedbacks,
-          icon: Icons.fact_check_outlined,
-        ),
-        _AdminMenuItem(
-          path: RoutePaths.adminUsers,
-          label: l10n.adminMenuUsers,
-          icon: Icons.people_outline,
-        ),
-        const _AdminMenuItem(
-          path: RoutePaths.adminBanners,
-          label: '배너 관리',
-          icon: Icons.view_carousel_outlined,
-        ),
-      ];
+    _AdminMenuItem(
+      path: RoutePaths.admin,
+      label: l10n.adminMenuDashboard,
+      icon: Icons.dashboard_outlined,
+    ),
+    _AdminMenuItem(
+      path: RoutePaths.adminReviews,
+      label: l10n.adminMenuSuspiciousReviews,
+      icon: Icons.rate_review_outlined,
+    ),
+    _AdminMenuItem(
+      path: RoutePaths.adminReports,
+      label: l10n.adminMenuReports,
+      icon: Icons.flag_outlined,
+    ),
+    _AdminMenuItem(
+      path: RoutePaths.adminAnalysisFeedbacks,
+      label: l10n.adminMenuAnalysisFeedbacks,
+      icon: Icons.fact_check_outlined,
+    ),
+    _AdminMenuItem(
+      path: RoutePaths.adminUsers,
+      label: l10n.adminMenuUsers,
+      icon: Icons.people_outline,
+    ),
+    _AdminMenuItem(
+      path: RoutePaths.adminBanners,
+      label: l10n.adminMenuBanners,
+      icon: Icons.view_carousel_outlined,
+    ),
+  ];
 }

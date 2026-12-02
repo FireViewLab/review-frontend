@@ -924,6 +924,228 @@ abstract class AppLocalizations {
   /// **'사용자 관리'**
   String get adminMenuUsers;
 
+  /// No description provided for @adminMenuBanners.
+  ///
+  /// In ko, this message translates to:
+  /// **'배너 관리'**
+  String get adminMenuBanners;
+
+  /// No description provided for @adminBannersSubtitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'홈 배너를 등록하고 노출 순서와 활성 여부를 관리합니다.'**
+  String get adminBannersSubtitle;
+
+  /// No description provided for @adminBannerSetupNotice.
+  ///
+  /// In ko, this message translates to:
+  /// **'배너 등록 서버 연결이 준비되지 않아 저장할 수 없습니다. 입력과 미리보기는 사용할 수 있습니다. 이미지 업로드는 지원되지 않으며 공개 HTTPS 이미지 URL을 입력해주세요.'**
+  String get adminBannerSetupNotice;
+
+  /// No description provided for @adminBannerNew.
+  ///
+  /// In ko, this message translates to:
+  /// **'새 배너'**
+  String get adminBannerNew;
+
+  /// No description provided for @adminBannerRefreshList.
+  ///
+  /// In ko, this message translates to:
+  /// **'목록 새로고침'**
+  String get adminBannerRefreshList;
+
+  /// No description provided for @adminBannersEmpty.
+  ///
+  /// In ko, this message translates to:
+  /// **'등록된 배너가 없습니다.'**
+  String get adminBannersEmpty;
+
+  /// No description provided for @adminBannerListDetails.
+  ///
+  /// In ko, this message translates to:
+  /// **'순서 {order} · {status}\n{target}'**
+  String adminBannerListDetails(int order, String status, String target);
+
+  /// No description provided for @adminBannerActive.
+  ///
+  /// In ko, this message translates to:
+  /// **'활성'**
+  String get adminBannerActive;
+
+  /// No description provided for @adminBannerInactive.
+  ///
+  /// In ko, this message translates to:
+  /// **'비활성'**
+  String get adminBannerInactive;
+
+  /// No description provided for @adminBannerCreate.
+  ///
+  /// In ko, this message translates to:
+  /// **'배너 등록'**
+  String get adminBannerCreate;
+
+  /// No description provided for @adminBannerEdit.
+  ///
+  /// In ko, this message translates to:
+  /// **'배너 수정'**
+  String get adminBannerEdit;
+
+  /// No description provided for @adminBannerTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'제목'**
+  String get adminBannerTitle;
+
+  /// No description provided for @adminBannerTitleHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'관리 및 접근성에 사용됩니다.'**
+  String get adminBannerTitleHint;
+
+  /// No description provided for @adminBannerTitleRequired.
+  ///
+  /// In ko, this message translates to:
+  /// **'제목을 입력해주세요.'**
+  String get adminBannerTitleRequired;
+
+  /// No description provided for @adminBannerImageUrl.
+  ///
+  /// In ko, this message translates to:
+  /// **'이미지 URL'**
+  String get adminBannerImageUrl;
+
+  /// No description provided for @adminBannerImageHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'공개 HTTPS 이미지. 기존 배너 비율 약 2.33:1.'**
+  String get adminBannerImageHint;
+
+  /// No description provided for @adminBannerImageInvalid.
+  ///
+  /// In ko, this message translates to:
+  /// **'공개 HTTPS 이미지 URL을 입력해주세요.'**
+  String get adminBannerImageInvalid;
+
+  /// No description provided for @adminBannerMobileImageUrl.
+  ///
+  /// In ko, this message translates to:
+  /// **'모바일 URL'**
+  String get adminBannerMobileImageUrl;
+
+  /// No description provided for @adminBannerMobileImageUrlHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'모바일용 이미지 주소입니다. 선택 사항입니다.'**
+  String get adminBannerMobileImageUrlHint;
+
+  /// No description provided for @adminBannerMobileImageInvalid.
+  ///
+  /// In ko, this message translates to:
+  /// **'HTTPS 이미지 URL을 입력해주세요.'**
+  String get adminBannerMobileImageInvalid;
+
+  /// No description provided for @adminBannerTarget.
+  ///
+  /// In ko, this message translates to:
+  /// **'클릭 대상'**
+  String get adminBannerTarget;
+
+  /// No description provided for @adminBannerTargetHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'/search?q=… 같은 앱 경로 또는 HTTPS 주소.'**
+  String get adminBannerTargetHint;
+
+  /// No description provided for @adminBannerTargetInvalid.
+  ///
+  /// In ko, this message translates to:
+  /// **'앱 내부 경로나 HTTPS 주소를 입력해주세요.'**
+  String get adminBannerTargetInvalid;
+
+  /// No description provided for @adminBannerDisplayOrder.
+  ///
+  /// In ko, this message translates to:
+  /// **'노출 순서'**
+  String get adminBannerDisplayOrder;
+
+  /// No description provided for @adminBannerDisplayOrderHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'작은 숫자부터 표시됩니다.'**
+  String get adminBannerDisplayOrderHint;
+
+  /// No description provided for @adminBannerDisplayOrderInvalid.
+  ///
+  /// In ko, this message translates to:
+  /// **'0 이상의 유효한 순서를 입력해주세요.'**
+  String get adminBannerDisplayOrderInvalid;
+
+  /// No description provided for @adminBannerShowOnHome.
+  ///
+  /// In ko, this message translates to:
+  /// **'활성 (홈에 노출)'**
+  String get adminBannerShowOnHome;
+
+  /// No description provided for @adminBannerPreview.
+  ///
+  /// In ko, this message translates to:
+  /// **'미리보기'**
+  String get adminBannerPreview;
+
+  /// No description provided for @adminBannerPreviewTarget.
+  ///
+  /// In ko, this message translates to:
+  /// **'클릭 대상: {target}'**
+  String adminBannerPreviewTarget(String target);
+
+  /// No description provided for @adminBannerPreviewHint.
+  ///
+  /// In ko, this message translates to:
+  /// **'홈에서는 카드 크기에 맞춰 이미지 중앙을 기준으로 채웁니다. 중요한 내용은 이미지 중앙에 배치해주세요.'**
+  String get adminBannerPreviewHint;
+
+  /// No description provided for @adminBannerSaving.
+  ///
+  /// In ko, this message translates to:
+  /// **'저장 중…'**
+  String get adminBannerSaving;
+
+  /// No description provided for @adminBannerSaved.
+  ///
+  /// In ko, this message translates to:
+  /// **'배너를 저장했습니다.'**
+  String get adminBannerSaved;
+
+  /// No description provided for @adminBannerApiUnavailable.
+  ///
+  /// In ko, this message translates to:
+  /// **'배너 등록 서버 연결이 준비되지 않아 조회·저장할 수 없습니다. 입력과 미리보기는 사용할 수 있습니다.'**
+  String get adminBannerApiUnavailable;
+
+  /// No description provided for @adminBannerForbidden.
+  ///
+  /// In ko, this message translates to:
+  /// **'배너 관리 권한이 없습니다.'**
+  String get adminBannerForbidden;
+
+  /// No description provided for @adminBannerRequestFailed.
+  ///
+  /// In ko, this message translates to:
+  /// **'배너 요청을 완료하지 못했습니다. 다시 시도해주세요.'**
+  String get adminBannerRequestFailed;
+
+  /// No description provided for @adminBannerBusy.
+  ///
+  /// In ko, this message translates to:
+  /// **'진행 중인 요청이 끝난 뒤 다시 시도해주세요.'**
+  String get adminBannerBusy;
+
+  /// No description provided for @adminBannerInvalid.
+  ///
+  /// In ko, this message translates to:
+  /// **'배너 제목, HTTPS 이미지 URL, 클릭 대상과 0 이상의 노출 순서를 확인해주세요.'**
+  String get adminBannerInvalid;
+
   /// 관리자 사이드바 로그아웃 버튼
   ///
   /// In ko, this message translates to:
