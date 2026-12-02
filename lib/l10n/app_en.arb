@@ -1285,6 +1285,8 @@
   "notificationsPriceAlerts": "Price alerts",
   "notificationsSavedSettings": "Saved notification preferences",
   "notificationsMore": "View more",
+  "notificationsSentAt": "{date}, {time}",
+  "notificationsTime12HourPattern": "h:mm a",
   "notificationsTargetUnsupported": "This notification’s destination is not supported yet.",
   "notificationsCheckingUnreadShort": "Checking unread notifications",
   "notificationsUnreadFailedShort": "Could not check the notification count.",

@@ -1271,6 +1271,8 @@
   "notificationsPriceAlerts": "価格通知",
   "notificationsSavedSettings": "保存済みの通知受信設定",
   "notificationsMore": "もっと見る",
+  "notificationsSentAt": "{date} {time}",
+  "notificationsTime12HourPattern": "ah:mm",
   "notificationsTargetUnsupported": "この通知の移動先はまだ対応していません。",
   "notificationsCheckingUnreadShort": "未読の通知を確認中",
   "notificationsUnreadFailedShort": "通知数を確認できませんでした。",

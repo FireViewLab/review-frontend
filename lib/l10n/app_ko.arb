@@ -2149,6 +2149,15 @@
   "notificationsPriceAlerts": "가격 알림",
   "notificationsSavedSettings": "저장된 알림 수신 설정",
   "notificationsMore": "더 보기",
+  "notificationsSentAt": "{date} {time}",
+  "@notificationsSentAt": {
+    "placeholders": {
+      "date": {"type": "DateTime", "format": "yMMMd"},
+      "time": {"type": "String"}
+    }
+  },
+  "notificationsTime12HourPattern": "a h:mm",
+  "@notificationsTime12HourPattern": {"description": "ICU pattern for a 12-hour notification time. Use a for the day period, h for the hour, and mm for the minutes."},
   "notificationsTargetUnsupported": "이 알림의 이동 대상은 아직 지원되지 않습니다.",
   "notificationsCheckingUnreadShort": "읽지 않은 알림 확인 중",
   "notificationsUnreadFailedShort": "알림 수를 확인하지 못했어요.",

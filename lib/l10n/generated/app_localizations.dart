@@ -7716,6 +7716,18 @@ abstract class AppLocalizations {
   /// **'더 보기'**
   String get notificationsMore;
 
+  /// No description provided for @notificationsSentAt.
+  ///
+  /// In ko, this message translates to:
+  /// **'{date} {time}'**
+  String notificationsSentAt(DateTime date, String time);
+
+  /// ICU pattern for a 12-hour notification time. Use a for the day period, h for the hour, and mm for the minutes.
+  ///
+  /// In ko, this message translates to:
+  /// **'a h:mm'**
+  String get notificationsTime12HourPattern;
+
   /// No description provided for @notificationsTargetUnsupported.
   ///
   /// In ko, this message translates to:

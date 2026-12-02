@@ -4154,6 +4154,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationsMore => 'もっと見る';
 
   @override
+  String notificationsSentAt(DateTime date, String time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString $time';
+  }
+
+  @override
+  String get notificationsTime12HourPattern => 'ah:mm';
+
+  @override
   String get notificationsTargetUnsupported => 'この通知の移動先はまだ対応していません。';
 
   @override
