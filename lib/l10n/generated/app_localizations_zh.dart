@@ -444,6 +444,122 @@ class AppLocalizationsZh extends AppLocalizations {
   String get adminMenuUsers => '用户管理';
 
   @override
+  String get adminMenuBanners => '横幅管理';
+
+  @override
+  String get adminBannersSubtitle => '添加首页横幅，并管理显示顺序和启用状态。';
+
+  @override
+  String get adminBannerSetupNotice =>
+      '横幅服务尚未连接，暂时无法保存。你仍可填写表单并预览横幅。请使用公开的 HTTPS 图片网址，暂不支持上传图片。';
+
+  @override
+  String get adminBannerNew => '新建横幅';
+
+  @override
+  String get adminBannerRefreshList => '刷新列表';
+
+  @override
+  String get adminBannersEmpty => '暂无横幅。';
+
+  @override
+  String adminBannerListDetails(int order, String status, String target) {
+    return '顺序 $order · $status\n$target';
+  }
+
+  @override
+  String get adminBannerActive => '已启用';
+
+  @override
+  String get adminBannerInactive => '未启用';
+
+  @override
+  String get adminBannerCreate => '添加横幅';
+
+  @override
+  String get adminBannerEdit => '编辑横幅';
+
+  @override
+  String get adminBannerTitle => '标题';
+
+  @override
+  String get adminBannerTitleHint => '用于管理与无障碍访问。';
+
+  @override
+  String get adminBannerTitleRequired => '请输入标题。';
+
+  @override
+  String get adminBannerImageUrl => '图片网址';
+
+  @override
+  String get adminBannerImageHint => '使用公开的 HTTPS 图片。现有横幅的宽高比约为 2.33:1。';
+
+  @override
+  String get adminBannerImageInvalid => '请输入公开的 HTTPS 图片网址。';
+
+  @override
+  String get adminBannerMobileImageUrl => '移动端网址';
+
+  @override
+  String get adminBannerMobileImageUrlHint => '移动端图片的网址，可选。';
+
+  @override
+  String get adminBannerMobileImageInvalid => '请输入 HTTPS 图片网址。';
+
+  @override
+  String get adminBannerTarget => '链接目标';
+
+  @override
+  String get adminBannerTargetHint => '输入 /search?q=… 等应用内路径或 HTTPS 网址。';
+
+  @override
+  String get adminBannerTargetInvalid => '请输入应用内路径或 HTTPS 网址。';
+
+  @override
+  String get adminBannerDisplayOrder => '显示顺序';
+
+  @override
+  String get adminBannerDisplayOrderHint => '按数字从小到大显示。';
+
+  @override
+  String get adminBannerDisplayOrderInvalid => '请输入大于或等于 0 的有效显示顺序。';
+
+  @override
+  String get adminBannerShowOnHome => '启用（在首页显示）';
+
+  @override
+  String get adminBannerPreview => '预览';
+
+  @override
+  String adminBannerPreviewTarget(String target) {
+    return '链接目标：$target';
+  }
+
+  @override
+  String get adminBannerPreviewHint => '首页会以图片中心为基准裁切，以填满卡片。请将重要内容放在图片中央附近。';
+
+  @override
+  String get adminBannerSaving => '正在保存…';
+
+  @override
+  String get adminBannerSaved => '横幅已保存。';
+
+  @override
+  String get adminBannerApiUnavailable => '横幅服务尚未连接，暂时无法加载或保存。你仍可填写表单并预览横幅。';
+
+  @override
+  String get adminBannerForbidden => '你没有管理横幅的权限。';
+
+  @override
+  String get adminBannerRequestFailed => '无法完成横幅请求，请重试。';
+
+  @override
+  String get adminBannerBusy => '请等待当前请求完成后重试。';
+
+  @override
+  String get adminBannerInvalid => '请检查横幅标题、HTTPS 图片网址、链接目标和显示顺序（不得小于 0）。';
+
+  @override
   String get adminMenuLogout => '退出登录';
 
   @override

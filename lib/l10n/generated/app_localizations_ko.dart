@@ -446,6 +446,125 @@ class AppLocalizationsKo extends AppLocalizations {
   String get adminMenuUsers => '사용자 관리';
 
   @override
+  String get adminMenuBanners => '배너 관리';
+
+  @override
+  String get adminBannersSubtitle => '홈 배너를 등록하고 노출 순서와 활성 여부를 관리합니다.';
+
+  @override
+  String get adminBannerSetupNotice =>
+      '배너 등록 서버 연결이 준비되지 않아 저장할 수 없습니다. 입력과 미리보기는 사용할 수 있습니다. 이미지 업로드는 지원되지 않으며 공개 HTTPS 이미지 URL을 입력해주세요.';
+
+  @override
+  String get adminBannerNew => '새 배너';
+
+  @override
+  String get adminBannerRefreshList => '목록 새로고침';
+
+  @override
+  String get adminBannersEmpty => '등록된 배너가 없습니다.';
+
+  @override
+  String adminBannerListDetails(int order, String status, String target) {
+    return '순서 $order · $status\n$target';
+  }
+
+  @override
+  String get adminBannerActive => '활성';
+
+  @override
+  String get adminBannerInactive => '비활성';
+
+  @override
+  String get adminBannerCreate => '배너 등록';
+
+  @override
+  String get adminBannerEdit => '배너 수정';
+
+  @override
+  String get adminBannerTitle => '제목';
+
+  @override
+  String get adminBannerTitleHint => '관리 및 접근성에 사용됩니다.';
+
+  @override
+  String get adminBannerTitleRequired => '제목을 입력해주세요.';
+
+  @override
+  String get adminBannerImageUrl => '이미지 URL';
+
+  @override
+  String get adminBannerImageHint => '공개 HTTPS 이미지. 기존 배너 비율 약 2.33:1.';
+
+  @override
+  String get adminBannerImageInvalid => '공개 HTTPS 이미지 URL을 입력해주세요.';
+
+  @override
+  String get adminBannerMobileImageUrl => '모바일 URL';
+
+  @override
+  String get adminBannerMobileImageUrlHint => '모바일용 이미지 주소입니다. 선택 사항입니다.';
+
+  @override
+  String get adminBannerMobileImageInvalid => 'HTTPS 이미지 URL을 입력해주세요.';
+
+  @override
+  String get adminBannerTarget => '클릭 대상';
+
+  @override
+  String get adminBannerTargetHint => '/search?q=… 같은 앱 경로 또는 HTTPS 주소.';
+
+  @override
+  String get adminBannerTargetInvalid => '앱 내부 경로나 HTTPS 주소를 입력해주세요.';
+
+  @override
+  String get adminBannerDisplayOrder => '노출 순서';
+
+  @override
+  String get adminBannerDisplayOrderHint => '작은 숫자부터 표시됩니다.';
+
+  @override
+  String get adminBannerDisplayOrderInvalid => '0 이상의 유효한 순서를 입력해주세요.';
+
+  @override
+  String get adminBannerShowOnHome => '활성 (홈에 노출)';
+
+  @override
+  String get adminBannerPreview => '미리보기';
+
+  @override
+  String adminBannerPreviewTarget(String target) {
+    return '클릭 대상: $target';
+  }
+
+  @override
+  String get adminBannerPreviewHint =>
+      '홈에서는 카드 크기에 맞춰 이미지 중앙을 기준으로 채웁니다. 중요한 내용은 이미지 중앙에 배치해주세요.';
+
+  @override
+  String get adminBannerSaving => '저장 중…';
+
+  @override
+  String get adminBannerSaved => '배너를 저장했습니다.';
+
+  @override
+  String get adminBannerApiUnavailable =>
+      '배너 등록 서버 연결이 준비되지 않아 조회·저장할 수 없습니다. 입력과 미리보기는 사용할 수 있습니다.';
+
+  @override
+  String get adminBannerForbidden => '배너 관리 권한이 없습니다.';
+
+  @override
+  String get adminBannerRequestFailed => '배너 요청을 완료하지 못했습니다. 다시 시도해주세요.';
+
+  @override
+  String get adminBannerBusy => '진행 중인 요청이 끝난 뒤 다시 시도해주세요.';
+
+  @override
+  String get adminBannerInvalid =>
+      '배너 제목, HTTPS 이미지 URL, 클릭 대상과 0 이상의 노출 순서를 확인해주세요.';
+
+  @override
   String get adminMenuLogout => '로그아웃';
 
   @override

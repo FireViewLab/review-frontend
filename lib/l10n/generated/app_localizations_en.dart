@@ -458,6 +458,133 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminMenuUsers => 'Users';
 
   @override
+  String get adminMenuBanners => 'Banner management';
+
+  @override
+  String get adminBannersSubtitle =>
+      'Add home banners and manage their display order and visibility.';
+
+  @override
+  String get adminBannerSetupNotice =>
+      'Saving is unavailable until the banner service is connected. You can still fill out the form and preview the banner. Enter a public HTTPS image URL. File uploads are unavailable.';
+
+  @override
+  String get adminBannerNew => 'New banner';
+
+  @override
+  String get adminBannerRefreshList => 'Refresh list';
+
+  @override
+  String get adminBannersEmpty => 'No banners yet.';
+
+  @override
+  String adminBannerListDetails(int order, String status, String target) {
+    return 'Order $order · $status\n$target';
+  }
+
+  @override
+  String get adminBannerActive => 'Active';
+
+  @override
+  String get adminBannerInactive => 'Inactive';
+
+  @override
+  String get adminBannerCreate => 'Add banner';
+
+  @override
+  String get adminBannerEdit => 'Edit banner';
+
+  @override
+  String get adminBannerTitle => 'Title';
+
+  @override
+  String get adminBannerTitleHint =>
+      'Used for administration and accessibility.';
+
+  @override
+  String get adminBannerTitleRequired => 'Enter a title.';
+
+  @override
+  String get adminBannerImageUrl => 'Image URL';
+
+  @override
+  String get adminBannerImageHint =>
+      'Public HTTPS image. Current banners are about 2.33:1.';
+
+  @override
+  String get adminBannerImageInvalid => 'Enter a public HTTPS image URL.';
+
+  @override
+  String get adminBannerMobileImageUrl => 'Mobile';
+
+  @override
+  String get adminBannerMobileImageUrlHint => 'Optional image URL for mobile.';
+
+  @override
+  String get adminBannerMobileImageInvalid => 'Enter an HTTPS image URL.';
+
+  @override
+  String get adminBannerTarget => 'Link';
+
+  @override
+  String get adminBannerTargetHint =>
+      'An app path like /search?q=… or an HTTPS URL.';
+
+  @override
+  String get adminBannerTargetInvalid => 'Enter an app path or an HTTPS URL.';
+
+  @override
+  String get adminBannerDisplayOrder => 'Order';
+
+  @override
+  String get adminBannerDisplayOrderHint => 'Lower numbers appear first.';
+
+  @override
+  String get adminBannerDisplayOrderInvalid =>
+      'Enter a valid display order of 0 or higher.';
+
+  @override
+  String get adminBannerShowOnHome => 'Active (visible on home)';
+
+  @override
+  String get adminBannerPreview => 'Preview';
+
+  @override
+  String adminBannerPreviewTarget(String target) {
+    return 'Destination: $target';
+  }
+
+  @override
+  String get adminBannerPreviewHint =>
+      'On home, the image fills the card and is cropped around its center. Keep important content near the center.';
+
+  @override
+  String get adminBannerSaving => 'Saving…';
+
+  @override
+  String get adminBannerSaved => 'Banner saved.';
+
+  @override
+  String get adminBannerApiUnavailable =>
+      'Loading and saving are unavailable until the banner service is connected. You can still fill out the form and preview the banner.';
+
+  @override
+  String get adminBannerForbidden =>
+      'You don\'t have permission to manage banners.';
+
+  @override
+  String get adminBannerRequestFailed =>
+      'Could not complete the banner request. Try again.';
+
+  @override
+  String get adminBannerBusy =>
+      'Wait for the current request to finish, then try again.';
+
+  @override
+  String get adminBannerInvalid =>
+      'Check the banner title, HTTPS image URL, destination, and display order (0 or higher).';
+
+  @override
   String get adminMenuLogout => 'Log out';
 
   @override
