@@ -4157,6 +4157,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notificationsMore => '더 보기';
 
   @override
+  String notificationsSentAt(DateTime date, String time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString $time';
+  }
+
+  @override
+  String get notificationsTime12HourPattern => 'a h:mm';
+
+  @override
   String get notificationsTargetUnsupported => '이 알림의 이동 대상은 아직 지원되지 않습니다.';
 
   @override

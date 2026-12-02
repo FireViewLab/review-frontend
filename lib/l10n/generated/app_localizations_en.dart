@@ -4323,6 +4323,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsMore => 'View more';
 
   @override
+  String notificationsSentAt(DateTime date, String time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString, $time';
+  }
+
+  @override
+  String get notificationsTime12HourPattern => 'h:mm a';
+
+  @override
   String get notificationsTargetUnsupported =>
       'This notification’s destination is not supported yet.';
 

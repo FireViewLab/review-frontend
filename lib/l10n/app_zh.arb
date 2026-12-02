@@ -1271,6 +1271,8 @@
   "notificationsPriceAlerts": "价格通知",
   "notificationsSavedSettings": "已保存的通知接收设置",
   "notificationsMore": "查看更多",
+  "notificationsSentAt": "{date} {time}",
+  "notificationsTime12HourPattern": "ah:mm",
   "notificationsTargetUnsupported": "暂不支持此通知的跳转目标。",
   "notificationsCheckingUnreadShort": "正在检查未读通知",
   "notificationsUnreadFailedShort": "未能查询通知数量。",

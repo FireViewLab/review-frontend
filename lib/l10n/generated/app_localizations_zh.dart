@@ -4096,6 +4096,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationsMore => '查看更多';
 
   @override
+  String notificationsSentAt(DateTime date, String time) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString $time';
+  }
+
+  @override
+  String get notificationsTime12HourPattern => 'ah:mm';
+
+  @override
   String get notificationsTargetUnsupported => '暂不支持此通知的跳转目标。';
 
   @override

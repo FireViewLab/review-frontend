@@ -7,6 +7,7 @@ import 'package:re_view_front/app/router/route_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/features/notifications/domain/entities/app_notification.dart';
@@ -373,7 +374,7 @@ class _NotificationTile extends StatelessWidget {
                       [
                         if (notification.typeDescription.isNotEmpty)
                           notification.typeDescription,
-                        _formatDate(notification.createdAt),
+                        _formatSentAt(context, notification.createdAt),
                       ].join(' · '),
                       style: textTheme.bodySmall?.copyWith(
                         color: AppColors.textTertiary,
@@ -407,11 +408,13 @@ class _NotificationTile extends StatelessWidget {
     };
   }
 
-  String _formatDate(DateTime? date) {
+  String _formatSentAt(BuildContext context, DateTime? date) {
     if (date == null) return '';
     final local = date.toLocal();
-    String two(int n) => n.toString().padLeft(2, '0');
-    return '${local.year}.${two(local.month)}.${two(local.day)} '
-        '${two(local.hour)}:${two(local.minute)}';
+    final l10n = AppLocalizations.of(context);
+    final timeFormat = MediaQuery.alwaysUse24HourFormatOf(context)
+        ? DateFormat.Hm(l10n.localeName)
+        : DateFormat(l10n.notificationsTime12HourPattern, l10n.localeName);
+    return l10n.notificationsSentAt(local, timeFormat.format(local));
   }
 }
