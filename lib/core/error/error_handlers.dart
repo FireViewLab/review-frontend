@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -6,10 +8,11 @@ abstract interface class AppErrorReporter {
   void report(Object error, StackTrace? stack);
 }
 
-/// Installs global handlers for framework and runtime errors.
-void installErrorHandlers({AppErrorReporter? reporter}) {
-  if (kIsWeb) return;
-
+/// Installs the global handlers before starting the app in the same zone.
+void runWithErrorHandlers(
+  Future<void> Function() startApp, {
+  AppErrorReporter? reporter,
+}) {
   void report(Object error, StackTrace? stack) {
     try {
       reporter?.report(error, stack);
@@ -25,16 +28,27 @@ void installErrorHandlers({AppErrorReporter? reporter}) {
     report(error, stack);
   }
 
-  FlutterError.onError = (details) {
-    if (kDebugMode) FlutterError.presentError(details);
-    report(details.exception, details.stack);
-  };
-  PlatformDispatcher.instance.onError = (error, stack) {
-    handleUncaughtError(error, stack);
-    return true;
-  };
-  if (kReleaseMode) {
-    ErrorWidget.builder = (_) => const _ErrorFallback();
+  void start() {
+    WidgetsFlutterBinding.ensureInitialized();
+    FlutterError.onError = (details) {
+      if (kDebugMode) FlutterError.presentError(details);
+      report(details.exception, details.stack);
+    };
+    PlatformDispatcher.instance.onError = (error, stack) {
+      handleUncaughtError(error, stack);
+      return true;
+    };
+    if (kReleaseMode) {
+      ErrorWidget.builder = (_) => const _ErrorFallback();
+    }
+    unawaited(startApp());
+  }
+
+  if (kIsWeb) {
+    // Flutter Web does not dispatch uncaught Dart errors to onError.
+    runZonedGuarded(start, handleUncaughtError);
+  } else {
+    start();
   }
 }
 
