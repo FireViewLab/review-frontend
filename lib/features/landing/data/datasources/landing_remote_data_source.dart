@@ -13,8 +13,8 @@ class LandingRemoteDataSourceImpl implements LandingRemoteDataSource {
   const LandingRemoteDataSourceImpl({
     required ApiClient apiClient,
     required AppConfig config,
-  })  : _apiClient = apiClient,
-        _config = config;
+  }) : _apiClient = apiClient,
+       _config = config;
 
   final ApiClient _apiClient;
   final AppConfig _config;

@@ -7,21 +7,21 @@ import 'package:re_view_front/features/review_report/domain/usecases/submit_revi
 
 final reviewReportRemoteDataSourceProvider =
     Provider<ReviewReportRemoteDataSource>((ref) {
-  return ReviewReportRemoteDataSourceImpl(
-    apiClient: ref.watch(apiClientProvider),
-    config: ref.watch(appConfigProvider),
-  );
-});
+      return ReviewReportRemoteDataSourceImpl(
+        apiClient: ref.watch(apiClientProvider),
+        config: ref.watch(appConfigProvider),
+      );
+    });
 
-final reviewReportRepositoryProvider =
-    Provider<ReviewReportRepository>((ref) {
+final reviewReportRepositoryProvider = Provider<ReviewReportRepository>((ref) {
   return ReviewReportRepositoryImpl(
     ref.watch(reviewReportRemoteDataSourceProvider),
   );
 });
 
-final submitReviewReportUseCaseProvider =
-    Provider<SubmitReviewReportUseCase>((ref) {
+final submitReviewReportUseCaseProvider = Provider<SubmitReviewReportUseCase>((
+  ref,
+) {
   return SubmitReviewReportUseCase(ref.watch(reviewReportRepositoryProvider));
 });
 

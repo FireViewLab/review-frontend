@@ -13,10 +13,10 @@ class SubmitReviewReportUseCase {
     bool includeAiEvidence = false,
     String? attachmentUrl,
   }) => _repository.submitReport(
-        reviewId: reviewId,
-        reason: reason,
-        detail: detail,
-        includeAiEvidence: includeAiEvidence,
-        attachmentUrl: attachmentUrl,
-      );
+    reviewId: reviewId,
+    reason: reason,
+    detail: detail,
+    includeAiEvidence: includeAiEvidence,
+    attachmentUrl: attachmentUrl,
+  );
 }

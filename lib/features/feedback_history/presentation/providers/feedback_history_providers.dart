@@ -9,21 +9,23 @@ import 'package:re_view_front/features/feedback_history/presentation/view_models
 
 final feedbackHistoryRemoteDataSourceProvider =
     Provider<FeedbackHistoryRemoteDataSource>((ref) {
-  return FeedbackHistoryRemoteDataSourceImpl(
-    apiClient: ref.watch(apiClientProvider),
-    config: ref.watch(appConfigProvider),
-  );
-});
+      return FeedbackHistoryRemoteDataSourceImpl(
+        apiClient: ref.watch(apiClientProvider),
+        config: ref.watch(appConfigProvider),
+      );
+    });
 
-final feedbackHistoryRepositoryProvider =
-    Provider<FeedbackHistoryRepository>((ref) {
+final feedbackHistoryRepositoryProvider = Provider<FeedbackHistoryRepository>((
+  ref,
+) {
   return FeedbackHistoryRepositoryImpl(
     ref.watch(feedbackHistoryRemoteDataSourceProvider),
   );
 });
 
-final getFeedbackHistoryUseCaseProvider =
-    Provider<GetFeedbackHistoryUseCase>((ref) {
+final getFeedbackHistoryUseCaseProvider = Provider<GetFeedbackHistoryUseCase>((
+  ref,
+) {
   return GetFeedbackHistoryUseCase(
     ref.watch(feedbackHistoryRepositoryProvider),
   );
@@ -31,5 +33,5 @@ final getFeedbackHistoryUseCaseProvider =
 
 final feedbackHistoryViewModelProvider =
     NotifierProvider<FeedbackHistoryViewModel, FeedbackHistoryState>(
-  FeedbackHistoryViewModel.new,
-);
+      FeedbackHistoryViewModel.new,
+    );

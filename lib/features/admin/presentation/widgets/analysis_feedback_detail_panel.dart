@@ -156,8 +156,11 @@ class _AnalysisFeedbackDetailPanelState
               label: l10n.adminAttachmentLink,
               child: Row(
                 children: [
-                  const Icon(Icons.attachment_rounded,
-                      size: 16, color: AppColors.primary),
+                  const Icon(
+                    Icons.attachment_rounded,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
                   const SizedBox(width: AppSpacing.xxs),
                   Expanded(
                     child: Text(
@@ -327,7 +330,10 @@ class _StatusChoice extends StatelessWidget {
       AdminBadgeTone.success => (AppColors.successSoft, AppColors.success),
       AdminBadgeTone.warning => (AppColors.warningSoft, AppColors.warning),
       AdminBadgeTone.danger => (AppColors.errorSoft, AppColors.error),
-      AdminBadgeTone.neutral => (AppColors.surfaceMuted, AppColors.textSecondary),
+      AdminBadgeTone.neutral => (
+        AppColors.surfaceMuted,
+        AppColors.textSecondary,
+      ),
     };
     return InkWell(
       onTap: onTap,

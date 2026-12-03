@@ -7,5 +7,6 @@ class ToggleWishlistUseCase {
   final WishlistRepository _repository;
 
   Future<Result<void>> add(int productId) => _repository.addWishlist(productId);
-  Future<Result<void>> remove(int productId) => _repository.removeWishlist(productId);
+  Future<Result<void>> remove(int productId) =>
+      _repository.removeWishlist(productId);
 }

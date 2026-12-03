@@ -114,5 +114,5 @@ class ReviewReportDraftNotifier extends Notifier<ReviewReportDraft> {
 
 final reviewReportDraftProvider =
     NotifierProvider<ReviewReportDraftNotifier, ReviewReportDraft>(
-  ReviewReportDraftNotifier.new,
-);
+      ReviewReportDraftNotifier.new,
+    );

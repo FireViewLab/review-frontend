@@ -5,5 +5,7 @@ abstract interface class AdminDashboardRepository {
   Future<Result<AdminDashboardSummary>> getSummary();
 
   /// 최근 [days]일(1~90) 기준 모델 성능.
-  Future<Result<AdminModelPerformance>> getModelPerformance({required int days});
+  Future<Result<AdminModelPerformance>> getModelPerformance({
+    required int days,
+  });
 }

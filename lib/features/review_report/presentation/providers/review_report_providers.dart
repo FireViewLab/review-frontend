@@ -6,5 +6,5 @@ export 'review_report_dep_providers.dart';
 
 final reviewReportViewModelProvider =
     NotifierProvider<ReviewReportViewModel, ReviewReportState>(
-  ReviewReportViewModel.new,
-);
+      ReviewReportViewModel.new,
+    );

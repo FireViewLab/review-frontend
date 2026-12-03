@@ -31,8 +31,7 @@ class AdminScoreGauge extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth;
-              final thumbLeft =
-                  (width - thumbSize) * fraction;
+              final thumbLeft = (width - thumbSize) * fraction;
               return Stack(
                 clipBehavior: Clip.none,
                 children: [

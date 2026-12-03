@@ -51,8 +51,9 @@ class PasswordResetState {
       newPassword: newPassword ?? this.newPassword,
       confirmPassword: confirmPassword ?? this.confirmPassword,
       status: status ?? this.status,
-      failureMessage:
-          clearFailureMessage ? null : failureMessage ?? this.failureMessage,
+      failureMessage: clearFailureMessage
+          ? null
+          : failureMessage ?? this.failureMessage,
     );
   }
 }

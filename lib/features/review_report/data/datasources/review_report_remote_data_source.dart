@@ -17,8 +17,8 @@ class ReviewReportRemoteDataSourceImpl implements ReviewReportRemoteDataSource {
   const ReviewReportRemoteDataSourceImpl({
     required ApiClient apiClient,
     required AppConfig config,
-  })  : _apiClient = apiClient,
-        _config = config;
+  }) : _apiClient = apiClient,
+       _config = config;
 
   final ApiClient _apiClient;
   final AppConfig _config;

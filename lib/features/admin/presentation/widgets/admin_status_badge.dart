@@ -37,10 +37,10 @@ class AdminStatusBadge extends StatelessWidget {
   }
 
   (Color, Color) get _colors => switch (tone) {
-        AdminBadgeTone.neutral => (AppColors.surfaceMuted, AppColors.textSecondary),
-        AdminBadgeTone.info => (AppColors.primaryLight, AppColors.primary),
-        AdminBadgeTone.success => (AppColors.successSoft, AppColors.success),
-        AdminBadgeTone.warning => (AppColors.warningSoft, AppColors.warning),
-        AdminBadgeTone.danger => (AppColors.errorSoft, AppColors.error),
-      };
+    AdminBadgeTone.neutral => (AppColors.surfaceMuted, AppColors.textSecondary),
+    AdminBadgeTone.info => (AppColors.primaryLight, AppColors.primary),
+    AdminBadgeTone.success => (AppColors.successSoft, AppColors.success),
+    AdminBadgeTone.warning => (AppColors.warningSoft, AppColors.warning),
+    AdminBadgeTone.danger => (AppColors.errorSoft, AppColors.error),
+  };
 }

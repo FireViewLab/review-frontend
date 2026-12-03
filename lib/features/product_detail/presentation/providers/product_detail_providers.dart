@@ -15,26 +15,25 @@ final productDetailRemoteDataSourceProvider =
       );
     });
 
-final productDetailRepositoryProvider =
-    Provider<ProductDetailRepository>((ref) {
-      return ProductDetailRepositoryImpl(
-        ref.watch(productDetailRemoteDataSourceProvider),
-      );
-    });
+final productDetailRepositoryProvider = Provider<ProductDetailRepository>((
+  ref,
+) {
+  return ProductDetailRepositoryImpl(
+    ref.watch(productDetailRemoteDataSourceProvider),
+  );
+});
 
-final getProductDetailUseCaseProvider =
-    Provider<GetProductDetailUseCase>((ref) {
-      return GetProductDetailUseCase(
-        ref.watch(productDetailRepositoryProvider),
-      );
-    });
+final getProductDetailUseCaseProvider = Provider<GetProductDetailUseCase>((
+  ref,
+) {
+  return GetProductDetailUseCase(ref.watch(productDetailRepositoryProvider));
+});
 
-final getProductReviewsUseCaseProvider =
-    Provider<GetProductReviewsUseCase>((ref) {
-      return GetProductReviewsUseCase(
-        ref.watch(productDetailRepositoryProvider),
-      );
-    });
+final getProductReviewsUseCaseProvider = Provider<GetProductReviewsUseCase>((
+  ref,
+) {
+  return GetProductReviewsUseCase(ref.watch(productDetailRepositoryProvider));
+});
 
 final submitReviewFeedbackUseCaseProvider =
     Provider<SubmitReviewFeedbackUseCase>((ref) {
@@ -43,12 +42,13 @@ final submitReviewFeedbackUseCaseProvider =
       );
     });
 
-final checkAnalysisHealthUseCaseProvider =
-    Provider<CheckAnalysisHealthUseCase>((ref) {
-      return CheckAnalysisHealthUseCase(
-        ref.watch(productDetailRepositoryProvider),
-      );
-    });
+final checkAnalysisHealthUseCaseProvider = Provider<CheckAnalysisHealthUseCase>(
+  (ref) {
+    return CheckAnalysisHealthUseCase(
+      ref.watch(productDetailRepositoryProvider),
+    );
+  },
+);
 
 final triggerProductAnalysisUseCaseProvider =
     Provider<TriggerProductAnalysisUseCase>((ref) {
@@ -57,8 +57,7 @@ final triggerProductAnalysisUseCaseProvider =
       );
     });
 
-final productDetailViewModelProvider = NotifierProvider.family<
-  ProductDetailViewModel,
-  ProductDetailState,
-  int
->(ProductDetailViewModel.new);
+final productDetailViewModelProvider =
+    NotifierProvider.family<ProductDetailViewModel, ProductDetailState, int>(
+      ProductDetailViewModel.new,
+    );

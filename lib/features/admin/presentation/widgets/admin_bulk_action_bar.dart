@@ -27,7 +27,9 @@ class AdminBulkActionBar extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
-            color: hasSelection ? AppColors.textPrimary : AppColors.textTertiary,
+            color: hasSelection
+                ? AppColors.textPrimary
+                : AppColors.textTertiary,
           ),
         ),
         const SizedBox(width: AppSpacing.md),

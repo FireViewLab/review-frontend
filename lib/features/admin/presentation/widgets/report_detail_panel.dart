@@ -34,8 +34,9 @@ class _ReportDetailPanelState extends ConsumerState<ReportDetailPanel> {
   @override
   void initState() {
     super.initState();
-    _commentController =
-        TextEditingController(text: widget.report.adminComment ?? '');
+    _commentController = TextEditingController(
+      text: widget.report.adminComment ?? '',
+    );
     _targetStatus = widget.report.status;
   }
 
@@ -59,7 +60,9 @@ class _ReportDetailPanelState extends ConsumerState<ReportDetailPanel> {
     if (status == null) return;
     final comment = _commentController.text.trim();
     final unchanged = comment == (widget.report.adminComment ?? '');
-    final ok = await ref.read(adminReportViewModelProvider.notifier).updateStatus(
+    final ok = await ref
+        .read(adminReportViewModelProvider.notifier)
+        .updateStatus(
           reportId: widget.report.reportId,
           status: status,
           // null이면 메모를 보내지 않고, 빈 문자열이면 기존 메모를 지운다.
@@ -111,7 +114,11 @@ class _ReportDetailPanelState extends ConsumerState<ReportDetailPanel> {
             child: _InfoBox(
               rows: [
                 (l10n.adminReportId, 'RPT-${r.reportId}'),
-                (l10n.adminReviewId, r.externalReviewId ?? (r.reviewId == null ? '—' : 'RWV-${r.reviewId}')),
+                (
+                  l10n.adminReviewId,
+                  r.externalReviewId ??
+                      (r.reviewId == null ? '—' : 'RWV-${r.reviewId}'),
+                ),
                 (
                   l10n.adminReportReason,
                   r.reasonDescription.isEmpty ? r.reason : r.reasonDescription,
@@ -136,8 +143,15 @@ class _ReportDetailPanelState extends ConsumerState<ReportDetailPanel> {
                 ),
                 const SizedBox(height: AppSpacing.xxs),
                 InkWell(
-                  onTap: externalHistoryTarget(r.productExternalId) == null ? null : () => context.go(externalHistoryTarget(r.productExternalId)!.routePath),
-                  child: Text(r.reviewContent ?? r.productName, style: _bodyStyle),
+                  onTap: externalHistoryTarget(r.productExternalId) == null
+                      ? null
+                      : () => context.go(
+                          externalHistoryTarget(r.productExternalId)!.routePath,
+                        ),
+                  child: Text(
+                    r.reviewContent ?? r.productName,
+                    style: _bodyStyle,
+                  ),
                 ),
               ],
             ),
@@ -151,8 +165,11 @@ class _ReportDetailPanelState extends ConsumerState<ReportDetailPanel> {
               label: l10n.adminAttachment,
               child: Row(
                 children: [
-                  const Icon(Icons.attachment_rounded,
-                      size: 16, color: AppColors.primary),
+                  const Icon(
+                    Icons.attachment_rounded,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
                   const SizedBox(width: AppSpacing.xxs),
                   Expanded(
                     child: Text(
@@ -326,7 +343,10 @@ class _StatusChoice extends StatelessWidget {
       AdminBadgeTone.success => (AppColors.successSoft, AppColors.success),
       AdminBadgeTone.warning => (AppColors.warningSoft, AppColors.warning),
       AdminBadgeTone.danger => (AppColors.errorSoft, AppColors.error),
-      AdminBadgeTone.neutral => (AppColors.surfaceMuted, AppColors.textSecondary),
+      AdminBadgeTone.neutral => (
+        AppColors.surfaceMuted,
+        AppColors.textSecondary,
+      ),
     };
     return InkWell(
       onTap: onTap,

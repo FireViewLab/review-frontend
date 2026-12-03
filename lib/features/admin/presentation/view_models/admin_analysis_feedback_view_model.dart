@@ -32,21 +32,21 @@ class AdminAnalysisFeedbackViewModel
         totalElements: page.totalElements,
         isLoading: false,
       ),
-      failure: (f) => state = state.copyWith(
-        isLoading: false,
-        errorMessage: f.message,
-      ),
+      failure: (f) =>
+          state = state.copyWith(isLoading: false, errorMessage: f.message),
     );
   }
 
   Future<void> loadCounts() async {
-    final targets = <AnalysisFeedbackStatus?>[null, ...AnalysisFeedbackStatus.values];
+    final targets = <AnalysisFeedbackStatus?>[
+      null,
+      ...AnalysisFeedbackStatus.values,
+    ];
     final results = await Future.wait(targets.map(_repository.countByStatus));
 
     final counts = <String, int>{};
     for (var i = 0; i < targets.length; i++) {
-      final key =
-          targets[i]?.code ?? AdminAnalysisFeedbackState.allCountKey;
+      final key = targets[i]?.code ?? AdminAnalysisFeedbackState.allCountKey;
       results[i].when(
         success: (count) {
           counts[key] = count;

@@ -8,12 +8,11 @@ abstract interface class ProductDetailRepository {
 
   Future<Result<List<ProductReview>>> getProductReviews(int productId);
 
-  Future<Result<void>> submitReviewFeedback(
-    int reviewId,
-    String feedbackType,
-  );
+  Future<Result<void>> submitReviewFeedback(int reviewId, String feedbackType);
 
   Future<bool> checkAnalysisHealth();
 
-  Future<Result<ProductAnalysisResult>> triggerProductAnalysis(String productId);
+  Future<Result<ProductAnalysisResult>> triggerProductAnalysis(
+    String productId,
+  );
 }

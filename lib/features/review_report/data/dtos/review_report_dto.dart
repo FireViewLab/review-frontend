@@ -23,7 +23,8 @@ class ReviewReportDto {
       reason: (json['reason'] ?? '').toString(),
       status: (json['status'] ?? '').toString(),
       productName: (json['productName'] ?? '').toString(),
-      reviewContent: (json['reviewContent'] ?? json['reviewContentSummary'])?.toString(),
+      reviewContent: (json['reviewContent'] ?? json['reviewContentSummary'])
+          ?.toString(),
       detail: json['detail']?.toString(),
       attachmentUrl: json['attachmentUrl']?.toString(),
       includeAiEvidence: json['includeAiEvidence'] == true,

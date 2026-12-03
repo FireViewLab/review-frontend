@@ -21,5 +21,5 @@ final adminUserRepositoryProvider = Provider<AdminUserRepository>((ref) {
 
 final adminUserViewModelProvider =
     NotifierProvider.autoDispose<AdminUserViewModel, AdminUserState>(
-  AdminUserViewModel.new,
-);
+      AdminUserViewModel.new,
+    );

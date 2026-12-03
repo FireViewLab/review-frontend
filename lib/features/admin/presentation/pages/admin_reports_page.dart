@@ -53,7 +53,9 @@ class AdminReportsPage extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.lg),
                 _BulkBar(state: state, vm: vm),
                 const SizedBox(height: AppSpacing.sm),
-                Expanded(child: _TableArea(state: state, vm: vm)),
+                Expanded(
+                  child: _TableArea(state: state, vm: vm),
+                ),
               ],
             ),
           ),
@@ -271,7 +273,10 @@ class _TableArea extends StatelessWidget {
           id: r.reportId,
           cells: [
             _cell('RPT-${r.reportId}', strong: true),
-            _cell(r.externalReviewId ?? (r.reviewId == null ? '—' : 'RWV-${r.reviewId}')),
+            _cell(
+              r.externalReviewId ??
+                  (r.reviewId == null ? '—' : 'RWV-${r.reviewId}'),
+            ),
             _cell(r.productName),
             _cell(r.reasonDescription.isEmpty ? r.reason : r.reasonDescription),
             _cell(r.detail),

@@ -21,24 +21,43 @@ class FeedbackItemDto {
   factory FeedbackItemDto.fromJson(Map<String, dynamic> json) {
     return FeedbackItemDto(
       id: _readInt(json, ['id', 'feedbackId']),
-      typeLabel: _readString(json, ['typeLabel', 'feedbackTypeLabel', 'feedbackType', 'type']),
+      typeLabel: _readString(json, [
+        'typeLabel',
+        'feedbackTypeLabel',
+        'feedbackType',
+        'type',
+      ]),
       feedbackCategory: _readString(json, ['feedbackCategory', 'category']),
       reviewId: _readNullableInt(json, ['reviewId']),
       productId: _readNullableInt(json, ['productId', 'product_id']),
       status: _readString(json, ['status', 'feedbackStatus']),
-      statusDescription: _readString(json, ['statusDescription', 'statusLabel']),
+      statusDescription: _readString(json, [
+        'statusDescription',
+        'statusLabel',
+      ]),
       productName: _readString(json, ['productName', 'product_name', 'name']),
-      reviewContent: (json['reviewContent'] ?? json['reviewContentSummary'] ?? json['review_content'] ?? json['content'])?.toString(),
+      reviewContent:
+          (json['reviewContent'] ??
+                  json['reviewContentSummary'] ??
+                  json['review_content'] ??
+                  json['content'])
+              ?.toString(),
       currentStep: _readInt(json, ['currentStep', 'step']),
       totalSteps: _readInt(json, ['totalSteps']),
       externalReviewId: json['externalReviewId']?.toString(),
       productExternalId: json['productExternalId']?.toString(),
-      createdAt: _readDateTime(json, ['createdAt', 'created_at', 'submittedAt']),
+      createdAt: _readDateTime(json, [
+        'createdAt',
+        'created_at',
+        'submittedAt',
+      ]),
     );
   }
 
-  static List<FeedbackItemDto> fromList(List<dynamic> list) =>
-      list.whereType<Map<String, dynamic>>().map(FeedbackItemDto.fromJson).toList();
+  static List<FeedbackItemDto> fromList(List<dynamic> list) => list
+      .whereType<Map<String, dynamic>>()
+      .map(FeedbackItemDto.fromJson)
+      .toList();
 
   final int id;
   final String typeLabel;

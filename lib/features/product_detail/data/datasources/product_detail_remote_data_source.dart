@@ -21,17 +21,15 @@ class ProductDetailRemoteDataSourceImpl
   const ProductDetailRemoteDataSourceImpl({
     required ApiClient apiClient,
     required AppConfig config,
-  })  : _apiClient = apiClient,
-        _config = config;
+  }) : _apiClient = apiClient,
+       _config = config;
 
   final ApiClient _apiClient;
   final AppConfig _config;
 
   @override
   Future<ProductDetailDto> getProductDetail(int productId) async {
-    final response = await _apiClient.get(
-      '${_config.productPath}/$productId',
-    );
+    final response = await _apiClient.get('${_config.productPath}/$productId');
     final data = response.data;
 
     if (data is Map<String, dynamic>) {

@@ -614,7 +614,10 @@ void main() {
       tester.getTopLeft(find.byType(ChatPanel)).dy,
       greaterThanOrEqualTo(0),
     );
-    expect(find.byTooltip(l10n.chatClosePreserve).hitTestable(), findsOneWidget);
+    expect(
+      find.byTooltip(l10n.chatClosePreserve).hitTestable(),
+      findsOneWidget,
+    );
   });
 
   testWidgets('links to the plan page when the limit is reached', (
