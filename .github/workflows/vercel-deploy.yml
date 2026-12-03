@@ -35,6 +35,8 @@ jobs:
           cache: true
       - name: Install dependencies
         run: flutter pub get
+      - name: Check Dart import boundaries
+        run: dart run scripts/check_import_boundaries.dart
       - name: Check Dart format
         run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyze Flutter
