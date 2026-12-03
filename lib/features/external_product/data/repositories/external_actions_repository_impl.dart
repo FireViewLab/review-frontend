@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:re_view_front/core/error/failure.dart';
 import 'package:re_view_front/core/network/api_response.dart';
@@ -30,7 +32,7 @@ class ExternalActionsRepositoryImpl implements ExternalActionsRepository {
   Future<Result<int>> tag(ExternalProductRef product) =>
       _tags.putIfAbsent(product, () async {
         final result = await _run(() => remote.tag(product));
-        if (result is FailureResult<int>) _tags.remove(product);
+        if (result is FailureResult<int>) unawaited(_tags.remove(product));
         return result;
       });
 

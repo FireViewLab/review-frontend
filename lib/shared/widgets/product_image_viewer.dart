@@ -444,7 +444,7 @@ class _ZoomableProductImageState extends State<_ZoomableProductImage> {
                 Offset.zero & info.childSize,
               );
               final padding = MediaQuery.paddingOf(context);
-              final inset = AppSpacing.sm;
+              const inset = AppSpacing.sm;
               final safeRect = Rect.fromLTRB(
                 padding.left + inset,
                 padding.top + inset,

@@ -53,18 +53,15 @@ class AnalysisReportTrendChartPainter extends CustomPainter {
 
     final chartW = size.width - leftPad;
     final chartH = size.height - bottomPad - topPad;
-    final chartLeft = leftPad;
-    final chartTop = topPad;
+    const chartLeft = leftPad;
+    const chartTop = topPad;
     final chartBottom = size.height - bottomPad;
 
     // Grid lines (0, 25, 50, 75, 100)
     final gridPaint = Paint()
       ..color = AppColors.border
       ..strokeWidth = 1;
-    final labelStyle = const TextStyle(
-      color: AppColors.textTertiary,
-      fontSize: 11,
-    );
+    const labelStyle = TextStyle(color: AppColors.textTertiary, fontSize: 11);
 
     for (var i = 0; i <= 4; i++) {
       final y = chartTop + chartH * (1 - i / 4);

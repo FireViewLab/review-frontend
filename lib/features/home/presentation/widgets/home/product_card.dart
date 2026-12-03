@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:re_view_front/features/settings/presentation/providers/settings_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -237,7 +239,7 @@ class _HeartButtonState extends ConsumerState<_HeartButton>
     }
 
     if (!MediaQuery.disableAnimationsOf(context)) {
-      _controller.forward(from: 0);
+      unawaited(_controller.forward(from: 0));
     }
     final error = await ref
         .read(wishlistButtonProvider(widget.productId).notifier)

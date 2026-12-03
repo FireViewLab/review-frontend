@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:re_view_front/features/recent_products/presentation/providers/recent_products_providers.dart';
 import 'package:re_view_front/core/providers/core_providers.dart';
 import 'package:re_view_front/features/home/presentation/providers/home_providers.dart';
@@ -102,7 +104,9 @@ class ProductDetailViewModel extends Notifier<ProductDetailState> {
     );
 
     if (detail.externalRef == null) {
-      _triggerAnalysisInBackground(productId.toString(), healthFuture);
+      unawaited(
+        _triggerAnalysisInBackground(productId.toString(), healthFuture),
+      );
     }
   }
 

@@ -15,7 +15,7 @@ class ShimmerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget child = Container(
+    final Widget child = Container(
       width: width,
       height: height,
       decoration: BoxDecoration(

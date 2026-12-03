@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:intl/intl.dart';
 import 'package:re_view_front/shared/widgets/scroll_to_top_button.dart';
 import 'package:re_view_front/core/error/failure.dart';
@@ -524,7 +526,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       }
       return;
     }
-    _scrollTo(_recommendationKey);
+    unawaited(_scrollTo(_recommendationKey));
   }
 
   void _handleProductPressed(HomeProductData product) {
