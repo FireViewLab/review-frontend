@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -74,6 +75,19 @@ jobs:
           git fetch origin develop
           test "$(git rev-parse HEAD)" = "$FINAL_COMMIT_SHA"
           test "$(git rev-parse origin/develop)" = "$FINAL_COMMIT_SHA"
+      - name: Require successful develop validation for the SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          conclusions="$(gh api \
+            "repos/${{ github.repository }}/actions/workflows/vercel-deploy.yml/runs?branch=develop&event=push&head_sha=${FINAL_COMMIT_SHA}" \
+            --jq '.workflow_runs[].conclusion')"
+          if ! grep -qx success <<<"$conclusions"; then
+            echo "No successful develop validation run for ${FINAL_COMMIT_SHA}" >&2
+            exit 1
+          fi
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
