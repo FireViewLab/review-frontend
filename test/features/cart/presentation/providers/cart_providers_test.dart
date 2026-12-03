@@ -46,6 +46,40 @@ void main() {
     expect(unsavedProduct, isFalse);
     expect(repository.getCartCalls, 1);
   });
+
+  test('retries a failed cart snapshot when observed again', () async {
+    const failure = Failure(message: 'temporary error');
+    final repository = _FakeCartRepository()..lookupFailure = failure;
+    var revision = 0;
+    final container = ProviderContainer(
+      retry: (_, _) => null,
+      overrides: [
+        authSessionProvider.overrideWith(
+          (_) => (revision: revision, isLoggedIn: true),
+        ),
+        cartRepositoryProvider.overrideWithValue(repository),
+      ],
+    );
+    addTearDown(container.dispose);
+    final subscription = container.listen(cartItemCountProvider, (_, _) {});
+    await expectLater(
+      container.read(cartItemCountProvider.future),
+      throwsA(same(failure)),
+    );
+    subscription.close();
+    await container.pump();
+
+    repository.lookupFailure = null;
+    expect(await container.read(cartItemCountProvider.future), 0);
+    await container.pump();
+    expect(await container.read(cartProductIdsProvider.future), isEmpty);
+    expect(repository.getCartCalls, 2);
+
+    revision++;
+    container.invalidate(authSessionProvider);
+    expect(await container.read(cartItemCountProvider.future), 0);
+    expect(repository.getCartCalls, 3);
+  });
 }
 
 ProviderContainer _buildContainer({
@@ -64,6 +98,7 @@ class _FakeCartRepository implements CartRepository {
   _FakeCartRepository({this.items = const []});
 
   final List<CartItem> items;
+  Failure? lookupFailure;
   int getCartCalls = 0;
   int addItemCalls = 0;
 
@@ -71,6 +106,7 @@ class _FakeCartRepository implements CartRepository {
   Future<Result<({List<CartItem> items, CartSummary summary})>>
   getCart() async {
     getCartCalls += 1;
+    if (lookupFailure case final failure?) return FailureResult(failure);
     return Success((
       items: items,
       summary: const CartSummary(
