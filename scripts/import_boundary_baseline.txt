@@ -1,0 +1,8 @@
+lib/features/cart/data/dtos/cart_item_dto.dart -> lib/features/external_product/data/dtos/product_summary_dto.dart
+lib/features/home/data/dtos/dashboard_product_dto.dart -> lib/features/external_product/data/dtos/product_summary_dto.dart
+lib/features/landing/data/datasources/landing_remote_data_source.dart -> lib/features/home/data/dtos/dashboard_product_dto.dart
+lib/features/product_detail/data/dtos/product_detail_dto.dart -> lib/features/external_product/data/dtos/product_summary_dto.dart
+lib/features/recent_products/data/repositories/recent_products_repository_impl.dart -> lib/features/search/data/dtos/search_result_product_dto.dart
+lib/features/search/data/dtos/search_result_product_dto.dart -> lib/features/external_product/data/dtos/product_summary_dto.dart
+lib/features/wishlist/data/dtos/wishlist_item_dto.dart -> lib/features/external_product/data/dtos/product_summary_dto.dart
+lib/shared/widgets/product_review_metrics.dart -> lib/features/search/presentation/widgets/product_rti_badge.dart

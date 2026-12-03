@@ -48,6 +48,7 @@ dependencies:
   flutter_secure_storage: ^10.3.4
 
 dev_dependencies:
+  analyzer: ^9.0.0
   flutter_test:
     sdk: flutter
 
