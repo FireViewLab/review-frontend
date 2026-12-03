@@ -39,13 +39,15 @@ typedef WishlistSnapshot = ({
 
 final _wishlistSnapshotProvider = FutureProvider.autoDispose<WishlistSnapshot?>(
   (ref) async {
-    ref.keepAlive();
     final isLoggedIn = ref.watch(authSessionProvider).isLoggedIn;
     if (!isLoggedIn) return null;
 
     final result = await ref.read(getWishlistUseCaseProvider)();
     return result.when(
-      success: (data) => data,
+      success: (data) {
+        if (ref.mounted) ref.keepAlive();
+        return data;
+      },
       failure: (failure) => throw failure,
     );
   },
@@ -98,7 +100,7 @@ class WishlistButtonNotifier extends AsyncNotifier<bool> {
     if (!ref.read(isLoggedInProvider)) return '로그인이 필요합니다.';
 
     if (!state.hasValue) {
-      ref.invalidateSelf();
+      refreshWishlistSnapshot(ref);
       return '찜 상태를 확인하지 못했습니다. 다시 불러온 뒤 시도해 주세요.';
     }
     final generation = _generation;
