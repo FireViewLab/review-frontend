@@ -8,20 +8,21 @@ import 'package:re_view_front/features/admin/presentation/view_models/admin_susp
 
 final adminSuspiciousReviewRemoteDataSourceProvider =
     Provider<AdminSuspiciousReviewRemoteDataSource>((ref) {
-  return AdminSuspiciousReviewRemoteDataSourceImpl(
-    apiClient: ref.watch(apiClientProvider),
-    config: ref.watch(appConfigProvider),
-  );
-});
+      return AdminSuspiciousReviewRemoteDataSourceImpl(
+        apiClient: ref.watch(apiClientProvider),
+        config: ref.watch(appConfigProvider),
+      );
+    });
 
 final adminSuspiciousReviewRepositoryProvider =
     Provider<AdminSuspiciousReviewRepository>((ref) {
-  return AdminSuspiciousReviewRepositoryImpl(
-    ref.watch(adminSuspiciousReviewRemoteDataSourceProvider),
-  );
-});
+      return AdminSuspiciousReviewRepositoryImpl(
+        ref.watch(adminSuspiciousReviewRemoteDataSourceProvider),
+      );
+    });
 
-final adminSuspiciousReviewViewModelProvider = NotifierProvider.autoDispose<
-    AdminSuspiciousReviewViewModel, AdminSuspiciousReviewState>(
-  AdminSuspiciousReviewViewModel.new,
-);
+final adminSuspiciousReviewViewModelProvider =
+    NotifierProvider.autoDispose<
+      AdminSuspiciousReviewViewModel,
+      AdminSuspiciousReviewState
+    >(AdminSuspiciousReviewViewModel.new);

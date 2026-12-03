@@ -24,8 +24,8 @@ class AdminReportRemoteDataSourceImpl implements AdminReportRemoteDataSource {
   const AdminReportRemoteDataSourceImpl({
     required ApiClient apiClient,
     required AppConfig config,
-  })  : _apiClient = apiClient,
-        _config = config;
+  }) : _apiClient = apiClient,
+       _config = config;
 
   final ApiClient _apiClient;
   final AppConfig _config;
@@ -40,11 +40,7 @@ class AdminReportRemoteDataSourceImpl implements AdminReportRemoteDataSource {
   }) async {
     final response = await _apiClient.get(
       _basePath,
-      queryParameters: {
-        'status': ?status,
-        'page': page,
-        'size': size,
-      },
+      queryParameters: {'status': ?status, 'page': page, 'size': size},
     );
     final data = response.data;
     if (data is Map<String, dynamic>) {
@@ -68,10 +64,7 @@ class AdminReportRemoteDataSourceImpl implements AdminReportRemoteDataSource {
   }) async {
     final response = await _apiClient.patch(
       '$_basePath/$reportId',
-      data: <String, dynamic>{
-        'status': status,
-        'adminComment': ?adminComment,
-      },
+      data: <String, dynamic>{'status': status, 'adminComment': ?adminComment},
     );
     final data = response.data;
     if (data is Map<String, dynamic>) {

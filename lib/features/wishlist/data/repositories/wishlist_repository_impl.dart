@@ -14,7 +14,8 @@ class WishlistRepositoryImpl implements WishlistRepository {
   final WishlistRemoteDataSource _remoteDataSource;
 
   @override
-  Future<Result<({List<WishlistItem> items, WishlistSummary summary})>> getWishlist() async {
+  Future<Result<({List<WishlistItem> items, WishlistSummary summary})>>
+  getWishlist() async {
     try {
       final result = await _remoteDataSource.getWishlist();
       return Success((
@@ -26,9 +27,7 @@ class WishlistRepositoryImpl implements WishlistRepository {
     } on DioException catch (error) {
       return FailureResult(failureFromDioException(error));
     } on Object catch (error) {
-      return FailureResult(
-        Failure(message: '찜 목록을 불러오지 못했습니다.', cause: error),
-      );
+      return FailureResult(Failure(message: '찜 목록을 불러오지 못했습니다.', cause: error));
     }
   }
 
@@ -42,9 +41,7 @@ class WishlistRepositoryImpl implements WishlistRepository {
     } on DioException catch (error) {
       return FailureResult(failureFromDioException(error));
     } on Object catch (error) {
-      return FailureResult(
-        Failure(message: '찜 추가에 실패했습니다.', cause: error),
-      );
+      return FailureResult(Failure(message: '찜 추가에 실패했습니다.', cause: error));
     }
   }
 
@@ -58,9 +55,7 @@ class WishlistRepositoryImpl implements WishlistRepository {
     } on DioException catch (error) {
       return FailureResult(failureFromDioException(error));
     } on Object catch (error) {
-      return FailureResult(
-        Failure(message: '찜 삭제에 실패했습니다.', cause: error),
-      );
+      return FailureResult(Failure(message: '찜 삭제에 실패했습니다.', cause: error));
     }
   }
 
@@ -74,9 +69,7 @@ class WishlistRepositoryImpl implements WishlistRepository {
     } on DioException catch (error) {
       return FailureResult(failureFromDioException(error));
     } on Object catch (error) {
-      return FailureResult(
-        Failure(message: '찜 여부 확인에 실패했습니다.', cause: error),
-      );
+      return FailureResult(Failure(message: '찜 여부 확인에 실패했습니다.', cause: error));
     }
   }
 }

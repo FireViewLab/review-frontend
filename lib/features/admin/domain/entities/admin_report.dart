@@ -76,8 +76,9 @@ class AdminReport {
       includeAiEvidence: includeAiEvidence,
       status: status ?? this.status,
       statusDescription: statusDescription ?? this.statusDescription,
-      adminComment:
-          clearAdminComment ? null : (adminComment ?? this.adminComment),
+      adminComment: clearAdminComment
+          ? null
+          : (adminComment ?? this.adminComment),
       createdAt: createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

@@ -70,7 +70,8 @@ class AdminDataTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final selected = selectedIds ?? const {};
-    final allSelected = rows.isNotEmpty && rows.every((r) => selected.contains(r.id));
+    final allSelected =
+        rows.isNotEmpty && rows.every((r) => selected.contains(r.id));
     final someSelected = rows.any((r) => selected.contains(r.id));
 
     return Container(
@@ -226,8 +227,8 @@ class _HeaderCell extends StatelessWidget {
               Icon(
                 isActive
                     ? (ascending
-                        ? Icons.arrow_upward_rounded
-                        : Icons.arrow_downward_rounded)
+                          ? Icons.arrow_upward_rounded
+                          : Icons.arrow_downward_rounded)
                     : Icons.unfold_more_rounded,
                 size: 13,
                 color: isActive ? AppColors.primary : AppColors.textTertiary,

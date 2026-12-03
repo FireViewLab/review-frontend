@@ -8,11 +8,11 @@ import 'package:re_view_front/features/admin/presentation/view_models/admin_dash
 
 final adminDashboardRemoteDataSourceProvider =
     Provider<AdminDashboardRemoteDataSource>((ref) {
-  return AdminDashboardRemoteDataSourceImpl(
-    apiClient: ref.watch(apiClientProvider),
-    config: ref.watch(appConfigProvider),
-  );
-});
+      return AdminDashboardRemoteDataSourceImpl(
+        apiClient: ref.watch(apiClientProvider),
+        config: ref.watch(appConfigProvider),
+      );
+    });
 
 final adminDashboardRepositoryProvider = Provider<AdminDashboardRepository>((
   ref,
@@ -22,7 +22,7 @@ final adminDashboardRepositoryProvider = Provider<AdminDashboardRepository>((
   );
 });
 
-final adminDashboardViewModelProvider = NotifierProvider.autoDispose<
-    AdminDashboardViewModel, AdminDashboardState>(
-  AdminDashboardViewModel.new,
-);
+final adminDashboardViewModelProvider =
+    NotifierProvider.autoDispose<AdminDashboardViewModel, AdminDashboardState>(
+      AdminDashboardViewModel.new,
+    );

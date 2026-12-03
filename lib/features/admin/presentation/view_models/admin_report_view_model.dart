@@ -86,8 +86,9 @@ class AdminReportViewModel extends Notifier<AdminReportState> {
 
   void toggleAll(bool selected) {
     state = state.copyWith(
-      selectedIds:
-          selected ? state.items.map((r) => r.reportId).toSet() : const {},
+      selectedIds: selected
+          ? state.items.map((r) => r.reportId).toSet()
+          : const {},
     );
   }
 
@@ -158,10 +159,7 @@ class AdminReportViewModel extends Notifier<AdminReportState> {
         reportId: id,
         status: status,
       );
-      result.when(
-        success: (_) {},
-        failure: (_) => failedIds.add(id),
-      );
+      result.when(success: (_) {}, failure: (_) => failedIds.add(id));
     }
 
     state = state.copyWith(isUpdating: false);
@@ -169,9 +167,7 @@ class AdminReportViewModel extends Notifier<AdminReportState> {
     await loadCounts();
     // loadList가 선택을 비우므로, 재조회 후 목록에 남아 있는 실패 항목만 다시 선택한다.
     final visibleIds = {for (final item in state.items) item.reportId};
-    state = state.copyWith(
-      selectedIds: failedIds.intersection(visibleIds),
-    );
+    state = state.copyWith(selectedIds: failedIds.intersection(visibleIds));
     return failedIds.length;
   }
 }

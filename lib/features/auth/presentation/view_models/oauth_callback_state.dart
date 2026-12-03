@@ -20,8 +20,9 @@ class OAuthCallbackState {
     return OAuthCallbackState(
       status: status ?? this.status,
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
-      errorMessage:
-          clearErrorMessage ? null : (errorMessage ?? this.errorMessage),
+      errorMessage: clearErrorMessage
+          ? null
+          : (errorMessage ?? this.errorMessage),
     );
   }
 }

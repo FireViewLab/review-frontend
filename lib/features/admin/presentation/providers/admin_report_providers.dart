@@ -8,11 +8,11 @@ import 'package:re_view_front/features/admin/presentation/view_models/admin_repo
 
 final adminReportRemoteDataSourceProvider =
     Provider<AdminReportRemoteDataSource>((ref) {
-  return AdminReportRemoteDataSourceImpl(
-    apiClient: ref.watch(apiClientProvider),
-    config: ref.watch(appConfigProvider),
-  );
-});
+      return AdminReportRemoteDataSourceImpl(
+        apiClient: ref.watch(apiClientProvider),
+        config: ref.watch(appConfigProvider),
+      );
+    });
 
 final adminReportRepositoryProvider = Provider<AdminReportRepository>((ref) {
   return AdminReportRepositoryImpl(
@@ -22,5 +22,5 @@ final adminReportRepositoryProvider = Provider<AdminReportRepository>((ref) {
 
 final adminReportViewModelProvider =
     NotifierProvider.autoDispose<AdminReportViewModel, AdminReportState>(
-  AdminReportViewModel.new,
-);
+      AdminReportViewModel.new,
+    );

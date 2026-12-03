@@ -56,8 +56,9 @@ class AdminReportState {
     bool? isUpdating,
   }) {
     return AdminReportState(
-      statusFilter:
-          resetStatusFilter ? null : (statusFilter ?? this.statusFilter),
+      statusFilter: resetStatusFilter
+          ? null
+          : (statusFilter ?? this.statusFilter),
       items: items ?? this.items,
       page: page ?? this.page,
       totalPages: totalPages ?? this.totalPages,

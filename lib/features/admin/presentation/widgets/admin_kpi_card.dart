@@ -105,14 +105,14 @@ class AdminKpiCard extends StatelessWidget {
   }
 
   IconData get _trendIcon => switch (trend) {
-        AdminKpiTrend.up => Icons.arrow_drop_up_rounded,
-        AdminKpiTrend.down => Icons.arrow_drop_down_rounded,
-        AdminKpiTrend.neutral => Icons.remove_rounded,
-      };
+    AdminKpiTrend.up => Icons.arrow_drop_up_rounded,
+    AdminKpiTrend.down => Icons.arrow_drop_down_rounded,
+    AdminKpiTrend.neutral => Icons.remove_rounded,
+  };
 
   Color get _trendColor => switch (trend) {
-        AdminKpiTrend.up => AppColors.success,
-        AdminKpiTrend.down => AppColors.error,
-        AdminKpiTrend.neutral => AppColors.textTertiary,
-      };
+    AdminKpiTrend.up => AppColors.success,
+    AdminKpiTrend.down => AppColors.error,
+    AdminKpiTrend.neutral => AppColors.textTertiary,
+  };
 }

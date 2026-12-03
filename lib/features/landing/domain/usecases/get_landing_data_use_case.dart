@@ -7,7 +7,8 @@ class GetLandingDataUseCase {
 
   final LandingRepository _repository;
 
-  Future<({LandingStats stats, DashboardProduct? featuredProduct})> call() async {
+  Future<({LandingStats stats, DashboardProduct? featuredProduct})>
+  call() async {
     final statsFuture = _repository.getLandingStats();
     final productFuture = _repository.getFeaturedProduct();
     final stats = await statsFuture;

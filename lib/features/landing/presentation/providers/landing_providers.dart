@@ -7,7 +7,9 @@ import 'package:re_view_front/features/landing/domain/entities/landing_stats.dar
 import 'package:re_view_front/features/landing/domain/repositories/landing_repository.dart';
 import 'package:re_view_front/features/landing/domain/usecases/get_landing_data_use_case.dart';
 
-final _landingRemoteDataSourceProvider = Provider<LandingRemoteDataSource>((ref) {
+final _landingRemoteDataSourceProvider = Provider<LandingRemoteDataSource>((
+  ref,
+) {
   return LandingRemoteDataSourceImpl(
     apiClient: ref.watch(apiClientProvider),
     config: ref.watch(appConfigProvider),
@@ -23,19 +25,20 @@ final _getLandingDataUseCaseProvider = Provider<GetLandingDataUseCase>((ref) {
 });
 
 // stats + product를 단일 요청으로 fetch. 두 파생 provider가 이걸 공유해 중복 호출 없음.
-final landingDataProvider = FutureProvider<
-  ({LandingStats stats, DashboardProduct? featuredProduct})
->((ref) async {
-  final useCase = ref.read(_getLandingDataUseCaseProvider);
-  return useCase();
-});
+final landingDataProvider =
+    FutureProvider<({LandingStats stats, DashboardProduct? featuredProduct})>((
+      ref,
+    ) async {
+      final useCase = ref.read(_getLandingDataUseCaseProvider);
+      return useCase();
+    });
 
 final landingStatsProvider = Provider<AsyncValue<LandingStats>>((ref) {
   return ref.watch(landingDataProvider).whenData((d) => d.stats);
 });
 
 final featuredProductProvider = Provider<AsyncValue<DashboardProduct?>>((ref) {
-  return ref.watch(landingDataProvider).whenData<DashboardProduct?>(
-    (d) => d.featuredProduct,
-  );
+  return ref
+      .watch(landingDataProvider)
+      .whenData<DashboardProduct?>((d) => d.featuredProduct);
 });

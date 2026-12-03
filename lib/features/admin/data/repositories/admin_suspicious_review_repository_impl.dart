@@ -28,11 +28,13 @@ class AdminSuspiciousReviewRepositoryImpl
     } catch (e) {
       if (e is DioException && e.response?.data is Map<String, dynamic>) {
         final data = e.response!.data as Map<String, dynamic>;
-        return FailureResult(Failure(
-          message: data['message']?.toString() ?? e.toString(),
-          code: data['errorCode']?.toString(),
-          statusCode: e.response?.statusCode,
-        ));
+        return FailureResult(
+          Failure(
+            message: data['message']?.toString() ?? e.toString(),
+            code: data['errorCode']?.toString(),
+            statusCode: e.response?.statusCode,
+          ),
+        );
       }
       return FailureResult(Failure(message: e.toString()));
     }

@@ -8,20 +8,21 @@ import 'package:re_view_front/features/admin/presentation/view_models/admin_anal
 
 final adminAnalysisFeedbackRemoteDataSourceProvider =
     Provider<AdminAnalysisFeedbackRemoteDataSource>((ref) {
-  return AdminAnalysisFeedbackRemoteDataSourceImpl(
-    apiClient: ref.watch(apiClientProvider),
-    config: ref.watch(appConfigProvider),
-  );
-});
+      return AdminAnalysisFeedbackRemoteDataSourceImpl(
+        apiClient: ref.watch(apiClientProvider),
+        config: ref.watch(appConfigProvider),
+      );
+    });
 
 final adminAnalysisFeedbackRepositoryProvider =
     Provider<AdminAnalysisFeedbackRepository>((ref) {
-  return AdminAnalysisFeedbackRepositoryImpl(
-    ref.watch(adminAnalysisFeedbackRemoteDataSourceProvider),
-  );
-});
+      return AdminAnalysisFeedbackRepositoryImpl(
+        ref.watch(adminAnalysisFeedbackRemoteDataSourceProvider),
+      );
+    });
 
-final adminAnalysisFeedbackViewModelProvider = NotifierProvider.autoDispose<
-    AdminAnalysisFeedbackViewModel, AdminAnalysisFeedbackState>(
-  AdminAnalysisFeedbackViewModel.new,
-);
+final adminAnalysisFeedbackViewModelProvider =
+    NotifierProvider.autoDispose<
+      AdminAnalysisFeedbackViewModel,
+      AdminAnalysisFeedbackState
+    >(AdminAnalysisFeedbackViewModel.new);

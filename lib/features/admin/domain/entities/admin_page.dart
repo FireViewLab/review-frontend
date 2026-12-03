@@ -11,10 +11,10 @@ class AdminPage<T> {
   });
 
   const AdminPage.empty()
-      : items = const <Never>[],
-        totalElements = 0,
-        totalPages = 0,
-        page = 0;
+    : items = const <Never>[],
+      totalElements = 0,
+      totalPages = 0,
+      page = 0;
 
   final List<T> items;
   final int totalElements;

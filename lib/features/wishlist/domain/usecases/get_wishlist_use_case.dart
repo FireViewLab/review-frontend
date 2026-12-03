@@ -8,6 +8,6 @@ class GetWishlistUseCase {
 
   final WishlistRepository _repository;
 
-  Future<Result<({List<WishlistItem> items, WishlistSummary summary})>> call() =>
-      _repository.getWishlist();
+  Future<Result<({List<WishlistItem> items, WishlistSummary summary})>>
+  call() => _repository.getWishlist();
 }

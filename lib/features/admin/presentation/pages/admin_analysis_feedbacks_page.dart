@@ -52,7 +52,9 @@ class AdminAnalysisFeedbacksPage extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.lg),
                 _KpiRow(state: state),
                 const SizedBox(height: AppSpacing.lg),
-                Expanded(child: _TableArea(state: state, vm: vm)),
+                Expanded(
+                  child: _TableArea(state: state, vm: vm),
+                ),
               ],
             ),
           ),

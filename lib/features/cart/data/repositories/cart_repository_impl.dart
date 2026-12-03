@@ -14,7 +14,8 @@ class CartRepositoryImpl implements CartRepository {
   final CartRemoteDataSource _remoteDataSource;
 
   @override
-  Future<Result<({List<CartItem> items, CartSummary summary})>> getCart() async {
+  Future<Result<({List<CartItem> items, CartSummary summary})>>
+  getCart() async {
     try {
       final result = await _remoteDataSource.getCart();
       return Success((
