@@ -37,12 +37,17 @@ typedef CartSnapshot = ({List<CartItem> items, CartSummary summary});
 final _cartSnapshotProvider = FutureProvider.autoDispose<CartSnapshot?>((
   ref,
 ) async {
-  ref.keepAlive();
   final isLoggedIn = ref.watch(authSessionProvider).isLoggedIn;
   if (!isLoggedIn) return null;
 
   final result = await ref.read(getCartUseCaseProvider)();
-  return result.when(success: (data) => data, failure: (_) => null);
+  return result.when(
+    success: (data) {
+      if (ref.mounted) ref.keepAlive();
+      return data;
+    },
+    failure: (failure) => throw failure,
+  );
 });
 
 final cartItemCountProvider = FutureProvider.autoDispose<int>((ref) async {

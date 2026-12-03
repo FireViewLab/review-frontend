@@ -54,6 +54,71 @@ void main() {
       expect(repository.checkWishlistCalls, 0);
     },
   );
+
+  test('retries a failed wishlist snapshot when observed again', () async {
+    const failure = Failure(message: 'temporary error');
+    final repository = _FakeWishlistRepository(
+      items: [_wishlistItem(productId: 8)],
+    )..lookupFailure = failure;
+    var revision = 0;
+    final container = ProviderContainer(
+      retry: (_, _) => null,
+      overrides: [
+        authSessionProvider.overrideWith(
+          (_) => (revision: revision, isLoggedIn: true),
+        ),
+        wishlistRepositoryProvider.overrideWithValue(repository),
+      ],
+    );
+    addTearDown(container.dispose);
+    final subscription = container.listen(wishlistItemCountProvider, (_, _) {});
+    await expectLater(
+      container.read(wishlistItemCountProvider.future),
+      throwsA(same(failure)),
+    );
+    subscription.close();
+    await container.pump();
+
+    repository.lookupFailure = null;
+    expect(await container.read(wishlistItemCountProvider.future), 1);
+    await container.pump();
+    expect(
+      await container.read(wishlistProductIdsProvider.future),
+      equals({8}),
+    );
+    expect(repository.getWishlistCalls, 2);
+
+    revision++;
+    container.invalidate(authSessionProvider);
+    expect(await container.read(wishlistItemCountProvider.future), 1);
+    expect(repository.getWishlistCalls, 3);
+  });
+
+  test('retries the wishlist snapshot from an active failed button', () async {
+    const failure = Failure(message: 'temporary error');
+    final repository = _FakeWishlistRepository(
+      items: [_wishlistItem(productId: 8)],
+    )..lookupFailure = failure;
+    final container = ProviderContainer(
+      retry: (_, _) => null,
+      overrides: [
+        isLoggedInProvider.overrideWithValue(true),
+        wishlistRepositoryProvider.overrideWithValue(repository),
+      ],
+    );
+    addTearDown(container.dispose);
+    final button = wishlistButtonProvider(8);
+    final subscription = container.listen(button, (_, _) {});
+    addTearDown(subscription.close);
+    await expectLater(container.read(button.future), throwsA(same(failure)));
+
+    repository.lookupFailure = null;
+    await container.read(button.notifier).toggle();
+    expect(await container.read(button.future), isTrue);
+    expect(repository.getWishlistCalls, 2);
+    expect(repository.addWishlistCalls, 0);
+    expect(repository.removeWishlistCalls, 0);
+  });
 }
 
 ProviderContainer _buildContainer({
@@ -90,6 +155,7 @@ class _FakeWishlistRepository implements WishlistRepository {
   _FakeWishlistRepository({this.items = const []});
 
   final List<WishlistItem> items;
+  Failure? lookupFailure;
   int getWishlistCalls = 0;
   int checkWishlistCalls = 0;
   int addWishlistCalls = 0;
@@ -99,6 +165,7 @@ class _FakeWishlistRepository implements WishlistRepository {
   Future<Result<({List<WishlistItem> items, WishlistSummary summary})>>
   getWishlist() async {
     getWishlistCalls += 1;
+    if (lookupFailure case final failure?) return FailureResult(failure);
     return Success((
       items: items,
       summary: const WishlistSummary(
