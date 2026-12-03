@@ -1,18 +1,38 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-/// 앱에서 처리되지 않은 예외를 한곳에서 받는다. 원격 수집은 하지 않고 디버그에서만 출력한다.
-/// 웹은 기존 동작을 그대로 둔다.
-void installErrorHandlers() {
+/// Receives uncaught framework and runtime errors from the app.
+abstract interface class AppErrorReporter {
+  void report(Object error, StackTrace? stack);
+}
+
+/// Installs global handlers for framework and runtime errors.
+void installErrorHandlers({AppErrorReporter? reporter}) {
   if (kIsWeb) return;
+
+  void report(Object error, StackTrace? stack) {
+    try {
+      reporter?.report(error, stack);
+    } catch (reporterError, reporterStack) {
+      if (kDebugMode) {
+        debugPrint('Error reporter failed: $reporterError\n$reporterStack');
+      }
+    }
+  }
+
+  void handleUncaughtError(Object error, StackTrace stack) {
+    if (kDebugMode) debugPrint('Uncaught $error\n$stack');
+    report(error, stack);
+  }
+
   FlutterError.onError = (details) {
     if (kDebugMode) FlutterError.presentError(details);
+    report(details.exception, details.stack);
   };
   PlatformDispatcher.instance.onError = (error, stack) {
-    if (kDebugMode) debugPrint('Uncaught $error\n$stack');
+    handleUncaughtError(error, stack);
     return true;
   };
-  // 릴리스 빌드에서는 위젯 오류 자리에 빨간 화면 대신 빈 대체 화면을 둔다.
   if (kReleaseMode) {
     ErrorWidget.builder = (_) => const _ErrorFallback();
   }
