@@ -54,7 +54,7 @@ class SearchViewModel extends Notifier<SearchState> {
 
     final result = await _searchProductsUseCase(params);
 
-    if (!ref.mounted) return;
+    if (!ref.mounted || request != _request) return;
     final next = result.when<SearchState>(
       success: (response) => response.isEmpty && !params.catalog
           ? SearchEmpty(params: params)
@@ -66,7 +66,6 @@ class SearchViewModel extends Notifier<SearchState> {
       failure: (failure) => SearchFailure(failure, params: params),
     );
     if (!params.catalog && next is! SearchFailure) _remember(query, next);
-    if (request != _request) return;
     state = next;
   }
 
