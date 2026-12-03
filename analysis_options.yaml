@@ -23,6 +23,7 @@ linter:
   rules:
     prefer_const_declarations: true
     prefer_final_locals: true
+    unawaited_futures: true
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

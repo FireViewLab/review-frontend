@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:re_view_front/core/error/failure.dart';
@@ -151,7 +153,7 @@ class ChatViewModel extends Notifier<ChatState> {
     }
     if (generation != _generation) {
       // The old request can still affect server usage, never the new messages.
-      refreshQuota();
+      unawaited(refreshQuota());
       return;
     }
 
