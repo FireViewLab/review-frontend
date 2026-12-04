@@ -1,18 +1,18 @@
 import 'package:re_view_front/features/product_detail/presentation/widgets/review_card.dart';
+import 'package:re_view_front/features/product_detail/presentation/view_models/review_list_query.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/widgets/review_photo_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:re_view_front/features/settings/domain/entities/settings_data.dart';
 import 'package:re_view_front/features/settings/presentation/providers/settings_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/product_review.dart';
 
+export 'package:re_view_front/features/product_detail/presentation/view_models/review_list_query.dart'
+    show ReviewSortOption;
 export 'package:re_view_front/features/product_detail/presentation/widgets/review_card.dart'
     show ReviewCard;
-
-enum ReviewSortOption { newest, verified, withPhoto, rtiHigh, helpful }
 
 class ReviewListSection extends ConsumerStatefulWidget {
   const ReviewListSection({
@@ -44,23 +44,12 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
 
   ReviewSortOption? _selectedSort;
   bool _showHidden = false;
-  SettingsData? _preferences;
-  List<ProductReview>? _cachedSource;
-  Object? _cachedOptions;
-  List<ProductReview> _cachedReviews = const [];
-  int _hiddenCount = 0, _photoReviewCount = 0, _attentionReviewCount = 0;
-  ReviewSortOption get _sortOption =>
-      _selectedSort ??
-      (_preferences?.reviewSortOrder == 'HELPFUL'
-          ? ReviewSortOption.helpful
-          : ReviewSortOption.newest);
-  bool _isHidden(ProductReview review) {
-    final settings = _preferences;
-    return !_showHidden &&
-        settings?.hideRiskyReviews == true &&
-        review.rtiScore != null &&
-        review.rtiScore! < settings!.rtiThreshold;
-  }
+  ({
+    List<ProductReview> source,
+    ReviewListOptions options,
+    ReviewListResult result,
+  })?
+  _cache;
 
   // The last list filter stays independent of the gallery view.
   bool _photoOnly = false;
@@ -68,92 +57,41 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
   bool _attentionOnly = false;
   int _visibleCount = _pageSize;
 
-  List<ProductReview> get _filteredSortedReviews {
-    final settings = _preferences;
-    final options = (
-      _selectedSort,
-      _showHidden,
-      _photoOnly || _photoView,
-      _attentionOnly,
-      settings?.hideRiskyReviews,
-      settings?.rtiThreshold,
-      settings?.prioritizeVerifiedReviews,
-      settings?.reviewSortOrder,
-    );
-    if (identical(_cachedSource, widget.reviews) && _cachedOptions == options) {
-      return _cachedReviews;
+  ReviewListResult _reviewList(ReviewListOptions options) {
+    final source = widget.reviews;
+    final cached = _cache;
+    if (cached != null &&
+        identical(cached.source, source) &&
+        cached.options == options) {
+      return cached.result;
     }
-    _cachedSource = widget.reviews;
-    _cachedOptions = options;
-    final hasPhotos = {
-      for (final r in widget.reviews)
-        r: validReviewImages(r.imageUrls).isNotEmpty,
-    };
-    _photoReviewCount = hasPhotos.values.where((v) => v).length;
-    _hiddenCount = widget.reviews.where(_isHidden).length;
-    final availableReviews = widget.reviews
-        .where((r) => !_isHidden(r))
-        .toList();
-    final attentionReviews = availableReviews
-        .where((r) => r.analysisDisplay.isAttentionReview)
-        .toList();
-    _attentionReviewCount = attentionReviews.length;
-    var list = _attentionOnly ? attentionReviews : availableReviews;
-    final dates = {
-      for (final r in list)
-        r: DateTime.tryParse(r.createdAt.replaceAll('.', '-')),
-    };
-    list.sort((a, b) {
-      final first = dates[a];
-      final second = dates[b];
-      if (first == null) return second == null ? 0 : 1;
-      if (second == null) return -1;
-      return second.compareTo(first);
-    });
-    if (_selectedSort == null &&
-        (_preferences?.prioritizeVerifiedReviews == true ||
-            _preferences?.reviewSortOrder == 'VERIFIED_RECENT')) {
-      list = [
-        for (final r in list)
-          if (r.isVerifiedPurchase) r,
-        for (final r in list)
-          if (!r.isVerifiedPurchase) r,
-      ];
-    }
-
-    if (_photoOnly || _photoView) {
-      list = list.where((r) => hasPhotos[r] == true).toList();
-    }
-
-    return _cachedReviews = switch (_sortOption) {
-      ReviewSortOption.newest => list,
-      ReviewSortOption.verified =>
-        list.where((r) => r.isVerifiedPurchase).toList(),
-      ReviewSortOption.withPhoto =>
-        list.where((r) => hasPhotos[r] == true).toList(),
-      ReviewSortOption.helpful =>
-        (list..sort((a, b) {
-          if (a.helpfulCount == null) return b.helpfulCount == null ? 0 : 1;
-          if (b.helpfulCount == null) return -1;
-          return b.helpfulCount!.compareTo(a.helpfulCount!);
-        })),
-      ReviewSortOption.rtiHigh =>
-        (list..sort((a, b) {
-          if (a.analysisDisplay.score == null) {
-            return b.analysisDisplay.score == null ? 0 : 1;
-          }
-          if (b.analysisDisplay.score == null) return -1;
-          return b.analysisDisplay.score!.compareTo(a.analysisDisplay.score!);
-        })),
-    };
+    final result = prepareReviewList(source, options);
+    _cache = (source: source, options: options, result: result);
+    return result;
   }
 
   @override
   Widget build(BuildContext context) {
-    _preferences = ref.watch(confirmedDisplayPreferencesProvider);
-    final preferences = _preferences;
-    final reviews = _filteredSortedReviews;
-    final hiddenCount = _hiddenCount;
+    final preferences = ref.watch(confirmedDisplayPreferencesProvider);
+    final sortOption =
+        _selectedSort ??
+        (preferences?.reviewSortOrder == 'HELPFUL'
+            ? ReviewSortOption.helpful
+            : ReviewSortOption.newest);
+    final prepared = _reviewList((
+      sort: sortOption,
+      prioritizeVerified:
+          _selectedSort == null &&
+          (preferences?.prioritizeVerifiedReviews == true ||
+              preferences?.reviewSortOrder == 'VERIFIED_RECENT'),
+      hiddenRtiThreshold: !_showHidden && preferences?.hideRiskyReviews == true
+          ? preferences!.rtiThreshold
+          : null,
+      photosOnly: _photoOnly || _photoView,
+      attentionOnly: _attentionOnly,
+    ));
+    final reviews = prepared.reviews;
+    final hiddenCount = prepared.hiddenCount;
     final preferencesState = ref.watch(savedDisplayPreferencesProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -173,7 +111,7 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
               AppLocalizations.of(context).detailShowHiddenReviews(hiddenCount),
             ),
           ),
-        if (_sortOption == ReviewSortOption.helpful &&
+        if (sortOption == ReviewSortOption.helpful &&
             !widget.reviews.any((r) => r.helpfulCount != null))
           Text(AppLocalizations.of(context).detailHelpfulUnavailable),
         ReviewPhotoToolbar(
@@ -181,8 +119,8 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
           photoView: _photoView,
           attentionOnly: _attentionOnly,
           loadedCount: widget.reviews.length,
-          photoReviewCount: _photoReviewCount,
-          attentionReviewCount: _attentionReviewCount,
+          photoReviewCount: prepared.photoReviewCount,
+          attentionReviewCount: prepared.attentionReviewCount,
           onPhotoOnlyChanged: (v) => setState(() => _photoOnly = v),
           onPhotoViewChanged: (v) => setState(() => _photoView = v),
           onAttentionOnlyChanged: (v) => setState(() {
@@ -190,7 +128,7 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
             _visibleCount = _pageSize;
           }),
           sortControls: _FilterRow(
-            sortOption: _sortOption,
+            sortOption: sortOption,
             onSortChanged: (v) => setState(() {
               _selectedSort = v;
               _visibleCount = _pageSize;
