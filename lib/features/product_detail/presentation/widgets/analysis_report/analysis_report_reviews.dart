@@ -1,6 +1,6 @@
+import 'package:re_view_front/shared/widgets/rti_badge.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/presentation/analysis_formatters.dart';
-import 'package:re_view_front/core/analysis/analysis_display.dart';
 // ignore_for_file: use_key_in_widget_constructors
 
 import 'package:flutter/material.dart';
@@ -113,106 +113,105 @@ class AnalysisReportReviewRow extends StatelessWidget {
         ? review.analysisDisplay.color
         : _parseColor(review.rtiColor));
 
-    return Row(
+    final details = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    review.authorName,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  if (review.createdAt.isNotEmpty) ...[
-                    const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      review.createdAt,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AppColors.textTertiary,
-                        fontSize: 11,
-                      ),
-                    ),
-                  ],
-                ],
+        Wrap(
+          spacing: AppSpacing.xs,
+          children: [
+            Text(
+              review.authorName,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w700,
               ),
-              const SizedBox(height: 2),
-              Row(
-                children: List.generate(
-                  5,
-                  (i) => Icon(
-                    i < review.rating.round() ? Icons.star : Icons.star_outline,
-                    size: 11,
-                    color: const Color(0xFFF59E0B),
-                  ),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xxs),
+            ),
+            if (review.createdAt.isNotEmpty)
               Text(
-                review.content,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: AppColors.textPrimary),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              if (review.analysisDisplay
-                  .localizedReasons(context)
-                  .isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.xxs),
-                Wrap(
-                  spacing: AppSpacing.xxs,
-                  runSpacing: AppSpacing.xxs,
-                  children:
-                      ReviewEvidenceFormatter.list(
-                            context,
-                            review.analysisDisplay.localizedReasons(context),
-                          )
-                          .take(2)
-                          .map(
-                            (r) => DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: AppColors.errorSoft,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 5,
-                                  vertical: 1,
-                                ),
-                                child: Text(
-                                  r,
-                                  style: Theme.of(context).textTheme.labelSmall
-                                      ?.copyWith(
-                                        color: AppColors.error,
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 11,
-                                      ),
-                                ),
-                              ),
-                            ),
-                          )
-                          .toList(),
+                review.createdAt,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: AppColors.textTertiary,
+                  fontSize: 11,
                 ),
-              ],
-            ],
+              ),
+          ],
+        ),
+        const SizedBox(height: 2),
+        Row(
+          children: List.generate(
+            5,
+            (i) => Icon(
+              i < review.rating.round() ? Icons.star : Icons.star_outline,
+              size: 11,
+              color: const Color(0xFFF59E0B),
+            ),
           ),
         ),
-        const SizedBox(width: AppSpacing.sm),
-        AnalysisReportRtiBadge(
-          analysis: review.analysisDisplay,
-          score: review.analysisDisplay.score?.round(),
-          label: review.analysisDisplay.isV2
-              ? review.analysisDisplay.gradeLabel(context)
-              : review.rtiLabel,
-          color: rtiColor,
+        const SizedBox(height: AppSpacing.xxs),
+        Text(
+          review.content,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: AppColors.textPrimary),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
         ),
+        if (review.analysisDisplay.localizedReasons(context).isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.xxs),
+          Wrap(
+            spacing: AppSpacing.xxs,
+            runSpacing: AppSpacing.xxs,
+            children:
+                ReviewEvidenceFormatter.list(
+                      context,
+                      review.analysisDisplay.localizedReasons(context),
+                    )
+                    .take(2)
+                    .map(
+                      (r) => DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: AppColors.errorSoft,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 1,
+                          ),
+                          child: Text(
+                            r,
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(
+                                  color: AppColors.error,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 11,
+                                ),
+                          ),
+                        ),
+                      ),
+                    )
+                    .toList(),
+          ),
+        ],
       ],
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: details),
+          const SizedBox(width: AppSpacing.sm),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: constraints.maxWidth / 2),
+            child: RtiBadge(
+              style: RtiBadgeStyle.review,
+              analysis: review.analysisDisplay,
+              legacyGrade: review.rtiLabel,
+              color: rtiColor,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -224,63 +223,5 @@ class AnalysisReportReviewRow extends StatelessWidget {
     } catch (_) {
       return AppColors.textSecondary;
     }
-  }
-}
-
-class AnalysisReportRtiBadge extends StatelessWidget {
-  const AnalysisReportRtiBadge({
-    this.analysis,
-    required this.score,
-    required this.label,
-    required this.color,
-  });
-
-  final AnalysisDisplay? analysis;
-  final int? score;
-  final String? label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.verified_user_outlined, size: 11, color: color),
-          const SizedBox(width: 3),
-          Text(
-            analysis?.isV2 == true
-                ? analysis!.badgeText(context)
-                : (score == null
-                      ? AppLocalizations.of(context).externalUnanalyzed
-                      : 'RTI $score'),
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w900,
-              fontSize: 11,
-            ),
-          ),
-          if (score != null && label?.isNotEmpty == true) ...[
-            const SizedBox(width: 4),
-            Container(width: 1, height: 9, color: color.withValues(alpha: 0.3)),
-            const SizedBox(width: 4),
-            Text(
-              label!,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: color,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
   }
 }

@@ -1,5 +1,5 @@
+import 'package:re_view_front/shared/widgets/rti_badge.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
-import 'package:re_view_front/shared/presentation/analysis_formatters.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
@@ -35,17 +35,11 @@ class ProductInfoSection extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
               _OfficialBadge(),
             ],
-            detail.analysisDisplay.isV2
-                ? Text(
-                    detail.analysisDisplay.badgeText(context),
-                    style: TextStyle(color: detail.analysisDisplay.color),
-                  )
-                : detail.analysisDisplay.score == null
-                ? Text(AppLocalizations.of(context).externalUnanalyzed)
-                : _RtiBadgeLarge(
-                    score: detail.analysisDisplay.score!.round(),
-                    color: rtiColor,
-                  ),
+            RtiBadge(
+              style: RtiBadgeStyle.summary,
+              analysis: detail.analysisDisplay,
+              color: detail.analysisDisplay.isV2 ? null : rtiColor,
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
@@ -88,54 +82,6 @@ class _OfficialBadge extends StatelessWidget {
             fontSize: 11,
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _RtiBadgeLarge extends StatelessWidget {
-  const _RtiBadgeLarge({required this.score, required this.color});
-
-  final int score;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final label = _rtiLabel(context, score);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: color.withValues(alpha: 0.35), width: 1),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.verified_user_outlined, size: 13, color: color),
-          const SizedBox(width: 5),
-          Text(
-            'RTI $score',
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w900,
-              fontSize: 12,
-            ),
-          ),
-          const SizedBox(width: 6),
-          Container(width: 1, height: 11, color: color.withValues(alpha: 0.3)),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              label,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: color,
-                fontWeight: FontWeight.w600,
-                fontSize: 11,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -234,12 +180,6 @@ class ProductSpecChips extends StatelessWidget {
       children: chips.map((chip) => _SpecChipItem(chip: chip)).toList(),
     );
   }
-}
-
-String _rtiLabel(BuildContext context, int score) {
-  if (score >= 80) return AppLocalizations.of(context).detailTrustHigh;
-  if (score >= 60) return AppLocalizations.of(context).detailTrustMedium;
-  return AppLocalizations.of(context).detailTrustLow;
 }
 
 IconData _iconDataFor(String tag) => switch (tag) {
