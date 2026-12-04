@@ -1,3 +1,4 @@
+import 'package:re_view_front/core/utils/product_image_urls.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
@@ -5,15 +6,8 @@ import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/widgets/image_preview_dialog.dart';
 
 /// Only server-provided, absolute web image URLs; preserve review-local order.
-List<String> validReviewImages(Iterable<String> urls) => [
-  ...urls.map((s) => s.trim()).where((s) {
-    final uri = Uri.tryParse(s);
-    return uri != null &&
-        (uri.scheme == 'https' || uri.scheme == 'http') &&
-        uri.host.isNotEmpty &&
-        uri.userInfo.isEmpty;
-  }).toSet(),
-];
+List<String> validReviewImages(Iterable<String> urls) =>
+    productImageUrls(additional: urls);
 
 class ReviewPhotoEntry {
   const ReviewPhotoEntry({

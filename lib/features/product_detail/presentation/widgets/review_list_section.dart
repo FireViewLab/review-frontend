@@ -1,20 +1,18 @@
-import 'package:re_view_front/shared/widgets/rti_badge.dart';
+import 'package:re_view_front/features/product_detail/presentation/widgets/review_card.dart';
+import 'package:re_view_front/features/product_detail/presentation/view_models/review_list_query.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
-import 'package:re_view_front/shared/presentation/analysis_formatters.dart';
-import 'package:re_view_front/shared/presentation/review_evidence_formatter.dart';
 import 'package:re_view_front/shared/widgets/review_photo_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:re_view_front/features/settings/domain/entities/settings_data.dart';
 import 'package:re_view_front/features/settings/presentation/providers/settings_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/product_review.dart';
-import 'package:re_view_front/features/product_detail/presentation/widgets/review_rti_analysis_dialog.dart';
-import 'package:re_view_front/shared/presentation/product_formatters.dart';
-import 'package:re_view_front/shared/widgets/image_preview_dialog.dart';
 
-enum ReviewSortOption { newest, verified, withPhoto, rtiHigh, helpful }
+export 'package:re_view_front/features/product_detail/presentation/view_models/review_list_query.dart'
+    show ReviewSortOption;
+export 'package:re_view_front/features/product_detail/presentation/widgets/review_card.dart'
+    show ReviewCard;
 
 class ReviewListSection extends ConsumerStatefulWidget {
   const ReviewListSection({
@@ -46,23 +44,12 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
 
   ReviewSortOption? _selectedSort;
   bool _showHidden = false;
-  SettingsData? _preferences;
-  List<ProductReview>? _cachedSource;
-  Object? _cachedOptions;
-  List<ProductReview> _cachedReviews = const [];
-  int _hiddenCount = 0, _photoReviewCount = 0, _attentionReviewCount = 0;
-  ReviewSortOption get _sortOption =>
-      _selectedSort ??
-      (_preferences?.reviewSortOrder == 'HELPFUL'
-          ? ReviewSortOption.helpful
-          : ReviewSortOption.newest);
-  bool _isHidden(ProductReview review) {
-    final settings = _preferences;
-    return !_showHidden &&
-        settings?.hideRiskyReviews == true &&
-        review.rtiScore != null &&
-        review.rtiScore! < settings!.rtiThreshold;
-  }
+  ({
+    List<ProductReview> source,
+    ReviewListOptions options,
+    ReviewListResult result,
+  })?
+  _cache;
 
   // The last list filter stays independent of the gallery view.
   bool _photoOnly = false;
@@ -70,92 +57,41 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
   bool _attentionOnly = false;
   int _visibleCount = _pageSize;
 
-  List<ProductReview> get _filteredSortedReviews {
-    final settings = _preferences;
-    final options = (
-      _selectedSort,
-      _showHidden,
-      _photoOnly || _photoView,
-      _attentionOnly,
-      settings?.hideRiskyReviews,
-      settings?.rtiThreshold,
-      settings?.prioritizeVerifiedReviews,
-      settings?.reviewSortOrder,
-    );
-    if (identical(_cachedSource, widget.reviews) && _cachedOptions == options) {
-      return _cachedReviews;
+  ReviewListResult _reviewList(ReviewListOptions options) {
+    final source = widget.reviews;
+    final cached = _cache;
+    if (cached != null &&
+        identical(cached.source, source) &&
+        cached.options == options) {
+      return cached.result;
     }
-    _cachedSource = widget.reviews;
-    _cachedOptions = options;
-    final hasPhotos = {
-      for (final r in widget.reviews)
-        r: validReviewImages(r.imageUrls).isNotEmpty,
-    };
-    _photoReviewCount = hasPhotos.values.where((v) => v).length;
-    _hiddenCount = widget.reviews.where(_isHidden).length;
-    final availableReviews = widget.reviews
-        .where((r) => !_isHidden(r))
-        .toList();
-    final attentionReviews = availableReviews
-        .where((r) => r.analysisDisplay.isAttentionReview)
-        .toList();
-    _attentionReviewCount = attentionReviews.length;
-    var list = _attentionOnly ? attentionReviews : availableReviews;
-    final dates = {
-      for (final r in list)
-        r: DateTime.tryParse(r.createdAt.replaceAll('.', '-')),
-    };
-    list.sort((a, b) {
-      final first = dates[a];
-      final second = dates[b];
-      if (first == null) return second == null ? 0 : 1;
-      if (second == null) return -1;
-      return second.compareTo(first);
-    });
-    if (_selectedSort == null &&
-        (_preferences?.prioritizeVerifiedReviews == true ||
-            _preferences?.reviewSortOrder == 'VERIFIED_RECENT')) {
-      list = [
-        for (final r in list)
-          if (r.isVerifiedPurchase) r,
-        for (final r in list)
-          if (!r.isVerifiedPurchase) r,
-      ];
-    }
-
-    if (_photoOnly || _photoView) {
-      list = list.where((r) => hasPhotos[r] == true).toList();
-    }
-
-    return _cachedReviews = switch (_sortOption) {
-      ReviewSortOption.newest => list,
-      ReviewSortOption.verified =>
-        list.where((r) => r.isVerifiedPurchase).toList(),
-      ReviewSortOption.withPhoto =>
-        list.where((r) => hasPhotos[r] == true).toList(),
-      ReviewSortOption.helpful =>
-        (list..sort((a, b) {
-          if (a.helpfulCount == null) return b.helpfulCount == null ? 0 : 1;
-          if (b.helpfulCount == null) return -1;
-          return b.helpfulCount!.compareTo(a.helpfulCount!);
-        })),
-      ReviewSortOption.rtiHigh =>
-        (list..sort((a, b) {
-          if (a.analysisDisplay.score == null) {
-            return b.analysisDisplay.score == null ? 0 : 1;
-          }
-          if (b.analysisDisplay.score == null) return -1;
-          return b.analysisDisplay.score!.compareTo(a.analysisDisplay.score!);
-        })),
-    };
+    final result = prepareReviewList(source, options);
+    _cache = (source: source, options: options, result: result);
+    return result;
   }
 
   @override
   Widget build(BuildContext context) {
-    _preferences = ref.watch(confirmedDisplayPreferencesProvider);
-    final preferences = _preferences;
-    final reviews = _filteredSortedReviews;
-    final hiddenCount = _hiddenCount;
+    final preferences = ref.watch(confirmedDisplayPreferencesProvider);
+    final sortOption =
+        _selectedSort ??
+        (preferences?.reviewSortOrder == 'HELPFUL'
+            ? ReviewSortOption.helpful
+            : ReviewSortOption.newest);
+    final prepared = _reviewList((
+      sort: sortOption,
+      prioritizeVerified:
+          _selectedSort == null &&
+          (preferences?.prioritizeVerifiedReviews == true ||
+              preferences?.reviewSortOrder == 'VERIFIED_RECENT'),
+      hiddenRtiThreshold: !_showHidden && preferences?.hideRiskyReviews == true
+          ? preferences!.rtiThreshold
+          : null,
+      photosOnly: _photoOnly || _photoView,
+      attentionOnly: _attentionOnly,
+    ));
+    final reviews = prepared.reviews;
+    final hiddenCount = prepared.hiddenCount;
     final preferencesState = ref.watch(savedDisplayPreferencesProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -175,7 +111,7 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
               AppLocalizations.of(context).detailShowHiddenReviews(hiddenCount),
             ),
           ),
-        if (_sortOption == ReviewSortOption.helpful &&
+        if (sortOption == ReviewSortOption.helpful &&
             !widget.reviews.any((r) => r.helpfulCount != null))
           Text(AppLocalizations.of(context).detailHelpfulUnavailable),
         ReviewPhotoToolbar(
@@ -183,8 +119,8 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
           photoView: _photoView,
           attentionOnly: _attentionOnly,
           loadedCount: widget.reviews.length,
-          photoReviewCount: _photoReviewCount,
-          attentionReviewCount: _attentionReviewCount,
+          photoReviewCount: prepared.photoReviewCount,
+          attentionReviewCount: prepared.attentionReviewCount,
           onPhotoOnlyChanged: (v) => setState(() => _photoOnly = v),
           onPhotoViewChanged: (v) => setState(() => _photoView = v),
           onAttentionOnlyChanged: (v) => setState(() {
@@ -192,7 +128,7 @@ class _ReviewListSectionState extends ConsumerState<ReviewListSection> {
             _visibleCount = _pageSize;
           }),
           sortControls: _FilterRow(
-            sortOption: _sortOption,
+            sortOption: sortOption,
             onSortChanged: (v) => setState(() {
               _selectedSort = v;
               _visibleCount = _pageSize;
@@ -347,381 +283,6 @@ class _FilterChip extends StatelessWidget {
       showCheckmark: false,
       materialTapTargetSize: MaterialTapTargetSize.padded,
       onSelected: (_) => onTap(),
-    );
-  }
-}
-
-class ReviewCard extends StatelessWidget {
-  const ReviewCard({
-    super.key,
-    required this.review,
-    this.safeCount = 0,
-    this.warnCount = 0,
-    this.dangerCount = 0,
-    this.onFeedback,
-    this.productId,
-    this.productName = '',
-    this.preferences,
-  });
-
-  final SettingsData? preferences;
-  final ProductReview review;
-  final int safeCount;
-  final int warnCount;
-  final int dangerCount;
-  final Future<bool> Function(String feedbackType)? onFeedback;
-  final int? productId;
-  final String productName;
-
-  @override
-  Widget build(BuildContext context) {
-    final images = validReviewImages(review.imageUrls);
-    final rtiColor = (review.analysisDisplay.isV2
-        ? review.analysisDisplay.color
-        : colorFromHex(review.rtiColor));
-
-    final risky =
-        !review.analysisDisplay.isV2 &&
-        review.rtiScore != null &&
-        review.rtiScore! < (preferences?.rtiThreshold ?? 0);
-    return GestureDetector(
-      onTap:
-          preferences?.autoOpenAnalysisPopup == true &&
-              risky &&
-              review.rtiDetail != null
-          ? () => showReviewRtiAnalysisDialog(
-              context,
-              review,
-              safeCount: safeCount,
-              warnCount: warnCount,
-              dangerCount: dangerCount,
-              productId: productId,
-              productName: productName,
-            )
-          : null,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: AppRadius.medium,
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _ReviewHeader(
-                review: review,
-                analysisBadge: preferences?.rtiLabelStyle == 'NONE'
-                    ? null
-                    : RtiBadge(
-                        style: RtiBadgeStyle.review,
-                        analysis: review.analysisDisplay,
-                        legacyGrade: review.rtiLabel,
-                        color: rtiColor,
-                        large: preferences?.rtiLabelStyle == 'BADGE_LARGE',
-                        showChevron: review.rtiDetail != null,
-                        onTap: () => showReviewRtiAnalysisDialog(
-                          context,
-                          review,
-                          safeCount: safeCount,
-                          warnCount: warnCount,
-                          dangerCount: dangerCount,
-                          productId: productId,
-                          productName: productName,
-                        ),
-                      ),
-                menu: PopupMenuButton<String>(
-                  icon: Icon(
-                    Icons.more_vert,
-                    size: 18,
-                    color: AppColors.textTertiary,
-                  ),
-                  padding: EdgeInsets.zero,
-                  itemBuilder: (_) => [
-                    PopupMenuItem(
-                      value: 'ANALYSIS',
-                      child: Text(
-                        AppLocalizations.of(context).detailViewReviewAnalysis,
-                      ),
-                    ),
-                    PopupMenuItem(
-                      value: 'HELPFUL',
-                      child: Text(AppLocalizations.of(context).detailHelpful),
-                    ),
-                    PopupMenuItem(
-                      value: 'NOT_HELPFUL',
-                      child: Text(
-                        AppLocalizations.of(context).detailNotHelpful,
-                      ),
-                    ),
-                  ],
-                  onSelected: (value) async {
-                    if (value == 'ANALYSIS') {
-                      showReviewRtiAnalysisDialog(
-                        context,
-                        review,
-                        safeCount: safeCount,
-                        warnCount: warnCount,
-                        dangerCount: dangerCount,
-                        productId: productId,
-                        productName: productName,
-                      );
-                      return;
-                    }
-                    if (onFeedback == null) return;
-                    final success = await onFeedback!(value);
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            success
-                                ? AppLocalizations.of(
-                                    context,
-                                  ).detailFeedbackSubmitted
-                                : AppLocalizations.of(
-                                    context,
-                                  ).detailFeedbackFailed,
-                          ),
-                          duration: const Duration(seconds: 2),
-                        ),
-                      );
-                    }
-                  },
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                review.content,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppColors.textPrimary,
-                  height: 1.6,
-                ),
-              ),
-              if (review.analysisDisplay.localizedReasons(context).isNotEmpty &&
-                  preferences?.showSuspiciousLabel != false) ...[
-                const SizedBox(height: AppSpacing.xs),
-                Wrap(
-                  spacing: AppSpacing.xs,
-                  runSpacing: AppSpacing.xs,
-                  children: ReviewEvidenceFormatter.list(
-                    context,
-                    review.analysisDisplay.localizedReasons(context),
-                  ).map((r) => _ReasonChip(label: r, color: rtiColor)).toList(),
-                ),
-              ],
-              if (images.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.sm),
-                SizedBox(
-                  height: 80,
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: images.length,
-                    separatorBuilder: (_, _) =>
-                        const SizedBox(width: AppSpacing.xs),
-                    itemBuilder: (context, index) => ImagePreviewThumbnail(
-                      imageUrls: images,
-                      index: index,
-                      size: 80,
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ReviewHeader extends StatelessWidget {
-  const _ReviewHeader({
-    required this.review,
-    required this.analysisBadge,
-    required this.menu,
-  });
-
-  final ProductReview review;
-  final Widget? analysisBadge;
-  final Widget menu;
-
-  @override
-  Widget build(BuildContext context) {
-    final labelStyle = Theme.of(context).textTheme.labelSmall;
-    final author = Text(
-      review.authorName,
-      style: labelStyle?.copyWith(
-        color: AppColors.textPrimary,
-        fontWeight: FontWeight.w800,
-      ),
-    );
-    final ratingAndMetadata = Wrap(
-      spacing: AppSpacing.xs,
-      runSpacing: 2,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 0; i < 5; i++)
-              Icon(
-                i < review.rating ? Icons.star : Icons.star_border,
-                color: const Color(0xFFF59E0B),
-                size: 13,
-              ),
-          ],
-        ),
-        Text(
-          review.platform.isEmpty
-              ? review.createdAt
-              : '${review.createdAt} · ${review.platform}',
-          style: labelStyle?.copyWith(
-            color: AppColors.textSecondary,
-            fontSize: 11,
-          ),
-        ),
-      ],
-    );
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const labelSize = 11.0;
-        final textScale =
-            MediaQuery.textScalerOf(context).scale(labelSize) / labelSize;
-        final narrow =
-            constraints.maxWidth < 420 * textScale.clamp(1, double.infinity);
-        final authorAndBadge = [
-          author,
-          if (review.isVerifiedPurchase) _VerifiedBadge(),
-        ];
-        final identity = narrow
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 2,
-                children: authorAndBadge,
-              )
-            : Wrap(
-                spacing: AppSpacing.xxs,
-                runSpacing: 2,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: authorAndBadge,
-              );
-        final titleAndActions = Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: narrow
-                  ? identity
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 2,
-                      children: [identity, ratingAndMetadata],
-                    ),
-            ),
-            if (analysisBadge != null) ...[
-              const SizedBox(width: AppSpacing.xs),
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: constraints.maxWidth * .4,
-                ),
-                child: analysisBadge!,
-              ),
-              const SizedBox(width: AppSpacing.xxs),
-            ],
-            menu,
-          ],
-        );
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _Avatar(name: review.authorName),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: narrow
-                  ? Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 2,
-                      children: [titleAndActions, ratingAndMetadata],
-                    )
-                  : titleAndActions,
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _Avatar extends StatelessWidget {
-  const _Avatar({required this.name});
-
-  final String name;
-
-  @override
-  Widget build(BuildContext context) {
-    return CircleAvatar(
-      radius: 20,
-      backgroundColor: AppColors.primaryLight,
-      child: Text(
-        name.isNotEmpty ? name[0] : '?',
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: AppColors.primary,
-          fontWeight: FontWeight.w900,
-        ),
-      ),
-    );
-  }
-}
-
-class _VerifiedBadge extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.primaryLight,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-        child: Text(
-          AppLocalizations.of(context).detailVerified,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: AppColors.primary,
-            fontWeight: FontWeight.w800,
-            fontSize: 11,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ReasonChip extends StatelessWidget {
-  const _ReasonChip({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: color.withValues(alpha: 0.25)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: color,
-            fontWeight: FontWeight.w700,
-            fontSize: 11,
-          ),
-        ),
-      ),
     );
   }
 }
