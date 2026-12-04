@@ -14,7 +14,7 @@ import 'package:re_view_front/features/home/presentation/providers/home_provider
 import 'package:re_view_front/features/home/presentation/view_models/home_dashboard_state.dart';
 import 'package:re_view_front/features/home/presentation/widgets/home/home_header.dart';
 import 'package:re_view_front/features/search/presentation/providers/search_providers.dart';
-import 'package:re_view_front/features/search/presentation/pages/search_results_page.dart'
+import 'package:re_view_front/features/search/presentation/models/search_filter_url_codec.dart'
     show searchFilterQueryKeys;
 
 /// 헤더는 유지하고, 높이가 제한된 Navigator 안에서 본문만 전환한다.
