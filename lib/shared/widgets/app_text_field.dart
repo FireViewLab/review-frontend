@@ -68,7 +68,7 @@ class AppTextField extends StatelessWidget {
     final field = TextFormField(
       controller: controller,
       focusNode: focusNode,
-      autofillHints: autofillHints ?? (auth ? const <String>[] : null),
+      autofillHints: autofillHints ?? const <String>[],
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       obscureText: obscureText,
