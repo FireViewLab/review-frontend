@@ -1,3 +1,4 @@
+import 'package:re_view_front/features/search/presentation/models/search_filter_url_codec.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/widgets/scroll_to_top_button.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, mapEquals;
@@ -21,22 +22,8 @@ import 'package:re_view_front/features/search/presentation/widgets/search_result
 import 'package:re_view_front/shared/extensions/context_extensions.dart';
 import 'dart:math' as math;
 
-/// 검색 화면이 주소에 남기는 필터·정렬·페이지 쿼리 이름.
-const searchFilterQueryKeys = {
-  'order',
-  'page',
-  'size',
-  'view',
-  'min',
-  'max',
-  'price',
-  'rti',
-  'mall',
-  'qf',
-  'cat',
-  'review',
-  'attr',
-};
+export 'package:re_view_front/features/search/presentation/models/search_filter_url_codec.dart'
+    show searchFilterQueryKeys;
 
 class SearchResultsPage extends ConsumerStatefulWidget {
   const SearchResultsPage({
@@ -72,7 +59,9 @@ class _SearchResultsPageState extends ConsumerState<SearchResultsPage> {
   late final TextEditingController _maxPriceController;
   String _selectedQuickFilter = '전체';
   String? _selectedBrand;
-  late SearchSortOption _sortOption = _supportedSort(widget.initialSort);
+  late SearchSortOption _sortOption = SearchFilterUrlCodec.supportedSort(
+    widget.initialSort,
+  );
   SearchViewMode _viewMode = SearchViewMode.grid;
   double _selectedRtiMinimum = 50;
   bool _isPriceFilterActive = false;
@@ -121,8 +110,11 @@ class _SearchResultsPageState extends ConsumerState<SearchResultsPage> {
       return;
     }
     // 브라우저 뒤로·앞으로 이동처럼 주소의 조건만 바뀐 경우 화면 상태를 맞춘다.
-    final incoming = _pickFilterParams(widget.filterParams);
-    if (!mapEquals(incoming, _pickFilterParams(oldWidget.filterParams)) &&
+    final incoming = SearchFilterUrlCodec.pickFilters(widget.filterParams);
+    if (!mapEquals(
+          incoming,
+          SearchFilterUrlCodec.pickFilters(oldWidget.filterParams),
+        ) &&
         !mapEquals(incoming, _filterParams())) {
       final previousRequest = _searchParams;
       _clearFilterState();
@@ -549,7 +541,7 @@ class _SearchResultsPageState extends ConsumerState<SearchResultsPage> {
     _selectedAttributeFilters.clear();
     _selectedReviewConditions.clear();
     _selectedQuickFilter = '전체';
-    _sortOption = _supportedSort(widget.initialSort);
+    _sortOption = SearchFilterUrlCodec.supportedSort(widget.initialSort);
     _viewMode = SearchViewMode.grid;
     _selectedRtiMinimum = 50;
     _isRtiFilterActive = false;
@@ -558,120 +550,75 @@ class _SearchResultsPageState extends ConsumerState<SearchResultsPage> {
     _needsUrlFacetValidation = false;
   }
 
-  // ─── 주소 쿼리와 필터 상태 ────────────────────────────────────────────────
-  // 'sort'는 헤더 메뉴의 진입 정렬이므로 그대로 두고, 화면에서 고른 정렬은
-  // 'order'로 따로 남긴다. 기본값과 같은 항목은 주소에 넣지 않는다.
+  SearchUrlFacets get _urlFacets => (
+    brand: _selectedBrand,
+    quickFilter: _selectedQuickFilter,
+    categories: _selectedCategories,
+  );
 
-  static const _listSeparator = '|';
+  Map<String, String> _filterParams() => SearchFilterUrlCodec.encode((
+    sort: _sortOption,
+    page: _currentPage,
+    pageSize: _pageSize,
+    viewMode: _viewMode,
+    priceRanges: _selectedPriceRanges,
+    priceBounds: _activePriceBounds,
+    minimumRti: _isRtiFilterActive ? _selectedRtiMinimum : null,
+    facets: _urlFacets,
+    reviewConditions: _selectedReviewConditions,
+    attributes: _selectedAttributeFilters,
+  ), initialSort: widget.initialSort);
 
-  Map<String, String> _pickFilterParams(Map<String, String> params) => {
-    for (final entry in params.entries)
-      if (searchFilterQueryKeys.contains(entry.key)) entry.key: entry.value,
-  };
-
-  Map<String, String> _filterParams() {
-    String join(Set<String> values) =>
-        (values.toList()..sort()).join(_listSeparator);
-    final (min, max) = _normalizedPriceBounds(
-      _minPriceController.text,
-      _maxPriceController.text,
-    );
-    return {
-      if (_sortOption != _supportedSort(widget.initialSort))
-        'order': _sortOption.name,
-      if (_currentPage != 1) 'page': '$_currentPage',
-      if (_pageSize != defaultSearchPageSize) 'size': '$_pageSize',
-      if (_viewMode != SearchViewMode.grid) 'view': _viewMode.name,
-      if (_selectedPriceRanges.isNotEmpty)
-        'price': join(_selectedPriceRanges)
-      else if (_isPriceFilterActive) ...{
-        'min': ?min?.toString(),
-        'max': ?max?.toString(),
-      },
-      if (_isRtiFilterActive) 'rti': '${_selectedRtiMinimum.round()}',
-      'mall': ?_selectedBrand,
-      if (_selectedQuickFilter != '전체') 'qf': _selectedQuickFilter,
-      if (_selectedCategories.isNotEmpty) 'cat': join(_selectedCategories),
-      if (_selectedReviewConditions.isNotEmpty)
-        'review': join(_selectedReviewConditions),
-      if (_selectedAttributeFilters.isNotEmpty)
-        'attr': join(_selectedAttributeFilters),
-    };
-  }
-
-  /// 주소의 값을 화면 상태에 넣는다. setState 안이나 initState에서 부른다.
   void _applyFilterParams(Map<String, String> params) {
-    Set<String> split(String? value) => value == null || value.isEmpty
-        ? <String>{}
-        : value.split(_listSeparator).where((v) => v.isNotEmpty).toSet();
-    int? positive(String? value) {
-      final parsed = int.tryParse(value ?? '');
-      return parsed != null && parsed > 0 ? parsed : null;
+    final filters = SearchFilterUrlCodec.decode(
+      params,
+      initialSort: widget.initialSort,
+    );
+    _sortOption = filters.sort;
+    _currentPage = filters.page;
+    _pageSize = filters.pageSize;
+    _viewMode = filters.viewMode;
+    _selectedPriceRanges.addAll(filters.priceRanges);
+    if (filters.priceBounds != (null, null)) {
+      _setPriceBounds(filters.priceBounds);
     }
-
-    final order = SearchSortOption.values
-        .where((o) => o.name == params['order'])
-        .firstOrNull;
-    if (order != null) _sortOption = _supportedSort(order);
-    _currentPage = positive(params['page']) ?? 1;
-    final size = int.tryParse(params['size'] ?? '') ?? defaultSearchPageSize;
-    _pageSize = searchPageSizes.contains(size) ? size : defaultSearchPageSize;
-    _viewMode = params['view'] == SearchViewMode.list.name
-        ? SearchViewMode.list
-        : SearchViewMode.grid;
-
-    final price = split(
-      params['price'],
-    ).where(searchPriceRanges.containsKey).firstOrNull;
-    if (price != null) _selectedPriceRanges.add(price);
-    final bounds =
-        searchPriceRanges[price] ??
-        _normalizedPriceBounds(params['min'], params['max']);
-    if (bounds != (null, null)) _setPriceBounds(bounds);
-
-    final rti = int.tryParse(params['rti'] ?? '');
-    if (rti != null) {
-      _selectedRtiMinimum = rti.clamp(0, 100).toDouble();
+    final minimumRti = filters.minimumRti;
+    if (minimumRti != null) {
+      _selectedRtiMinimum = minimumRti;
       _isRtiFilterActive = true;
     }
-    final mall = params['mall'];
-    _selectedBrand = mall == null || mall.isEmpty ? null : mall;
-    _selectedQuickFilter = params['qf'] ?? '전체';
-    _selectedCategories.addAll(split(params['cat']));
-    _needsUrlFacetValidation =
-        _selectedBrand != null ||
-        _selectedQuickFilter != '전체' ||
-        _selectedCategories.isNotEmpty;
-    _selectedReviewConditions.addAll(
-      split(params['review']).where(searchReviewConditions.contains),
+    _selectedBrand = filters.facets.brand;
+    _selectedQuickFilter = filters.facets.quickFilter;
+    _selectedCategories.addAll(filters.facets.categories);
+    _needsUrlFacetValidation = SearchFilterUrlCodec.needsFacetValidation(
+      filters.facets,
     );
-    _selectedAttributeFilters.addAll(
-      split(params['attr']).where(searchAttributeFilters.contains),
-    );
+    _selectedReviewConditions.addAll(filters.reviewConditions);
+    _selectedAttributeFilters.addAll(filters.attributes);
   }
 
   void _validateUrlFacets(List<SearchResultProduct> products) {
     _needsUrlFacetValidation = false;
-
-    if (!_quickFilterFacets.any(
-      (facet) => facet.label == _selectedQuickFilter,
-    )) {
-      _selectedQuickFilter = '전체';
-    }
-    final categories = _categoryFacets.map((facet) => facet.label).toSet();
-    _selectedCategories.retainAll(categories);
-    final brand = normalizeSearchPlatform(_selectedBrand);
-    _selectedBrand =
-        brand != null &&
-            products.any((product) => product.normalizedPlatform == brand)
-        ? brand
-        : null;
+    final facets = SearchFilterUrlCodec.validateFacets(
+      _urlFacets,
+      quickFilters: _quickFilterFacets.map((facet) => facet.label),
+      categories: _categoryFacets.map((facet) => facet.label).toSet(),
+      platforms: products.map((product) => product.normalizedPlatform),
+    );
+    _selectedQuickFilter = facets.quickFilter;
+    _selectedCategories
+      ..clear()
+      ..addAll(facets.categories);
+    _selectedBrand = facets.brand;
   }
 
   /// 화면 상태가 주소와 다르면 방문 기록을 늘리지 않고 주소만 바꾼다.
   void _syncFilterParamsToUrl() {
     final desired = _filterParams();
-    if (mapEquals(desired, _pickFilterParams(widget.filterParams)) ||
+    if (mapEquals(
+          desired,
+          SearchFilterUrlCodec.pickFilters(widget.filterParams),
+        ) ||
         mapEquals(desired, _lastSyncedFilterParams)) {
       return;
     }
@@ -681,19 +628,18 @@ class _SearchResultsPageState extends ConsumerState<SearchResultsPage> {
       final router = GoRouter.maybeOf(context);
       if (router == null) return;
       final current = _filterParams();
-      if (mapEquals(current, _pickFilterParams(widget.filterParams))) return;
+      if (mapEquals(
+        current,
+        SearchFilterUrlCodec.pickFilters(widget.filterParams),
+      )) {
+        return;
+      }
       // 검색어·카테고리 같은 나머지 값은 현재 주소에서 그대로 가져온다.
       final location = GoRouterState.of(context).uri;
-      final params = {
-        for (final entry in location.queryParameters.entries)
-          if (!searchFilterQueryKeys.contains(entry.key))
-            entry.key: entry.value,
-        ...current,
-      };
       Router.neglect(
         context,
         () => router.go(
-          Uri(path: location.path, queryParameters: params).toString(),
+          SearchFilterUrlCodec.replaceFilters(location, current).toString(),
         ),
       );
     });
@@ -705,12 +651,7 @@ class _SearchResultsPageState extends ConsumerState<SearchResultsPage> {
     rules: (
       categoryId: _isCatalog ? null : widget.categoryId,
       platform: _selectedBrand,
-      priceBounds: _isPriceFilterActive
-          ? _normalizedPriceBounds(
-              _minPriceController.text,
-              _maxPriceController.text,
-            )
-          : (null, null),
+      priceBounds: _activePriceBounds,
       quickFilter: _selectedQuickFilter,
       unanalyzedOnly: _selectedAttributeFilters.contains('분석 전만'),
       missingPriceOnly: _selectedAttributeFilters.contains('가격 정보 없음만'),
@@ -719,24 +660,18 @@ class _SearchResultsPageState extends ConsumerState<SearchResultsPage> {
     ),
   );
 
+  (int?, int?) get _activePriceBounds => _isPriceFilterActive
+      ? SearchFilterUrlCodec.normalizePriceBounds(
+          _minPriceController.text,
+          _maxPriceController.text,
+        )
+      : (null, null);
+
   void _setPriceBounds((int?, int?) bounds) {
     final (min, max) = bounds;
     _minPriceController.text = min == null ? '' : '$min';
     _maxPriceController.text = max == null ? '' : '$max';
     _isPriceFilterActive = true;
-  }
-
-  (int?, int?) _normalizedPriceBounds(String? min, String? max) {
-    final lower = _parsePrice(min);
-    final upper = _parsePrice(max);
-    // 슬라이더와 검색 결과에 같은 가격 범위를 적용한다.
-    if (lower != null && upper != null && lower > upper) return (upper, lower);
-    return (lower, upper);
-  }
-
-  int? _parsePrice(String? value) {
-    final parsed = int.tryParse(value?.replaceAll(',', '').trim() ?? '');
-    return parsed != null && parsed >= 0 ? parsed : null;
   }
 
   void _syncInitialPriceRange(
@@ -846,8 +781,3 @@ class _SearchResultsPageState extends ConsumerState<SearchResultsPage> {
     return '';
   }
 }
-
-SearchSortOption _supportedSort(SearchSortOption? option) =>
-    option == SearchSortOption.sales || option == SearchSortOption.newest
-    ? SearchSortOption.accuracy
-    : option ?? SearchSortOption.accuracy;
