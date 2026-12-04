@@ -1275,6 +1275,7 @@
   "cartStockRemaining": "库存剩余 {count} 件",
   "cartDeleteSelected": "删除所选",
   "cartMoveToWishlist": "移至收藏",
+  "cartSelectItem": "选择{name}",
   "cartSelectAllCount": "全选（{selected}/{total}）",
   "cartSellersTitle": "查看购买渠道",
   "cartSellersDescription": "请使用商品详情提供的商城购买链接。TEST 下单功能正由独立页面筹备，目前尚无服务器销售和配送接口。",

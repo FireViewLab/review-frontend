@@ -7734,6 +7734,12 @@ abstract class AppLocalizations {
   /// **'찜한 상품으로 이동'**
   String get cartMoveToWishlist;
 
+  /// No description provided for @cartSelectItem.
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} 선택'**
+  String cartSelectItem(String name);
+
   /// No description provided for @cartSelectAllCount.
   ///
   /// In ko, this message translates to:

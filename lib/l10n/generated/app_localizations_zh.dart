@@ -4091,6 +4091,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cartMoveToWishlist => '移至收藏';
 
   @override
+  String cartSelectItem(String name) {
+    return '选择$name';
+  }
+
+  @override
   String cartSelectAllCount(int selected, int total) {
     return '全选（$selected/$total）';
   }

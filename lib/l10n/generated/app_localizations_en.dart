@@ -4322,6 +4322,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cartMoveToWishlist => 'Move to wishlist';
 
   @override
+  String cartSelectItem(String name) {
+    return 'Select $name';
+  }
+
+  @override
   String cartSelectAllCount(int selected, int total) {
     return 'Select all ($selected/$total)';
   }

@@ -4152,6 +4152,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cartMoveToWishlist => '찜한 상품으로 이동';
 
   @override
+  String cartSelectItem(String name) {
+    return '$name 선택';
+  }
+
+  @override
   String cartSelectAllCount(int selected, int total) {
     return '전체 선택 ($selected/$total)';
   }
