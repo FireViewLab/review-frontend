@@ -103,7 +103,7 @@ class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
         return ChatReplyDto(body).toEntity();
       }
     }
-    throw Exception('Invalid response format');
+    throw const FormatException('Invalid response format');
   }
 
   @override

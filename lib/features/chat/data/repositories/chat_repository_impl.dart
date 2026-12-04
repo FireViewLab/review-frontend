@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:re_view_front/core/error/failure.dart';
 import 'package:re_view_front/core/network/api_response.dart';
+import 'package:re_view_front/core/network/network_exception.dart';
 import 'package:re_view_front/core/result/result.dart';
 import 'package:re_view_front/features/chat/data/datasources/chat_remote_data_source.dart';
 import 'package:re_view_front/features/chat/domain/entities/chat_message.dart';
@@ -46,21 +47,9 @@ class ChatRepositoryImpl implements ChatRepository {
     try {
       return Success(await request());
     } on DioException catch (e) {
-      final data = e.response?.data;
-      return FailureResult(
-        Failure(
-          message: data is Map<String, dynamic>
-              ? data['message']?.toString() ?? e.message ?? ''
-              : e.message ?? '',
-          code: data is Map<String, dynamic>
-              ? data['errorCode']?.toString()
-              : null,
-          statusCode: e.response?.statusCode,
-          cause: e,
-        ),
-      );
+      return FailureResult(failureFromDioException(e));
     } on ApiResponseException catch (e) {
-      return FailureResult(Failure(message: e.message, code: e.code, cause: e));
+      return FailureResult(failureFromApiResponseException(e));
     } catch (e) {
       return FailureResult(Failure(message: e.toString(), cause: e));
     }

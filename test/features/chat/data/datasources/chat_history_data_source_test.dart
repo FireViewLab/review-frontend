@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:re_view_front/core/config/app_config.dart';
+import 'package:re_view_front/core/error/failure.dart';
 import 'package:re_view_front/core/network/api_client.dart';
 import 'package:re_view_front/core/result/result.dart';
 import 'package:re_view_front/features/chat/data/datasources/chat_remote_data_source.dart';
@@ -14,6 +15,8 @@ void main() {
   late _MockApiClient client;
   late ChatRemoteDataSourceImpl source;
   late ChatRepositoryImpl repository;
+
+  setUpAll(() => registerFallbackValue(Options()));
 
   setUp(() {
     client = _MockApiClient();
@@ -106,6 +109,8 @@ void main() {
       failure: (failure) {
         expect(failure.code, 'NOT_FOUND');
         expect(failure.message, '대화 없음');
+        expect(failure.serverMessage, '대화 없음');
+        expect(failure.kind, FailureKind.badResponse);
       },
     );
   });
@@ -146,6 +151,47 @@ void main() {
         expect(failure.statusCode, 401);
         expect(failure.code, 'UNAUTHORIZED');
         expect(failure.message, '로그인 필요');
+        expect(failure.serverMessage, '로그인 필요');
+        expect(failure.kind, FailureKind.unauthorized);
+      },
+    );
+  });
+
+  for (final (type, kind) in [
+    (DioExceptionType.cancel, FailureKind.cancelled),
+    (DioExceptionType.receiveTimeout, FailureKind.timeout),
+  ]) {
+    test('preserves the Dio cause and classifies chat ${type.name}', () async {
+      const path = '/api/chat/sessions/12/messages';
+      final error = DioException(
+        requestOptions: RequestOptions(path: path),
+        type: type,
+      );
+      when(() => client.get(path)).thenThrow(error);
+
+      final result = await repository.getSessionMessages(12);
+      expect(result, isA<FailureResult<List<ChatMessage>>>());
+      final failure = (result as FailureResult<List<ChatMessage>>).failure;
+      expect(failure.kind, kind);
+      expect(failure.cause, same(error));
+    });
+  }
+
+  test('classifies an invalid chat reply as a parsing failure', () async {
+    when(
+      () => client.post(
+        '/api/chat/messages',
+        data: {'question': 'question'},
+        options: any(named: 'options'),
+      ),
+    ).thenAnswer((_) async => response([]));
+
+    final result = await repository.ask(question: 'question');
+    result.when(
+      success: (_) => fail('Unexpected success'),
+      failure: (failure) {
+        expect(failure.kind, FailureKind.badResponse);
+        expect(failure.cause, isA<FormatException>());
       },
     );
   });
