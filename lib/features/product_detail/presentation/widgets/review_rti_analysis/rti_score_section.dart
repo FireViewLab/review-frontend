@@ -1,3 +1,4 @@
+import 'package:re_view_front/shared/widgets/rti_badge.dart';
 import 'package:re_view_front/shared/widgets/analysis_result_view.dart';
 import 'package:re_view_front/shared/presentation/review_evidence_formatter.dart';
 import 'package:re_view_front/shared/widgets/rti_score_ring.dart';
@@ -186,40 +187,6 @@ class RtiScoreCard extends StatelessWidget {
                 ),
               ],
             ),
-    );
-  }
-}
-
-class RtiGradeBadge extends StatelessWidget {
-  const RtiGradeBadge({super.key, required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.verified_user_outlined, size: 15, color: color),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w800,
-              fontSize: 13,
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

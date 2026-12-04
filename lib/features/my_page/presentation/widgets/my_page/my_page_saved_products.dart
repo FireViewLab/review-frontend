@@ -7,6 +7,8 @@ import 'package:re_view_front/shared/widgets/product_card_skeleton.dart';
 // ignore_for_file: use_key_in_widget_constructors
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:re_view_front/features/settings/presentation/providers/settings_providers.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/features/wishlist/domain/entities/wishlist_item.dart';
@@ -95,7 +97,7 @@ int _savedProductColumns(double width) => switch (width) {
   _ => 1,
 };
 
-class MyPageCompactProductCard extends StatelessWidget {
+class MyPageCompactProductCard extends ConsumerWidget {
   const MyPageCompactProductCard({
     super.key,
     required this.title,
@@ -124,7 +126,12 @@ class MyPageCompactProductCard extends StatelessWidget {
   final bool stacked;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rtiLabelStyle = ref.watch(
+      confirmedDisplayPreferencesProvider.select(
+        (value) => value?.rtiLabelStyle,
+      ),
+    );
     final details = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -171,6 +178,8 @@ class MyPageCompactProductCard extends StatelessWidget {
           rating: rating,
           reviewCount: reviewCount,
           analysis: analysis,
+          showRti: rtiLabelStyle != 'NONE',
+          largeRti: rtiLabelStyle == 'BADGE_LARGE',
           analyzedReviewCount: analyzedReviewCount,
           alignment: stacked ? WrapAlignment.spaceBetween : WrapAlignment.start,
         ),

@@ -1,6 +1,6 @@
+import 'package:re_view_front/shared/widgets/rti_badge.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/presentation/analysis_formatters.dart';
-import 'package:re_view_front/core/analysis/analysis_display.dart';
 import 'package:re_view_front/shared/presentation/review_evidence_formatter.dart';
 import 'package:re_view_front/shared/widgets/review_photo_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -414,7 +414,13 @@ class ReviewCard extends StatelessWidget {
                 review: review,
                 analysisBadge: preferences?.rtiLabelStyle == 'NONE'
                     ? null
-                    : GestureDetector(
+                    : RtiBadge(
+                        style: RtiBadgeStyle.review,
+                        analysis: review.analysisDisplay,
+                        legacyGrade: review.rtiLabel,
+                        color: rtiColor,
+                        large: preferences?.rtiLabelStyle == 'BADGE_LARGE',
+                        showChevron: review.rtiDetail != null,
                         onTap: () => showReviewRtiAnalysisDialog(
                           context,
                           review,
@@ -423,16 +429,6 @@ class ReviewCard extends StatelessWidget {
                           dangerCount: dangerCount,
                           productId: productId,
                           productName: productName,
-                        ),
-                        child: _RtiBadgeSmall(
-                          analysis: review.analysisDisplay,
-                          score: review.analysisDisplay.score?.round(),
-                          label: review.analysisDisplay.isV2
-                              ? review.analysisDisplay.gradeLabel(context)
-                              : review.rtiLabel,
-                          color: rtiColor,
-                          hasDetail: review.rtiDetail != null,
-                          large: preferences?.rtiLabelStyle == 'BADGE_LARGE',
                         ),
                       ),
                 menu: PopupMenuButton<String>(
@@ -696,91 +692,6 @@ class _VerifiedBadge extends StatelessWidget {
             fontSize: 11,
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _RtiBadgeSmall extends StatelessWidget {
-  const _RtiBadgeSmall({
-    this.analysis,
-    required this.score,
-    required this.label,
-    required this.color,
-    this.hasDetail = false,
-    this.large = false,
-  });
-
-  final AnalysisDisplay? analysis;
-  final int? score;
-  final String? label;
-  final Color color;
-  final bool hasDetail;
-  final bool large;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.verified_user_outlined, size: 11, color: color),
-          const SizedBox(width: 3),
-          Flexible(
-            child: Wrap(
-              spacing: 4,
-              runSpacing: 2,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Text(
-                  analysis?.isV2 == true
-                      ? analysis!.badgeText(context)
-                      : (score != null
-                            ? 'RTI $score'
-                            : AppLocalizations.of(context).externalUnanalyzed),
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: color,
-                    fontWeight: FontWeight.w900,
-                    fontSize: large ? 14 : 11,
-                  ),
-                ),
-                if (score != null && label?.isNotEmpty == true)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 1,
-                        height: 9,
-                        color: color.withValues(alpha: 0.3),
-                      ),
-                      const SizedBox(width: 4),
-                      Flexible(
-                        child: Text(
-                          label!,
-                          style: Theme.of(context).textTheme.labelSmall
-                              ?.copyWith(
-                                color: color,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                              ),
-                        ),
-                      ),
-                    ],
-                  ),
-              ],
-            ),
-          ),
-          if (hasDetail) ...[
-            const SizedBox(width: 2),
-            Icon(Icons.chevron_right, size: 10, color: color),
-          ],
-        ],
       ),
     );
   }
