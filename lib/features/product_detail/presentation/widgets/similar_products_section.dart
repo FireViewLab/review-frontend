@@ -61,7 +61,6 @@ class _SimilarProductsSectionState extends State<SimilarProductsSection> {
 
   @override
   Widget build(BuildContext context) {
-    final textScale = MediaQuery.textScalerOf(context).scale(12) / 12;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -77,7 +76,7 @@ class _SimilarProductsSectionState extends State<SimilarProductsSection> {
           alignment: Alignment.center,
           children: [
             SizedBox(
-              height: 280 * textScale.clamp(1.0, double.infinity),
+              height: 280,
               child: ListView.separated(
                 controller: _scrollController,
                 scrollDirection: Axis.horizontal,

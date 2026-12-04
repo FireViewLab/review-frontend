@@ -1,6 +1,8 @@
 import 'package:re_view_front/shared/widgets/product_card_layout.dart';
 import 'package:re_view_front/shared/widgets/product_review_metrics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:re_view_front/features/settings/presentation/providers/settings_providers.dart';
 import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
@@ -10,7 +12,7 @@ import 'package:re_view_front/features/wishlist/domain/entities/wishlist_item.da
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/widgets/app_network_image.dart';
 
-class WishlistProductCard extends StatelessWidget {
+class WishlistProductCard extends ConsumerWidget {
   const WishlistProductCard({
     super.key,
     required this.item,
@@ -23,7 +25,12 @@ class WishlistProductCard extends StatelessWidget {
   final VoidCallback onRemove;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rtiLabelStyle = ref.watch(
+      confirmedDisplayPreferencesProvider.select(
+        (value) => value?.rtiLabelStyle,
+      ),
+    );
     return ClipRRect(
       borderRadius: BorderRadius.circular(10),
       child: DecoratedBox(
@@ -102,6 +109,8 @@ class WishlistProductCard extends StatelessWidget {
                     rating: item.avgRating,
                     reviewCount: item.reviewCount,
                     analysis: item.analysisDisplay,
+                    showRti: rtiLabelStyle != 'NONE',
+                    largeRti: rtiLabelStyle == 'BADGE_LARGE',
                     analyzedReviewCount:
                         item.summary?.catalogAnalysis?.reviewCount,
                   ),

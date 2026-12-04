@@ -2,6 +2,8 @@ import 'package:re_view_front/shared/widgets/product_review_metrics.dart';
 import 'package:re_view_front/shared/presentation/analysis_formatters.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:re_view_front/features/settings/presentation/providers/settings_providers.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/features/cart/domain/entities/cart_item.dart';
@@ -175,14 +177,19 @@ class _BadgeChip extends StatelessWidget {
   }
 }
 
-class _ProductInfo extends StatelessWidget {
+class _ProductInfo extends ConsumerWidget {
   const _ProductInfo({required this.item, required this.rtiColor});
 
   final CartItem item;
   final Color rtiColor;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rtiLabelStyle = ref.watch(
+      confirmedDisplayPreferencesProvider.select(
+        (value) => value?.rtiLabelStyle,
+      ),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -228,6 +235,8 @@ class _ProductInfo extends StatelessWidget {
           rating: item.avgRating ?? item.summary?.product.rating,
           reviewCount: item.reviewCount ?? item.summary?.product.reviewCount,
           analysis: item.analysisDisplay,
+          showRti: rtiLabelStyle != 'NONE',
+          largeRti: rtiLabelStyle == 'BADGE_LARGE',
           analyzedReviewCount: item.summary?.catalogAnalysis?.reviewCount,
         ),
       ],
