@@ -25,8 +25,10 @@ abstract final class AppColors {
   static const warningSoft = Color(0xFFFFF7ED);
   static const error = Color(0xFFC62828);
   static const errorSoft = Color(0xFFFFF5F5);
+  static const errorBorder = Color(0xFFF7C6C6);
   static const info = Color(0xFF0891B2);
   static const infoSoft = Color(0xFFCFFAFE);
+  static const noticeBorder = Color(0xFFCFE0FF);
 
   static const overlay = Color(0x660F172A);
   static const shadow = Color(0x1A0F172A);
