@@ -45,7 +45,15 @@ class CartItemCard extends StatelessWidget {
     final header = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _Checkbox(isSelected: isSelected, onTap: onToggleSelect),
+        Checkbox(
+          value: isSelected,
+          onChanged: (_) => onToggleSelect(),
+          semanticLabel: AppLocalizations.of(context).cartSelectItem(item.name),
+          activeColor: AppColors.primary,
+          checkColor: AppColors.onPrimary,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+          side: const BorderSide(color: AppColors.borderStrong, width: 1.5),
+        ),
         const SizedBox(width: AppSpacing.sm),
         _ProductImage(item: item),
         const SizedBox(width: AppSpacing.md),
@@ -94,36 +102,6 @@ class CartItemCard extends StatelessWidget {
                 ],
               )
             : header,
-      ),
-    );
-  }
-}
-
-class _Checkbox extends StatelessWidget {
-  const _Checkbox({required this.isSelected, required this.onTap});
-
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: SizedBox.square(
-        dimension: 24,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary : AppColors.surface,
-            borderRadius: BorderRadius.circular(4),
-            border: Border.all(
-              color: isSelected ? AppColors.primary : AppColors.borderStrong,
-              width: 1.5,
-            ),
-          ),
-          child: isSelected
-              ? const Icon(Icons.check, color: AppColors.onPrimary, size: 16)
-              : null,
-        ),
       ),
     );
   }

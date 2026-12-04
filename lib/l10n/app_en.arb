@@ -1289,6 +1289,7 @@
   "cartStockRemaining": "{count} left in stock",
   "cartDeleteSelected": "Delete selected",
   "cartMoveToWishlist": "Move to wishlist",
+  "cartSelectItem": "Select {name}",
   "cartSelectAllCount": "Select all ({selected}/{total})",
   "cartSellersTitle": "View sellers",
   "cartSellersDescription": "Use the shop links in product details. TEST ordering is being prepared on a separate screen; server sales/shipping contracts are not available yet.",

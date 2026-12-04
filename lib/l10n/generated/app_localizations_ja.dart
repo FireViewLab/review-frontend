@@ -4150,6 +4150,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cartMoveToWishlist => 'お気に入りに移動';
 
   @override
+  String cartSelectItem(String name) {
+    return '$nameを選択';
+  }
+
+  @override
   String cartSelectAllCount(int selected, int total) {
     return 'すべて選択（$selected/$total）';
   }

@@ -1275,6 +1275,7 @@
   "cartStockRemaining": "在庫残り{count}個",
   "cartDeleteSelected": "選択項目を削除",
   "cartMoveToWishlist": "お気に入りに移動",
+  "cartSelectItem": "{name}を選択",
   "cartSelectAllCount": "すべて選択（{selected}/{total}）",
   "cartSellersTitle": "購入先を確認",
   "cartSellersDescription": "商品詳細のショップ購入リンクをご利用ください。TEST注文は別画面で準備中で、現在サーバーの販売・配送契約はありません。",

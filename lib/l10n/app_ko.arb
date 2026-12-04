@@ -2146,6 +2146,8 @@
   "@cartStockRemaining": {"placeholders": {"count": {"type": "int"}}},
   "cartDeleteSelected": "선택 삭제",
   "cartMoveToWishlist": "찜한 상품으로 이동",
+  "cartSelectItem": "{name} 선택",
+  "@cartSelectItem": {"placeholders": {"name": {"type": "String"}}},
   "cartSelectAllCount": "전체 선택 ({selected}/{total})",
   "@cartSelectAllCount": {"placeholders": {"selected": {"type": "int"}, "total": {"type": "int"}}},
   "cartSellersTitle": "구매처 확인",
