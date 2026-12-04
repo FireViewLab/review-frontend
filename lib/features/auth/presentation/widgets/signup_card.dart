@@ -5,6 +5,8 @@ import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/features/auth/domain/entities/oauth_provider.dart';
 import 'package:re_view_front/shared/extensions/context_extensions.dart';
+import 'package:re_view_front/shared/widgets/app_button.dart';
+import 'package:re_view_front/shared/widgets/app_text_field.dart';
 
 class SignupCard extends StatefulWidget {
   const SignupCard({
@@ -120,49 +122,53 @@ class _SignupCardState extends State<SignupCard> {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              _SignupInputField(
+              AppTextField(
+                variant: AppTextFieldVariant.auth,
                 controller: widget.nameController,
-                label: AppLocalizations.of(context).authName,
+                labelText: AppLocalizations.of(context).authName,
                 hintText: AppLocalizations.of(context).authNameHint,
-                prefixIcon: Icons.person_outline,
+                prefixIcon: const Icon(Icons.person_outline),
                 textInputAction: TextInputAction.next,
                 errorText: localizedAuthValidationError(
                   context,
                   widget.nameError,
                 ),
-                onSubmitted: () => _emailFocusNode.requestFocus(),
+                onFieldSubmitted: (_) => _emailFocusNode.requestFocus(),
               ),
               const SizedBox(height: AppSpacing.sm),
-              _SignupInputField(
+              AppTextField(
+                variant: AppTextFieldVariant.auth,
                 controller: widget.emailController,
-                label: AppLocalizations.of(context).authEmail,
+                labelText: AppLocalizations.of(context).authEmail,
                 hintText: AppLocalizations.of(context).authEmailHint,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
-                prefixIcon: Icons.mail_outline,
+                prefixIcon: const Icon(Icons.mail_outline),
                 errorText: localizedAuthValidationError(
                   context,
                   widget.emailError,
                 ),
                 focusNode: _emailFocusNode,
-                onSubmitted: () => _passwordFocusNode.requestFocus(),
+                onFieldSubmitted: (_) => _passwordFocusNode.requestFocus(),
               ),
               const SizedBox(height: AppSpacing.sm),
-              _SignupInputField(
+              AppTextField(
+                variant: AppTextFieldVariant.auth,
                 controller: widget.passwordController,
-                label: AppLocalizations.of(context).authPassword,
+                labelText: AppLocalizations.of(context).authPassword,
                 hintText: AppLocalizations.of(context).authPasswordHint,
                 obscureText: widget.obscurePassword,
                 textInputAction: TextInputAction.next,
-                prefixIcon: Icons.lock_outline,
+                prefixIcon: const Icon(Icons.lock_outline),
                 errorText: localizedAuthValidationError(
                   context,
                   widget.passwordError,
                 ),
                 helperText: AppLocalizations.of(context).authPasswordGuidance,
                 focusNode: _passwordFocusNode,
-                onSubmitted: () => _passwordConfirmFocusNode.requestFocus(),
-                trailing: TextButton(
+                onFieldSubmitted: (_) =>
+                    _passwordConfirmFocusNode.requestFocus(),
+                suffixIcon: TextButton(
                   onPressed: widget.isLoading
                       ? null
                       : widget.onPasswordVisibilityPressed,
@@ -174,20 +180,24 @@ class _SignupCardState extends State<SignupCard> {
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
-              _SignupInputField(
+              AppTextField(
+                variant: AppTextFieldVariant.auth,
                 controller: widget.passwordConfirmController,
-                label: AppLocalizations.of(context).authConfirmPassword,
+                labelText: AppLocalizations.of(context).authConfirmPassword,
                 hintText: AppLocalizations.of(context).authConfirmPasswordHint,
                 obscureText: widget.obscurePasswordConfirm,
                 textInputAction: TextInputAction.done,
-                prefixIcon: Icons.check,
+                prefixIcon: const Icon(Icons.check),
                 errorText: localizedAuthValidationError(
                   context,
                   widget.passwordConfirmError,
                 ),
                 focusNode: _passwordConfirmFocusNode,
-                onSubmitted: widget.isLoading ? null : widget.onSignupPressed,
-                trailing: TextButton(
+                onFieldSubmitted:
+                    widget.isLoading || widget.onSignupPressed == null
+                    ? null
+                    : (_) => widget.onSignupPressed!(),
+                suffixIcon: TextButton(
                   onPressed: widget.isLoading
                       ? null
                       : widget.onPasswordConfirmVisibilityPressed,
@@ -215,27 +225,12 @@ class _SignupCardState extends State<SignupCard> {
                 _SignupFailureMessage(message: widget.failureMessage!),
               ],
               const SizedBox(height: AppSpacing.md),
-              SizedBox(
-                height: 58,
-                child: FilledButton(
-                  onPressed: widget.isLoading ? null : widget.onSignupPressed,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.primaryDark,
-                    foregroundColor: AppColors.onPrimary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: AppRadius.large,
-                    ),
-                  ),
-                  child: widget.isLoading
-                      ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.onPrimary,
-                          ),
-                        )
-                      : Text(AppLocalizations.of(context).authSignupOnboarding),
-                ),
+              AppButton(
+                label: AppLocalizations.of(context).authSignupOnboarding,
+                onPressed: widget.onSignupPressed,
+                isLoading: widget.isLoading,
+                variant: AppButtonVariant.authPrimary,
+                isExpanded: true,
               ),
               const SizedBox(height: AppSpacing.sm),
               const _NextStepNotice(),
@@ -280,101 +275,6 @@ class _SignupCardState extends State<SignupCard> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _SignupInputField extends StatelessWidget {
-  const _SignupInputField({
-    required this.controller,
-    required this.label,
-    required this.hintText,
-    required this.prefixIcon,
-    this.keyboardType,
-    this.textInputAction,
-    this.obscureText = false,
-    this.errorText,
-    this.helperText,
-    this.trailing,
-    this.focusNode,
-    this.onSubmitted,
-  });
-
-  final TextEditingController controller;
-  final String label;
-  final String hintText;
-  final IconData prefixIcon;
-  final TextInputType? keyboardType;
-  final TextInputAction? textInputAction;
-  final bool obscureText;
-  final String? errorText;
-  final String? helperText;
-  final Widget? trailing;
-  final FocusNode? focusNode;
-  final VoidCallback? onSubmitted;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: AppColors.textPrimary,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        SizedBox(
-          height: 56,
-          child: TextField(
-            controller: controller,
-            focusNode: focusNode,
-            keyboardType: keyboardType,
-            textInputAction: textInputAction,
-            obscureText: obscureText,
-            onSubmitted: onSubmitted != null ? (_) => onSubmitted!() : null,
-            decoration: InputDecoration(
-              hintText: hintText,
-              errorText: errorText,
-              prefixIcon: Icon(prefixIcon),
-              suffixIcon: trailing,
-              filled: true,
-              fillColor: AppColors.surface,
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.md,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: AppRadius.large,
-                borderSide: const BorderSide(color: AppColors.border),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: AppRadius.large,
-                borderSide: const BorderSide(color: AppColors.border),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: AppRadius.large,
-                borderSide: const BorderSide(
-                  color: AppColors.primary,
-                  width: 1.4,
-                ),
-              ),
-            ),
-          ),
-        ),
-        if (helperText != null) ...[
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            helperText!,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.textSecondary,
-              height: 1.45,
-            ),
-          ),
-        ],
-      ],
     );
   }
 }
@@ -475,7 +375,7 @@ class _SignupFailureMessage extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.errorSoft,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFF7C6C6)),
+        border: Border.all(color: AppColors.errorBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -510,7 +410,7 @@ class _NextStepNotice extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.primaryLight,
         borderRadius: AppRadius.large,
-        border: Border.all(color: const Color(0xFFCFE0FF)),
+        border: Border.all(color: AppColors.noticeBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),

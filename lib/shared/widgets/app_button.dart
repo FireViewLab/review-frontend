@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 
-enum AppButtonVariant { filled, outlined, text }
+enum AppButtonVariant { filled, outlined, text, authPrimary }
 
 class AppButton extends StatelessWidget {
   const AppButton({
@@ -29,6 +30,7 @@ class AppButton extends StatelessWidget {
       child: CircularProgressIndicator(
         strokeWidth: 2,
         color: switch (variant) {
+          AppButtonVariant.authPrimary => AppColors.onPrimary,
           AppButtonVariant.filled => Theme.of(context).colorScheme.onPrimary,
           AppButtonVariant.outlined ||
           AppButtonVariant.text => Theme.of(context).colorScheme.primary,
@@ -36,15 +38,17 @@ class AppButton extends StatelessWidget {
       ),
     );
     final child = isLoading
-        ? Row(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              progressIndicator,
-              const SizedBox(width: AppSpacing.xs),
-              Text(label),
-            ],
-          )
+        ? variant == AppButtonVariant.authPrimary
+              ? progressIndicator
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    progressIndicator,
+                    const SizedBox(width: AppSpacing.xs),
+                    Text(label),
+                  ],
+                )
         : icon == null
         ? Text(label)
         : Row(
@@ -60,6 +64,16 @@ class AppButton extends StatelessWidget {
     final button = switch (variant) {
       AppButtonVariant.filled => FilledButton(
         onPressed: effectiveOnPressed,
+        child: child,
+      ),
+      AppButtonVariant.authPrimary => FilledButton(
+        onPressed: effectiveOnPressed,
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(58),
+          backgroundColor: AppColors.primaryDark,
+          foregroundColor: AppColors.onPrimary,
+          shape: const RoundedRectangleBorder(borderRadius: AppRadius.large),
+        ),
         child: child,
       ),
       AppButtonVariant.outlined => OutlinedButton(
