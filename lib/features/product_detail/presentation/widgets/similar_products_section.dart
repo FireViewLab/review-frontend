@@ -1,6 +1,8 @@
 import 'package:re_view_front/shared/widgets/product_review_metrics.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:re_view_front/features/settings/presentation/providers/settings_providers.dart';
 import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/theme/app_motion.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
@@ -59,6 +61,7 @@ class _SimilarProductsSectionState extends State<SimilarProductsSection> {
 
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.textScalerOf(context).scale(12) / 12;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -74,7 +77,7 @@ class _SimilarProductsSectionState extends State<SimilarProductsSection> {
           alignment: Alignment.center,
           children: [
             SizedBox(
-              height: 280,
+              height: 280 * textScale.clamp(1.0, double.infinity),
               child: ListView.separated(
                 controller: _scrollController,
                 scrollDirection: Axis.horizontal,
@@ -150,14 +153,15 @@ class _ScrollArrowButton extends StatelessWidget {
   }
 }
 
-class _SimilarProductCard extends StatelessWidget {
+class _SimilarProductCard extends ConsumerWidget {
   const _SimilarProductCard({required this.product, required this.onTap});
 
   final SimilarProduct product;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final preferences = ref.watch(confirmedDisplayPreferencesProvider);
     return GestureDetector(
       onTap: onTap,
       child: SizedBox(
@@ -223,6 +227,8 @@ class _SimilarProductCard extends StatelessWidget {
                   rating: product.avgRating,
                   reviewCount: product.reviewCount,
                   analysis: product.analysisDisplay,
+                  showRti: preferences?.rtiLabelStyle != 'NONE',
+                  largeRti: preferences?.rtiLabelStyle == 'BADGE_LARGE',
                 ),
                 const SizedBox(height: 2),
                 Text(

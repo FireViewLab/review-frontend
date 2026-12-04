@@ -27,9 +27,8 @@ class _SearchProductCardState extends ConsumerState<SearchProductCard> {
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
-    final compact =
-        ref.watch(confirmedDisplayPreferencesProvider)?.cardDensity ==
-        'COMPACT';
+    final preferences = ref.watch(confirmedDisplayPreferencesProvider);
+    final compact = preferences?.cardDensity == 'COMPACT';
     final spacing = compact ? AppSpacing.xxs : AppSpacing.xs;
 
     return MouseRegion(
@@ -159,6 +158,8 @@ class _SearchProductCardState extends ConsumerState<SearchProductCard> {
                         rating: product.avgRating,
                         reviewCount: product.reviewCount,
                         analysis: product.analysisDisplay,
+                        showRti: preferences?.rtiLabelStyle != 'NONE',
+                        largeRti: preferences?.rtiLabelStyle == 'BADGE_LARGE',
                         analyzedReviewCount:
                             product.summary?.catalogAnalysis?.reviewCount,
                       ),

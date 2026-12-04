@@ -1,6 +1,8 @@
 import 'package:re_view_front/shared/widgets/product_review_metrics.dart';
 import 'package:re_view_front/app/theme/app_motion.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:re_view_front/features/settings/presentation/providers/settings_providers.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/features/search/domain/entities/search_result_product.dart';
@@ -120,13 +122,14 @@ class _SearchProductListTileState extends State<SearchProductListTile> {
   }
 }
 
-class ListTileDetails extends StatelessWidget {
+class ListTileDetails extends ConsumerWidget {
   const ListTileDetails({super.key, required this.product});
 
   final SearchResultProduct product;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final preferences = ref.watch(confirmedDisplayPreferencesProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -173,6 +176,8 @@ class ListTileDetails extends StatelessWidget {
           rating: product.avgRating,
           reviewCount: product.reviewCount,
           analysis: product.analysisDisplay,
+          showRti: preferences?.rtiLabelStyle != 'NONE',
+          largeRti: preferences?.rtiLabelStyle == 'BADGE_LARGE',
           analyzedReviewCount: product.summary?.catalogAnalysis?.reviewCount,
         ),
       ],
