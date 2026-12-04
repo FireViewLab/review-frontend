@@ -5,6 +5,8 @@ import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/features/auth/domain/entities/oauth_provider.dart';
 import 'package:re_view_front/shared/extensions/context_extensions.dart';
+import 'package:re_view_front/shared/widgets/app_button.dart';
+import 'package:re_view_front/shared/widgets/app_text_field.dart';
 
 class LoginCard extends StatelessWidget {
   const LoginCard({
@@ -116,27 +118,34 @@ class LoginCard extends StatelessWidget {
                 ),
               ),
               SizedBox(height: context.isMobile ? AppSpacing.lg : 30),
-              _LoginInputField(
+              AppTextField(
+                variant: AppTextFieldVariant.auth,
                 controller: emailController,
-                label: AppLocalizations.of(context).authEmail,
+                labelText: AppLocalizations.of(context).authEmail,
                 hintText: AppLocalizations.of(context).authEmailHint,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
-                prefixIcon: Icons.mail_outline,
+                prefixIcon: const Icon(Icons.mail_outline),
                 errorText: localizedAuthValidationError(context, emailError),
               ),
               const SizedBox(height: AppSpacing.lg),
-              _LoginInputField(
+              AppTextField(
+                variant: AppTextFieldVariant.auth,
                 controller: passwordController,
-                label: '비밀번호',
+                labelText: AppLocalizations.of(context).authPassword,
                 hintText: AppLocalizations.of(context).authPasswordHint,
                 obscureText: obscurePassword,
                 textInputAction: TextInputAction.done,
-                prefixIcon: Icons.lock_outline,
+                prefixIcon: const Icon(Icons.lock_outline),
                 errorText: localizedAuthValidationError(context, passwordError),
-                onForgotPassword: onForgotPasswordPressed,
-                onSubmitted: onLoginPressed,
-                trailing: TextButton(
+                labelAction: TextButton(
+                  onPressed: onForgotPasswordPressed,
+                  child: Text(AppLocalizations.of(context).authForgotPassword),
+                ),
+                onFieldSubmitted: onLoginPressed == null
+                    ? null
+                    : (_) => onLoginPressed!(),
+                suffixIcon: TextButton(
                   onPressed: onPasswordVisibilityPressed,
                   child: Text(
                     obscurePassword
@@ -150,22 +159,30 @@ class LoginCard extends StatelessWidget {
                 _LoginFailureMessage(message: failureMessage!),
                 const SizedBox(height: AppSpacing.md),
               ],
-              Row(
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Checkbox(
-                    value: rememberMe,
-                    onChanged: isLoading
-                        ? null
-                        : (value) => onRememberChanged(value ?? false),
-                  ),
-                  Expanded(
-                    child: Text(
-                      AppLocalizations.of(context).authRememberMe,
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w700,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Checkbox(
+                        value: rememberMe,
+                        onChanged: isLoading
+                            ? null
+                            : (value) => onRememberChanged(value ?? false),
                       ),
-                    ),
+                      Flexible(
+                        child: Text(
+                          AppLocalizations.of(context).authRememberMe,
+                          style: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(
+                                color: AppColors.textSecondary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                        ),
+                      ),
+                    ],
                   ),
                   TextButton(
                     onPressed: isLoading
@@ -176,27 +193,12 @@ class LoginCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.lg),
-              SizedBox(
-                height: 58,
-                child: FilledButton(
-                  onPressed: onLoginPressed,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.primaryDark,
-                    foregroundColor: AppColors.onPrimary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: AppRadius.large,
-                    ),
-                  ),
-                  child: isLoading
-                      ? const SizedBox.square(
-                          dimension: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.onPrimary,
-                          ),
-                        )
-                      : Text(AppLocalizations.of(context).authLogin),
-                ),
+              AppButton(
+                label: AppLocalizations.of(context).authLogin,
+                onPressed: onLoginPressed,
+                isLoading: isLoading,
+                variant: AppButtonVariant.authPrimary,
+                isExpanded: true,
               ),
               const SizedBox(height: AppSpacing.xl),
               _DividerLabel(label: AppLocalizations.of(context).authOr),
@@ -245,101 +247,6 @@ class LoginCard extends StatelessWidget {
   }
 }
 
-class _LoginInputField extends StatelessWidget {
-  const _LoginInputField({
-    required this.controller,
-    required this.label,
-    required this.hintText,
-    required this.prefixIcon,
-    this.errorText,
-    this.keyboardType,
-    this.textInputAction,
-    this.obscureText = false,
-    this.trailing,
-    this.onForgotPassword,
-    this.onSubmitted,
-  });
-
-  final TextEditingController controller;
-  final String label;
-  final String hintText;
-  final IconData prefixIcon;
-  final String? errorText;
-  final TextInputType? keyboardType;
-  final TextInputAction? textInputAction;
-  final bool obscureText;
-  final Widget? trailing;
-  final VoidCallback? onForgotPassword;
-  final VoidCallback? onSubmitted;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                label == '비밀번호'
-                    ? AppLocalizations.of(context).authPassword
-                    : label,
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            if (label == '비밀번호')
-              TextButton(
-                onPressed: onForgotPassword,
-                child: Text(AppLocalizations.of(context).authForgotPassword),
-              ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 56),
-          child: TextField(
-            controller: controller,
-            keyboardType: keyboardType,
-            textInputAction: textInputAction,
-            obscureText: obscureText,
-            onSubmitted: onSubmitted != null ? (_) => onSubmitted!() : null,
-            decoration: InputDecoration(
-              hintText: hintText,
-              errorText: errorText,
-              prefixIcon: Icon(prefixIcon),
-              suffixIcon: trailing,
-              filled: true,
-              fillColor: AppColors.surface,
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.md,
-                vertical: AppSpacing.md,
-              ),
-              border: OutlineInputBorder(
-                borderRadius: AppRadius.large,
-                borderSide: const BorderSide(color: AppColors.border),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: AppRadius.large,
-                borderSide: const BorderSide(color: AppColors.border),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: AppRadius.large,
-                borderSide: const BorderSide(
-                  color: AppColors.primary,
-                  width: 1.4,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 class _LoginFailureMessage extends StatelessWidget {
   const _LoginFailureMessage({required this.message});
 
@@ -351,7 +258,7 @@ class _LoginFailureMessage extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.errorSoft,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFF7C6C6)),
+        border: Border.all(color: AppColors.errorBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
@@ -459,7 +366,7 @@ class _PrivacyNotice extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.primaryLight,
         borderRadius: AppRadius.large,
-        border: Border.all(color: const Color(0xFFCFE0FF)),
+        border: Border.all(color: AppColors.noticeBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
