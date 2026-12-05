@@ -4,6 +4,7 @@ import 'package:re_view_front/app/theme/app_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/shared/widgets/touch_hover_feedback.dart';
 
 class TrendyDropdown extends StatefulWidget {
@@ -201,7 +202,7 @@ class _TrendyDropdownState extends State<TrendyDropdown>
                           hasValue ? widget.value! : widget.hint,
                         ),
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: AppFontSize.bodyMedium,
                           fontWeight: hasValue
                               ? FontWeight.w700
                               : FontWeight.w500,
@@ -331,7 +332,7 @@ class _MenuItemState extends State<_MenuItem> with TouchHoverFeedback {
                 child: Text(
                   widget.label,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.bodyMedium,
                     fontWeight: widget.selected
                         ? FontWeight.w800
                         : FontWeight.w600,

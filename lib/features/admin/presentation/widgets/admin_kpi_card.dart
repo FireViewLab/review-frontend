@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 
 /// KPI 카드의 증감 추세. 델타 배지의 화살표/색상을 결정한다.
 enum AdminKpiTrend { up, down, neutral }
@@ -53,7 +54,7 @@ class AdminKpiCard extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
               color: AppColors.textSecondary,
               fontWeight: FontWeight.w500,
             ),
@@ -78,7 +79,7 @@ class AdminKpiCard extends StatelessWidget {
                   Text(
                     deltaLabel!,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: AppFontSize.caption,
                       fontWeight: FontWeight.w600,
                       color: _trendColor,
                     ),

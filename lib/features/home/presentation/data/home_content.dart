@@ -1,5 +1,6 @@
 import 'package:re_view_front/features/external_product/domain/entities/external_product_ref.dart';
 import 'package:flutter/material.dart';
+import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/features/category/domain/entities/product_category_master.dart';
 
 // 서버 데이터로 채울 수 있는 메뉴만 둔다. 정렬 메뉴는 home_navigation.dart 참고.
@@ -14,7 +15,7 @@ const banners = [
     badgeLabel: 'RTI 추천',
     assetPath: 'assets/images/home/banners/banner_1.webp',
     color: Color(0xFFEAF4FF),
-    accentColor: Color(0xFF2563EB),
+    accentColor: AppColors.primary,
     icon: Icons.air,
   ),
   HomeBannerData(
@@ -25,7 +26,7 @@ const banners = [
     badgeLabel: 'RTI 안정',
     assetPath: 'assets/images/home/banners/banner_2.webp',
     color: Color(0xFFEAF6E6),
-    accentColor: Color(0xFF2E7D32),
+    accentColor: AppColors.success,
     icon: Icons.eco_outlined,
   ),
   HomeBannerData(
@@ -36,7 +37,7 @@ const banners = [
     badgeLabel: 'RTI 추천',
     assetPath: 'assets/images/home/banners/banner_3.webp',
     color: Color(0xFFFFF1F7),
-    accentColor: Color(0xFFE65100),
+    accentColor: AppColors.warning,
     icon: Icons.spa_outlined,
   ),
   HomeBannerData(
@@ -46,8 +47,8 @@ const banners = [
     ctaLabel: '더 알아보기',
     badgeLabel: 'RTI 추천',
     assetPath: 'assets/images/home/banners/banner_4.webp',
-    color: Color(0xFFF8FAFC),
-    accentColor: Color(0xFF0F172A),
+    color: AppColors.surfaceMuted,
+    accentColor: AppColors.primaryDark,
     icon: Icons.pets_outlined,
   ),
   HomeBannerData(

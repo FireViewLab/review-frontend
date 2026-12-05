@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/admin/domain/entities/admin_suspicious_review.dart';
 import 'package:re_view_front/features/admin/presentation/widgets/admin_detail_panel.dart';
 import 'package:re_view_front/features/admin/presentation/widgets/admin_score_gauge.dart';
@@ -81,7 +82,7 @@ class SuspiciousReviewDetailPanel extends StatelessWidget {
                           Text(
                             r.rtiScore?.toStringAsFixed(0) ?? '-',
                             style: const TextStyle(
-                              fontSize: 28,
+                              fontSize: AppFontSize.headlineSmall,
                               fontWeight: FontWeight.w800,
                               color: AppColors.textPrimary,
                               height: 1,
@@ -187,7 +188,7 @@ class _Section extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
               fontWeight: FontWeight.w600,
               color: AppColors.textSecondary,
             ),
@@ -226,7 +227,7 @@ class _InfoBox extends StatelessWidget {
                   child: Text(
                     rows[i].$1,
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: AppFontSize.caption,
                       color: AppColors.textSecondary,
                     ),
                   ),
@@ -235,7 +236,7 @@ class _InfoBox extends StatelessWidget {
                   child: Text(
                     rows[i].$2,
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: AppFontSize.caption,
                       fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
                     ),

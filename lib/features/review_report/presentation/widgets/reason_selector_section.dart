@@ -3,6 +3,7 @@ import 'package:re_view_front/app/theme/app_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/review_report/domain/entities/review_report.dart';
 import 'package:re_view_front/features/review_report/presentation/widgets/reason_card.dart';
 import 'package:re_view_front/features/review_report/presentation/widgets/section_card.dart';
@@ -43,7 +44,10 @@ class ReasonSelectorSection extends StatelessWidget {
         ),
         child: Text(
           AppLocalizations.of(context).reportViewCriteria,
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+          style: TextStyle(
+            fontSize: AppFontSize.caption,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       child: Column(

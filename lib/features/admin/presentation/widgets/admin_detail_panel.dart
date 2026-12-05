@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 
 class AdminDetailPanel extends StatelessWidget {
   const AdminDetailPanel({
@@ -45,7 +46,7 @@ class AdminDetailPanel extends StatelessWidget {
                   child: Text(
                     title,
                     style: const TextStyle(
-                      fontSize: 16,
+                      fontSize: AppFontSize.bodyLarge,
                       fontWeight: FontWeight.w700,
                       color: AppColors.textPrimary,
                     ),

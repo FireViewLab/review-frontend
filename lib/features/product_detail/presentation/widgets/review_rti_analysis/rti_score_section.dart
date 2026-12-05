@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_motion.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/product_review.dart';
 import 'package:re_view_front/shared/presentation/product_formatters.dart';
 import 'package:re_view_front/features/product_detail/presentation/widgets/review_rti_analysis/rti_section_card.dart';
@@ -87,7 +88,7 @@ class RtiRiskBar extends StatelessWidget {
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: color,
               fontWeight: FontWeight.w700,
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
             ),
           ),
         ),
@@ -118,7 +119,7 @@ class RtiRiskBar extends StatelessWidget {
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textSecondary,
               fontWeight: FontWeight.w600,
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
             ),
             textAlign: TextAlign.end,
           ),

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/router/route_paths.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/product_review.dart';
 import 'package:re_view_front/features/review_report/presentation/providers/review_report_dep_providers.dart';
 
@@ -54,7 +55,7 @@ class RtiDialogFooter extends ConsumerWidget {
               AppLocalizations.of(context).detailDisclaimer,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: AppColors.textTertiary,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
               ),
             ),
           ),

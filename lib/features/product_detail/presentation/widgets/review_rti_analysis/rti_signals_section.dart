@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_motion.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/review_rti_detail.dart';
 import 'package:re_view_front/shared/presentation/product_formatters.dart';
 import 'package:re_view_front/features/product_detail/presentation/widgets/review_rti_analysis/rti_section_card.dart';
@@ -207,7 +208,7 @@ class RtiJudgmentBasisItem extends StatelessWidget {
                   ),
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppColors.textSecondary,
-                    fontSize: 12,
+                    fontSize: AppFontSize.caption,
                     height: 1.5,
                   ),
                 ),

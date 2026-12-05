@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/search/domain/entities/search_result_product.dart';
 
 class PriceBox extends StatefulWidget {
@@ -73,7 +74,7 @@ class _PriceBoxState extends State<PriceBox> {
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: AppColors.textPrimary,
           fontWeight: FontWeight.w700,
-          fontSize: 12,
+          fontSize: AppFontSize.caption,
         ),
         decoration: InputDecoration(
           isDense: true,
@@ -137,7 +138,7 @@ class PriceRangeChip extends StatelessWidget {
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: selected ? AppColors.onPrimary : AppColors.textPrimary,
               fontWeight: FontWeight.w800,
-              fontSize: 12,
+              fontSize: AppFontSize.caption,
             ),
           ),
         ),

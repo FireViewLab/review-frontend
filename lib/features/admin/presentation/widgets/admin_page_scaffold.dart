@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 
 class AdminPageScaffold extends StatelessWidget {
   const AdminPageScaffold({
@@ -37,7 +38,7 @@ class AdminPageScaffold extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontSize: 24,
+                  fontSize: AppFontSize.titleLarge,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
                 ),
@@ -47,7 +48,7 @@ class AdminPageScaffold extends StatelessWidget {
                 Text(
                   subtitle!,
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: AppFontSize.bodyMedium,
                     color: AppColors.textSecondary,
                   ),
                 ),

@@ -5,6 +5,7 @@ import 'package:re_view_front/app/responsive/breakpoints.dart';
 import 'package:re_view_front/app/router/route_paths.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/core/providers/core_providers.dart';
 import 'package:re_view_front/features/admin/presentation/widgets/admin_top_bar.dart';
 import 'package:re_view_front/features/auth/presentation/providers/auth_providers.dart';
@@ -137,7 +138,7 @@ class _AdminSidebar extends StatelessWidget {
                     'R',
                     style: TextStyle(
                       color: AppColors.onPrimary,
-                      fontSize: 16,
+                      fontSize: AppFontSize.bodyLarge,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
@@ -146,7 +147,7 @@ class _AdminSidebar extends StatelessWidget {
                 Text(
                   l10n.adminSidebarTitle,
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: AppFontSize.bodyLarge,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textPrimary,
                   ),
@@ -247,7 +248,7 @@ class _AdminMenuTile extends StatelessWidget {
                       child: Text(
                         item.label,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: AppFontSize.bodyMedium,
                           fontWeight: isActive
                               ? FontWeight.w600
                               : FontWeight.w500,

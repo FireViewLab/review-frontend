@@ -3,6 +3,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/review_report/presentation/widgets/section_card.dart';
 import 'package:re_view_front/features/review_report/presentation/widgets/trendy_dropdown.dart';
 
@@ -334,7 +335,10 @@ class _AttachmentBox extends StatelessWidget {
               ),
               child: Text(
                 AppLocalizations.of(context).reportChooseFiles,
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  fontSize: AppFontSize.caption,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],
@@ -390,7 +394,7 @@ class _AttachmentRow extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.w700,
-                    fontSize: 12,
+                    fontSize: AppFontSize.caption,
                   ),
                 ),
                 Text(

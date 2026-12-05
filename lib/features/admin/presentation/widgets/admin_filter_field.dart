@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 
 /// 필터 컨트롤 공통 래퍼: 라벨(상단) + 입력 컨트롤(하단).
 class AdminLabeledField extends StatelessWidget {
@@ -24,7 +25,7 @@ class AdminLabeledField extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 12,
+            fontSize: AppFontSize.caption,
             fontWeight: FontWeight.w500,
             color: AppColors.textSecondary,
           ),

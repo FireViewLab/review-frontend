@@ -127,7 +127,7 @@ class PasswordResetErrorMessage extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.errorSoft,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFF7C6C6)),
+        border: Border.all(color: AppColors.errorBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),

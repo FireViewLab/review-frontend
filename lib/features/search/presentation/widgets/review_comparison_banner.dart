@@ -2,6 +2,7 @@ import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/search/domain/entities/search_result_product.dart';
 import 'package:re_view_front/shared/presentation/product_formatters.dart';
 import 'package:re_view_front/shared/extensions/context_extensions.dart';
@@ -210,7 +211,7 @@ class ReviewComparisonBanner extends StatelessWidget {
                             ?.copyWith(
                               color: AppColors.textPrimary,
                               fontWeight: FontWeight.w900,
-                              fontSize: 28,
+                              fontSize: AppFontSize.headlineSmall,
                             ),
                       ),
                       const SizedBox(height: AppSpacing.xs),
@@ -388,7 +389,7 @@ class BannerFeature extends StatelessWidget {
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: AppColors.textPrimary,
                 fontWeight: FontWeight.w800,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
               ),
             ),
           ],
