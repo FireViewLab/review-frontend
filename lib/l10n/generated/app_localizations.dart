@@ -6360,6 +6360,18 @@ abstract class AppLocalizations {
   /// **'대상 리뷰'**
   String get reportTargetReviews;
 
+  /// No description provided for @reportMissingTargetTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'신고할 리뷰가 선택되지 않았어요'**
+  String get reportMissingTargetTitle;
+
+  /// No description provided for @reportMissingTargetDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'상품 상세에서 신고할 리뷰를 선택한 뒤 다시 시도해 주세요.'**
+  String get reportMissingTargetDescription;
+
   /// No description provided for @reportReasonTitle.
   ///
   /// In ko, this message translates to:

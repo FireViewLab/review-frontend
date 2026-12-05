@@ -1060,6 +1060,8 @@
   "reportSelectedReasons": "Selected reasons",
   "reportAnalysisEvidence": "AI evidence",
   "reportTargetReviews": "Target reviews",
+  "reportMissingTargetTitle": "No review selected",
+  "reportMissingTargetDescription": "Open the product page and select the review you want to report.",
   "reportReasonTitle": "Select report reasons",
   "reportReasonDescription": "Tap cards to select · Multiple selections allowed.",
   "reportViewCriteria": "View reporting criteria",

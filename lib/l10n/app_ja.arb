@@ -1046,6 +1046,8 @@
   "reportSelectedReasons": "選択した理由",
   "reportAnalysisEvidence": "AIの根拠",
   "reportTargetReviews": "対象レビュー",
+  "reportMissingTargetTitle": "通報するレビューが選択されていません",
+  "reportMissingTargetDescription": "商品詳細ページで通報するレビューを選択してください。",
   "reportReasonTitle": "通報理由を選択",
   "reportReasonDescription": "カードをタップして選択・複数選択できます。",
   "reportViewCriteria": "通報基準を見る",

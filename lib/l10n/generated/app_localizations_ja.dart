@@ -3334,6 +3334,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportTargetReviews => '対象レビュー';
 
   @override
+  String get reportMissingTargetTitle => '通報するレビューが選択されていません';
+
+  @override
+  String get reportMissingTargetDescription => '商品詳細ページで通報するレビューを選択してください。';
+
+  @override
   String get reportReasonTitle => '通報理由を選択';
 
   @override

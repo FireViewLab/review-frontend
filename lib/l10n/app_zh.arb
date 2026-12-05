@@ -1046,6 +1046,8 @@
   "reportSelectedReasons": "所选原因",
   "reportAnalysisEvidence": "AI 依据",
   "reportTargetReviews": "目标评价",
+  "reportMissingTargetTitle": "未选择要举报的评价",
+  "reportMissingTargetDescription": "请在商品详情页选择要举报的评价。",
   "reportReasonTitle": "选择举报原因",
   "reportReasonDescription": "点击卡片选择 · 可多选。",
   "reportViewCriteria": "查看举报标准",
