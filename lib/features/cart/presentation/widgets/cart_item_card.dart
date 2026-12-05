@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:re_view_front/features/settings/presentation/providers/settings_providers.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/cart/domain/entities/cart_item.dart';
 import 'package:re_view_front/shared/presentation/product_formatters.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
@@ -199,7 +200,7 @@ class _ProductInfo extends ConsumerWidget {
             style: Theme.of(context).textTheme.titleSmall?.copyWith(
               color: AppColors.textPrimary,
               fontWeight: FontWeight.w700,
-              fontSize: 14,
+              fontSize: AppFontSize.bodyMedium,
               height: 1.3,
             ),
           ),
@@ -270,7 +271,7 @@ class _PriceSection extends StatelessWidget {
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w900,
-            fontSize: 18,
+            fontSize: AppFontSize.titleMedium,
           ),
         ),
         if (item.priceDropAmount != null && item.priceDropAmount! > 0) ...[

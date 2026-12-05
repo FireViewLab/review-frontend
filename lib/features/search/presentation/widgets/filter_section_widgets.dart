@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 
 class FilterSection extends StatelessWidget {
   const FilterSection({
@@ -123,7 +124,7 @@ class CheckboxRow extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.w700,
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
                 ),
               ),
             ),
@@ -133,7 +134,7 @@ class CheckboxRow extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textSecondary,
                   fontWeight: FontWeight.w800,
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
                 ),
               ),
           ],

@@ -2,6 +2,7 @@ import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/review_insight.dart';
 import 'package:re_view_front/shared/presentation/product_formatters.dart';
 
@@ -134,7 +135,7 @@ class _KeywordChip extends StatelessWidget {
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: AppColors.textPrimary,
             fontWeight: FontWeight.w700,
-            fontSize: 12,
+            fontSize: AppFontSize.caption,
           ),
         ),
       ),

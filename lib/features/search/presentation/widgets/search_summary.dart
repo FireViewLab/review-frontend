@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/router/route_paths.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/shared/presentation/product_formatters.dart';
 import 'package:re_view_front/features/search/presentation/view_models/search_results_state.dart';
 import 'package:re_view_front/shared/extensions/context_extensions.dart';
@@ -59,7 +60,7 @@ class SearchSummary extends StatelessWidget {
               title,
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 color: AppColors.textPrimary,
-                fontSize: context.isMobile ? 28 : 34,
+                fontSize: context.isMobile ? AppFontSize.headlineSmall : 34,
                 fontWeight: FontWeight.w900,
                 height: 1.1,
               ),
@@ -73,7 +74,7 @@ class SearchSummary extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.w900,
-                  fontSize: 18,
+                  fontSize: AppFontSize.titleMedium,
                 ),
               ),
             ),
@@ -104,7 +105,7 @@ class SearchSummary extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: AppColors.primary,
                 fontWeight: FontWeight.w800,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
               ),
             ),
             Text(
@@ -114,7 +115,7 @@ class SearchSummary extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: AppColors.textSecondary,
                 fontWeight: FontWeight.w700,
-                fontSize: 12,
+                fontSize: AppFontSize.caption,
               ),
             ),
           ],

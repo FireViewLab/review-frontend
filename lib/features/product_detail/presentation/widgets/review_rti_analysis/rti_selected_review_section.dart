@@ -3,6 +3,7 @@ import 'package:re_view_front/shared/widgets/review_photo_view.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/product_review.dart';
 import 'package:re_view_front/shared/widgets/image_preview_dialog.dart';
 import 'package:re_view_front/features/product_detail/presentation/widgets/review_rti_analysis/rti_section_card.dart';
@@ -50,7 +51,7 @@ class RtiSelectedReviewSection extends StatelessWidget {
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w600,
-                          fontSize: 12,
+                          fontSize: AppFontSize.caption,
                         ),
                       ),
                     ),
@@ -192,7 +193,7 @@ class RtiReviewAuthorRow extends StatelessWidget {
                     review.createdAt,
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: AppColors.textSecondary,
-                      fontSize: 12,
+                      fontSize: AppFontSize.caption,
                     ),
                   ),
                 ],

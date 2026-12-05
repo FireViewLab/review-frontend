@@ -2,6 +2,7 @@ import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/review_report/presentation/widgets/side_panel/side_panel_header.dart';
 
 class ReportGuideCard extends StatelessWidget {
@@ -80,7 +81,7 @@ class _GuideRow extends StatelessWidget {
                 title,
                 style: Theme.of(context).textTheme.labelMedium?.copyWith(
                   fontWeight: FontWeight.w800,
-                  fontSize: 12,
+                  fontSize: AppFontSize.caption,
                   color: AppColors.textPrimary,
                 ),
               ),
