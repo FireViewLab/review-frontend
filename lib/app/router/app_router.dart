@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/theme/app_motion.dart';
+import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/app/router/route_paths.dart';
 import 'package:re_view_front/core/providers/core_providers.dart';
 import 'package:re_view_front/features/account/presentation/widgets/account_shell.dart';
@@ -45,6 +46,8 @@ import 'package:re_view_front/features/plan/presentation/pages/plan_page.dart'
     deferred as plan;
 import 'package:re_view_front/features/chat/presentation/widgets/popup_route_tracker.dart';
 import 'package:re_view_front/features/search/presentation/view_models/search_results_state.dart';
+import 'package:re_view_front/l10n/generated/app_localizations.dart';
+import 'package:re_view_front/shared/widgets/error_view.dart';
 
 class _AuthNotifier extends ChangeNotifier {
   _AuthNotifier(Ref ref) {
@@ -254,13 +257,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: RoutePaths.reviewReport,
             name: RouteNames.reviewReport,
             pageBuilder: (context, state) {
-              final extra = state.extra as Map<String, dynamic>? ?? {};
+              final extra = switch (state.extra) {
+                final Map<String, dynamic> values => values,
+                _ => const <String, dynamic>{},
+              };
+              final reviewId = extra['reviewId'];
+              if (reviewId is! int || reviewId <= 0) {
+                final l10n = AppLocalizations.of(context);
+                return _buildContentPage(
+                  state,
+                  Padding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: AppEmptyView(
+                      title: l10n.reportMissingTargetTitle,
+                      message: l10n.reportMissingTargetDescription,
+                    ),
+                  ),
+                );
+              }
               return _buildContentPage(
                 state,
                 DeferredPage(
                   loadLibrary: review_report.loadLibrary,
                   builder: (_) => review_report.ReviewReportPage(
-                    reviewId: extra['reviewId'] as int? ?? 0,
+                    reviewId: reviewId,
                     productId: extra['productId'] as int?,
                     productName: extra['productName'] as String? ?? '',
                     reviewContent: extra['reviewContent'] as String? ?? '',

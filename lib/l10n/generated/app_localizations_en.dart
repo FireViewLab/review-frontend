@@ -3484,6 +3484,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportTargetReviews => 'Target reviews';
 
   @override
+  String get reportMissingTargetTitle => 'No review selected';
+
+  @override
+  String get reportMissingTargetDescription =>
+      'Open the product page and select the review you want to report.';
+
+  @override
   String get reportReasonTitle => 'Select report reasons';
 
   @override

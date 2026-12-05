@@ -3336,6 +3336,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportTargetReviews => '대상 리뷰';
 
   @override
+  String get reportMissingTargetTitle => '신고할 리뷰가 선택되지 않았어요';
+
+  @override
+  String get reportMissingTargetDescription =>
+      '상품 상세에서 신고할 리뷰를 선택한 뒤 다시 시도해 주세요.';
+
+  @override
   String get reportReasonTitle => '신고 사유 선택';
 
   @override

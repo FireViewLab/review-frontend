@@ -3295,6 +3295,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reportTargetReviews => '目标评价';
 
   @override
+  String get reportMissingTargetTitle => '未选择要举报的评价';
+
+  @override
+  String get reportMissingTargetDescription => '请在商品详情页选择要举报的评价。';
+
+  @override
   String get reportReasonTitle => '选择举报原因';
 
   @override

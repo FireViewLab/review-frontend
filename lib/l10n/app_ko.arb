@@ -1858,6 +1858,8 @@
   "reportSelectedReasons": "선택 사유",
   "reportAnalysisEvidence": "AI 근거",
   "reportTargetReviews": "대상 리뷰",
+  "reportMissingTargetTitle": "신고할 리뷰가 선택되지 않았어요",
+  "reportMissingTargetDescription": "상품 상세에서 신고할 리뷰를 선택한 뒤 다시 시도해 주세요.",
   "reportReasonTitle": "신고 사유 선택",
   "reportReasonDescription": "카드를 탭해서 선택하세요 · 여러 개 선택 가능합니다.",
   "reportViewCriteria": "신고 기준 보기",
