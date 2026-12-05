@@ -51,7 +51,7 @@ class _SignupBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.primaryLight,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: const Color(0xFFCFE0FF)),
+        border: Border.all(color: AppColors.noticeBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -172,7 +172,7 @@ class _StepBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.primaryLight,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: const Color(0xFFCFE0FF)),
+        border: Border.all(color: AppColors.noticeBorder),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(

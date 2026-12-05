@@ -102,7 +102,7 @@ class _StepCircle extends StatelessWidget {
             : Text(
                 '$step',
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: AppFontSize.bodyMedium,
                   fontWeight: FontWeight.w700,
                   color: isActive
                       ? AppColors.onPrimary
