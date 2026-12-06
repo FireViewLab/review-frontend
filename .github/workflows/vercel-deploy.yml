@@ -97,8 +97,8 @@ jobs:
           cache: true
       - name: Install dependencies
         run: flutter pub get
-      - name: Analyze Flutter (existing infos remain non-fatal)
-        run: flutter analyze --no-fatal-infos
+      - name: Analyze Flutter
+        run: flutter analyze --fatal-infos
       - name: Build Flutter Web and SHA marker
         run: |
           flutter build web --release
