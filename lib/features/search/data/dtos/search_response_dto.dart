@@ -1,4 +1,4 @@
-import 'package:re_view_front/features/search/data/dtos/search_result_product_dto.dart';
+import 'package:re_view_front/core/contracts/search_result_product_dto.dart';
 import 'package:re_view_front/features/search/domain/entities/search_response.dart';
 
 class SearchResponseDto {

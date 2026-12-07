@@ -1,5 +1,5 @@
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
-import 'package:re_view_front/features/search/data/dtos/search_result_product_dto.dart';
+import 'package:re_view_front/core/contracts/search_result_product_dto.dart';
 import 'package:flutter/material.dart';
 import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter_riverpod/flutter_riverpod.dart';

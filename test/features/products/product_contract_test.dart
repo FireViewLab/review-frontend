@@ -25,7 +25,7 @@ import 'package:re_view_front/features/external_product/domain/entities/external
 import 'package:re_view_front/core/contracts/dashboard_product_dto.dart';
 import 'package:re_view_front/features/product_detail/data/dtos/product_detail_dto.dart';
 import 'package:re_view_front/features/product_detail/presentation/widgets/rti_summary_card.dart';
-import 'package:re_view_front/features/search/data/dtos/search_result_product_dto.dart';
+import 'package:re_view_front/core/contracts/search_result_product_dto.dart';
 import 'package:re_view_front/features/search/presentation/widgets/review_comparison_banner.dart';
 import 'package:re_view_front/features/search/presentation/widgets/search_product_card.dart';
 import 'package:re_view_front/features/wishlist/data/dtos/wishlist_item_dto.dart';
