@@ -1,6 +1,9 @@
 import 'package:re_view_front/core/analysis/analysis_display.dart';
-import 'package:re_view_front/core/utils/product_image_urls.dart';
-import 'package:re_view_front/features/external_product/domain/entities/external_product_ref.dart';
+import 'package:re_view_front/core/contracts/product_summary.dart'
+    show ExternalProduct;
+
+export 'package:re_view_front/core/contracts/product_summary.dart'
+    show ExternalProduct;
 
 /// 서버가 알려 주는 수집 상태. 알 수 없는 값은 원문과 함께 보관한다.
 enum CollectionStatus {
@@ -120,47 +123,6 @@ class CollectionJob {
       (status == CollectionJobStatus.succeeded ||
           status == CollectionJobStatus.done ||
           status == CollectionJobStatus.partial);
-}
-
-/// Data 서버가 수집한 쇼핑몰 상품. 수집기가 채우지 못한 값은 null이다.
-class ExternalProduct {
-  const ExternalProduct({
-    required this.ref,
-    required this.name,
-    this.url,
-    this.brand,
-    this.seller,
-    this.price,
-    this.thumbnailUrl,
-    this.imageUrls = const [],
-    this.description,
-    this.detailImages = const [],
-    this.category,
-    this.reviewCount,
-    this.rating,
-    this.lastCollectedAt,
-  });
-
-  final ExternalProductRef ref;
-  final String name;
-  final String? url;
-  final String? brand;
-  final String? seller;
-  final int? price;
-  final String? thumbnailUrl;
-  final List<String> imageUrls;
-  final String? description;
-  final List<String> detailImages;
-  bool get hasDescription =>
-      (description?.trim().isNotEmpty ?? false) || detailImages.isNotEmpty;
-  List<String> get galleryImages =>
-      productImageUrls(primary: thumbnailUrl, additional: imageUrls);
-  final String? category;
-  final int? reviewCount;
-
-  /// 평균 별점. 쇼핑몰에 따라 수집되지 않는다.
-  final double? rating;
-  final DateTime? lastCollectedAt;
 }
 
 class ExternalReview {
