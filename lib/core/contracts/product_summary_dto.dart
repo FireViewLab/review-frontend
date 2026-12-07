@@ -1,8 +1,7 @@
-import 'package:re_view_front/shared/presentation/product_review_counts.dart';
 import 'package:re_view_front/core/analysis/analysis_contract.dart';
+import 'package:re_view_front/core/contracts/product_review_counts.dart';
+import 'package:re_view_front/core/contracts/product_summary.dart';
 import 'package:re_view_front/core/utils/product_image_urls.dart';
-import '../../domain/entities/external_product.dart';
-import '../../domain/entities/external_product_ref.dart';
 
 /// Preserves nullable values from a list response before display formatting.
 class ProductSummaryDto {
