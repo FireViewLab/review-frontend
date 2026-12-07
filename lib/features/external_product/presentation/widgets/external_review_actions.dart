@@ -77,7 +77,7 @@ class _ExternalReviewActions extends ConsumerWidget {
         final result = await ref
             .read(provider.notifier)
             .submit(feedbackType: type);
-        if (!context.mounted || !ref.exists(provider)) return;
+        if (!context.mounted || !ref.read(provider.exists)) return;
         if (!ref.read(isLoggedInProvider)) {
           context.go('/login?from=${Uri.encodeComponent(product.routePath)}');
           return;

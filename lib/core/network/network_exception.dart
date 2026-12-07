@@ -30,7 +30,8 @@ Failure failureFromDioException(DioException error) {
       DioExceptionType.connectionError => FailureKind.offline,
       DioExceptionType.connectionTimeout ||
       DioExceptionType.sendTimeout ||
-      DioExceptionType.receiveTimeout => FailureKind.timeout,
+      DioExceptionType.receiveTimeout ||
+      DioExceptionType.transformTimeout => FailureKind.timeout,
       DioExceptionType.cancel => FailureKind.cancelled,
       DioExceptionType.badResponse => FailureKind.badResponse,
       _ =>
@@ -48,7 +49,8 @@ String _messageForType(DioExceptionType type) {
   return switch (type) {
     DioExceptionType.connectionTimeout => '서버 연결 시간이 초과되었습니다.',
     DioExceptionType.sendTimeout => '요청 전송 시간이 초과되었습니다.',
-    DioExceptionType.receiveTimeout => '응답 대기 시간이 초과되었습니다.',
+    DioExceptionType.receiveTimeout ||
+    DioExceptionType.transformTimeout => '응답 대기 시간이 초과되었습니다.',
     DioExceptionType.badCertificate => '서버 인증서를 확인할 수 없습니다.',
     DioExceptionType.badResponse => '서버 응답을 처리하지 못했습니다.',
     DioExceptionType.cancel => '요청이 취소되었습니다.',

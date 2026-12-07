@@ -70,7 +70,7 @@ class _ExternalProductActionBar extends ConsumerWidget {
       final session = ref.read(authSessionProvider);
       final result = await ref.read(provider.notifier).act(wishlist: wishlist);
       if (!context.mounted ||
-          !ref.exists(provider) ||
+          !ref.read(provider.exists) ||
           result == null ||
           ref.read(authSessionProvider) != session) {
         return;

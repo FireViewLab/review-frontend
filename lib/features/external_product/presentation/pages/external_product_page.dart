@@ -233,7 +233,7 @@ class _ExternalProductContentState
         numericId != null &&
         recordStatus == RecentViewStatus.idle) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted && ref.exists(recentProvider)) {
+        if (context.mounted && ref.read(recentProvider.exists)) {
           if (widget.viewAlreadyRecorded && !_usedInheritedRecord) {
             _usedInheritedRecord = true;
             ref.read(recentProvider.notifier).acknowledgeInheritedView();
