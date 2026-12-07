@@ -1,7 +1,7 @@
 import 'package:re_view_front/core/config/app_config.dart';
 import 'package:re_view_front/core/network/api_client.dart';
 import 'package:re_view_front/core/network/api_response.dart';
-import 'package:re_view_front/features/home/data/dtos/dashboard_product_dto.dart';
+import 'package:re_view_front/core/contracts/dashboard_product_dto.dart';
 import 'package:re_view_front/features/landing/data/dtos/landing_stats_dto.dart';
 
 abstract interface class LandingRemoteDataSource {

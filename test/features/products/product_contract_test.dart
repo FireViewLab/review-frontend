@@ -22,7 +22,7 @@ import 'package:re_view_front/features/cart/data/dtos/cart_item_dto.dart';
 import 'package:re_view_front/features/external_product/data/datasources/external_product_remote_data_source.dart';
 import 'package:re_view_front/features/external_product/domain/entities/external_product.dart';
 import 'package:re_view_front/features/external_product/domain/entities/external_product_ref.dart';
-import 'package:re_view_front/features/home/data/dtos/dashboard_product_dto.dart';
+import 'package:re_view_front/core/contracts/dashboard_product_dto.dart';
 import 'package:re_view_front/features/product_detail/data/dtos/product_detail_dto.dart';
 import 'package:re_view_front/features/product_detail/presentation/widgets/rti_summary_card.dart';
 import 'package:re_view_front/features/search/data/dtos/search_result_product_dto.dart';

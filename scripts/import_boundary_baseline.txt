@@ -1,2 +1,1 @@
-lib/features/landing/data/datasources/landing_remote_data_source.dart -> lib/features/home/data/dtos/dashboard_product_dto.dart
 lib/features/recent_products/data/repositories/recent_products_repository_impl.dart -> lib/features/search/data/dtos/search_result_product_dto.dart
