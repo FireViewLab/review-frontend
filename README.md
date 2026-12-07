@@ -231,7 +231,7 @@ Android·iOS는 CI의 debug 빌드로만 확인했습니다. 실기기 화면 �
 | UI | Material, Freesentation, `shimmer`, `flutter_typeahead` |
 | Localization | `flutter_localizations`, `intl`, ARB (ko·en·ja·zh) |
 | Utilities | `url_launcher`, `file_picker` |
-| Tests | `flutter_test`, `mocktail` |
+| Tests / Lint | `flutter_test`, `mocktail`, `flutter_lints` + `prefer_const_declarations`·`prefer_final_locals`·`unawaited_futures` |
 | Web Deployment | GitHub Actions, Vercel CLI, rewrite·SPA fallback |
 
 기능마다 data / domain / presentation 계층을 나눕니다. DTO는 직접 파싱하고, 오류는 공통 `Result`·`Failure`로 넘깁니다.
@@ -250,6 +250,7 @@ lib/
 └── l10n/                        # ARB·생성된 번역 코드
 
 test/                            # 도메인·데이터·상태·위젯 회귀 검증
+scripts/                         # import 경계 검사·배포 표식·웹 로딩 측정
 ```
 
 주요 기능 폴더: `home`, `search`, `product_detail`, `external_product`, `auth`, `chat`, `plan`, `my_page`, `wishlist`, `cart`, `review_report`, `notifications`, `settings`, `admin`. 기능마다 필요한 계층만 둡니다.
@@ -284,16 +285,18 @@ PR과 `develop` 머지는 **검사만** 하고 배포하지 않습니다. 운영
 
 | 워크플로 | 언제 | 하는 일 |
 | --- | --- | --- |
-| `vercel-deploy.yml` → `deploy-preview` | 모든 PR, `develop` push | `flutter analyze`, `flutter test`, release 웹 빌드, 공백 검사. 배포 없음 |
-| `vercel-deploy.yml` → `deploy-production` | 수동 실행(`commit_sha` 입력) | SHA 재확인 → 배포 표식 작성 → `build/web`을 production에 1회 배포 |
+| `vercel-deploy.yml` → `deploy-preview` | 모든 PR, `develop` push | import 경계 검사 → `dart format` 검사 → `flutter analyze --fatal-infos` → `flutter test --coverage`(lcov 아티팩트 14일 보관) → release 웹 빌드 → 공백 검사. 배포 없음 |
+| `vercel-deploy.yml` → `deploy-production` | 수동 실행(`commit_sha` 입력) | 같은 SHA의 `develop` push 검증 성공 확인 → SHA 재확인 → `flutter analyze --fatal-infos` → 배포 표식 작성 → `build/web`을 production에 1회 배포 |
 | `mobile-build.yml` | `lib/`, `assets/`, `android/`, `ios/`, `l10n.yaml`, `pubspec` 변경 PR, 수동 실행 | `flutter build apk --debug`, `flutter build ios --debug --no-codesign`. 배포·서명 없음 |
 | Vercel Git integration | - | `git.deploymentEnabled:false`로 자동 배포 차단 |
+| `labeler.yml` | PR 열기·갱신 | 브랜치 이름과 바뀐 파일로 `type:`·`area:` 라벨 자동 지정(`.github/labeler.yml`) |
 
 <details>
 <summary>운영 배포 절차</summary>
 
-1. Actions에서 `Validate Flutter Web and Final Deployment`를 고르고, `develop`의 최종 40자리 SHA를 `commit_sha`에 넣어 실행합니다.
-2. 배포 후 아래 응답을 확인합니다. 기대값은 HTTP 200, `Cache-Control: no-store`, 그리고 본문의 `commitSha`가 지정한 SHA·최종 `origin/develop`과 같은 것입니다.
+1. 최종 `develop` push의 검증이 성공했는지 확인합니다. 성공 기록이 없는 SHA는 운영 job이 시작 단계에서 중단합니다.
+2. Actions에서 `Validate Flutter Web and Final Deployment`를 고르고, `develop`의 최종 40자리 SHA를 `commit_sha`에 넣어 실행합니다.
+3. 배포 후 아래 응답을 확인합니다. 기대값은 HTTP 200, `Cache-Control: no-store`, 그리고 본문의 `commitSha`가 지정한 SHA·최종 `origin/develop`과 같은 것입니다.
 
 ```bash
 curl -i https://re-view.kr/deployment.json
@@ -391,12 +394,19 @@ curl -i https://re-view.kr/deployment.json
 
 ## 검증과 남은 일
 
+PR CI와 같은 순서로 로컬에서 확인합니다.
+
 ```bash
-flutter analyze
-flutter test
+dart run scripts/check_import_boundaries.dart     # feature 경계 신규 위반 검사
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze --fatal-infos                     # info도 실패로 처리
+flutter test --coverage
 flutter build web --release
 bash scripts/write-deployment-marker.sh
 ```
+
+- import 경계 규칙: `shared`→`features`, `domain`→`data`/`presentation`, 다른 feature의 `data` 참조를 금지합니다. 기존 위반은 `scripts/import_boundary_baseline.txt`에 고정돼 있고, 정리한 항목은 기준선에서 지웁니다(`--print-baseline`으로 현재 목록 출력).
+- 웹 초기 로딩은 `scripts/measure_web_startup.py`로 랜딩·홈·상품 딥링크의 첫 프레임 시간과 전송량을 잽니다. 사용법은 스크립트 상단 설명을 따릅니다.
 
 - 메모리가 작은 환경에서는 전체 테스트와 릴리스 빌드를 순서대로 실행합니다.
 - 운영 API는 실제 데이터를 바꿀 수 있으니, QA에는 허용된 테스트 계정·상품을 쓰고 원래 상태로 되돌립니다.
