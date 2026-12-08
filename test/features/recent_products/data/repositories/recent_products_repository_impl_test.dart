@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:re_view_front/core/config/app_config.dart';
 import 'package:re_view_front/core/contracts/search_result_product.dart';
+import 'package:re_view_front/core/error/failure.dart';
 import 'package:re_view_front/core/network/api_client.dart';
 import 'package:re_view_front/core/result/result.dart';
 import 'package:re_view_front/features/recent_products/data/repositories/recent_products_repository_impl.dart';
@@ -71,6 +72,44 @@ void main() {
         expect(external.avgRating, 0);
         expect(products.last.detailPath, '/product/27');
         expect(products.last.price, isNull);
+      },
+    );
+
+    test(
+      'maps a malformed dashboard history to a bad-response failure',
+      () async {
+        final client = _MockApiClient();
+        final config = AppConfig.fromEnvironment();
+        final path = config.homeDashboardPath;
+        when(() => client.get(path)).thenAnswer(
+          (_) async => Response(
+            requestOptions: RequestOptions(path: path),
+            data: {
+              'success': true,
+              'data': {'recentProducts': null},
+            },
+          ),
+        );
+
+        final result = await RecentProductsRepositoryImpl(
+          client,
+          config,
+        ).getRecentProducts();
+
+        expect(
+          result,
+          isA<FailureResult<List<SearchResultProduct>>>()
+              .having(
+                (result) => result.failure.kind,
+                'kind',
+                FailureKind.badResponse,
+              )
+              .having(
+                (result) => result.failure.cause,
+                'cause',
+                isA<FormatException>(),
+              ),
+        );
       },
     );
   });
