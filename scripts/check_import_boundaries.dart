@@ -97,6 +97,27 @@ String? _libraryPath(Uri file, Uri lib) {
 }
 
 String? _violatedRule(List<String> source, List<String> target) {
+  if (source.length >= 5 &&
+      source[1] == 'features' &&
+      const {
+        'search',
+        'product_detail',
+        'external_product',
+      }.contains(source[2]) &&
+      source[3] == 'presentation' &&
+      source[4] != 'providers') {
+    final isFeatureData =
+        target.length >= 5 && target[1] == 'features' && target[3] == 'data';
+    final isContractDto =
+        target.length >= 4 &&
+        target[1] == 'core' &&
+        target[2] == 'contracts' &&
+        target.last.endsWith('_dto.dart');
+    if (isFeatureData || isContractDto) {
+      return 'presentation must access data through providers or domain APIs';
+    }
+  }
+
   if (target[1] != 'features') return null;
   if (source[1] == 'shared') return 'shared must not depend on features';
   if (source[1] != 'features' || source.length < 4 || target.length < 5) {
