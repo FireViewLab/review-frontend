@@ -99,11 +99,6 @@ String? _libraryPath(Uri file, Uri lib) {
 String? _violatedRule(List<String> source, List<String> target) {
   if (source.length >= 5 &&
       source[1] == 'features' &&
-      const {
-        'search',
-        'product_detail',
-        'external_product',
-      }.contains(source[2]) &&
       source[3] == 'presentation' &&
       source[4] != 'providers') {
     final isFeatureData =
