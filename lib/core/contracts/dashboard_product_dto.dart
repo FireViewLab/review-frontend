@@ -3,7 +3,7 @@ import 'package:re_view_front/core/analysis/analysis_display.dart';
 import 'package:re_view_front/core/contracts/product_review_counts.dart';
 import 'package:re_view_front/core/contracts/product_summary.dart';
 import 'package:re_view_front/core/contracts/product_summary_dto.dart';
-import 'package:re_view_front/features/home/domain/entities/dashboard_product.dart';
+import 'package:re_view_front/core/contracts/dashboard_product.dart';
 
 class DashboardProductDto {
   const DashboardProductDto({

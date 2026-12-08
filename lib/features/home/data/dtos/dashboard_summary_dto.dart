@@ -1,4 +1,4 @@
-import 'package:re_view_front/features/home/data/dtos/dashboard_product_dto.dart';
+import 'package:re_view_front/core/contracts/dashboard_product_dto.dart';
 import 'package:re_view_front/features/home/data/dtos/trending_keyword_dto.dart';
 import 'package:re_view_front/features/home/domain/entities/dashboard_summary.dart';
 import 'package:re_view_front/features/home/domain/entities/trending_keyword.dart';

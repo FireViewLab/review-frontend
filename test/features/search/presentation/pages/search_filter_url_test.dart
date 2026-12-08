@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/router/route_paths.dart';
 import 'package:re_view_front/core/result/result.dart';
-import 'package:re_view_front/features/search/data/dtos/search_result_product_dto.dart';
+import 'package:re_view_front/core/contracts/search_result_product_dto.dart';
 import 'package:re_view_front/features/search/domain/entities/search_response.dart';
 import 'package:re_view_front/features/search/domain/repositories/search_repository.dart';
 import 'package:re_view_front/features/search/domain/usecases/search_products_use_case.dart';

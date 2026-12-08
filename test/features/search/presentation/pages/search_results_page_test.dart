@@ -1,5 +1,5 @@
 import 'package:re_view_front/features/search/presentation/view_models/search_results_state.dart';
-import 'package:re_view_front/features/search/data/dtos/search_result_product_dto.dart';
+import 'package:re_view_front/core/contracts/search_result_product_dto.dart';
 import 'package:re_view_front/app/router/app_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -6,8 +6,8 @@ import 'package:re_view_front/core/network/api_response.dart';
 import 'package:re_view_front/core/network/network_exception.dart';
 import 'package:re_view_front/core/result/result.dart';
 import 'package:re_view_front/features/recent_products/domain/repositories/recent_products_repository.dart';
-import 'package:re_view_front/features/search/data/dtos/search_result_product_dto.dart';
-import 'package:re_view_front/features/search/domain/entities/search_result_product.dart';
+import 'package:re_view_front/core/contracts/search_result_product_dto.dart';
+import 'package:re_view_front/core/contracts/search_result_product.dart';
 
 class RecentProductsRepositoryImpl implements RecentProductsRepository {
   const RecentProductsRepositoryImpl(this.client, this.config);
