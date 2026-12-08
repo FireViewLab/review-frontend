@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/router/route_paths.dart';
 import 'package:re_view_front/core/providers/core_providers.dart';
 import 'package:re_view_front/features/cart/presentation/providers/cart_providers.dart';
-import 'package:re_view_front/features/payments/data/cart_checkout_contract.dart';
-import 'package:re_view_front/features/payments/data/cart_checkout_repository_impl.dart';
 import 'package:re_view_front/features/payments/domain/entities/cart_checkout.dart';
+import 'package:re_view_front/features/payments/domain/repositories/test_payment_repository.dart';
 import 'package:re_view_front/features/payments/presentation/pages/test_payment_page.dart';
+import 'package:re_view_front/features/payments/presentation/providers/cart_checkout_providers.dart';
 import 'package:re_view_front/features/payments/presentation/providers/test_payment_providers.dart';
 import 'package:re_view_front/features/payments/presentation/view_models/test_payment_state.dart';
 import 'package:re_view_front/features/payments/presentation/view_models/test_payment_view_model.dart';
@@ -24,7 +24,7 @@ class CartCheckoutPage extends ConsumerStatefulWidget {
 class _CartCheckoutPageState extends ConsumerState<CartCheckoutPage> {
   final _form = GlobalKey<FormState>();
   final _inputs = List.generate(5, (_) => TextEditingController());
-  CartCheckoutRepositoryImpl? _repository;
+  TestPaymentRepository? _repository;
   bool _reconciled = false;
   @override
   void dispose() {
@@ -37,7 +37,7 @@ class _CartCheckoutPageState extends ConsumerState<CartCheckoutPage> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(authSessionProvider);
-    final contract = CartCheckoutContract.fromEnvironment();
+    final config = ref.watch(cartCheckoutConfigProvider);
     final selection = widget.selection;
     final restoring = GoRouterState.of(
       context,
@@ -54,16 +54,13 @@ class _CartCheckoutPageState extends ConsumerState<CartCheckoutPage> {
       }
     });
     if (restoring || _repository != null) {
-      final repository = _repository ??= CartCheckoutRepositoryImpl(
-        ref.watch(apiClientProvider),
-        contract,
-        null,
-        null,
-      );
+      final repository = _repository ??= ref.watch(
+        cartCheckoutRepositoryFactoryProvider,
+      )();
       return ProviderScope(
         key: ValueKey(session.revision),
         overrides: [
-          testPaymentContractProvider.overrideWithValue(contract?.payment),
+          config.paymentContractOverride,
           testPaymentRepositoryProvider.overrideWithValue(repository),
           testPaymentViewModelProvider.overrideWith(TestPaymentViewModel.new),
         ],
@@ -90,7 +87,8 @@ class _CartCheckoutPageState extends ConsumerState<CartCheckoutPage> {
         selection.items.isNotEmpty &&
         selection.sessionRevision == session.revision;
     final configured =
-        contract != null && ref.watch(testPaymentClientKeyProvider).isNotEmpty;
+        config.hasContract &&
+        ref.watch(testPaymentClientKeyProvider).isNotEmpty;
     return Scaffold(
       body: SingleChildScrollView(
         child: AppContentView(
@@ -204,12 +202,13 @@ class _CartCheckoutPageState extends ConsumerState<CartCheckoutPage> {
                     onPressed: configured && session.isLoggedIn
                         ? () {
                             if (!_form.currentState!.validate()) return;
+                            final createRepository = ref.read(
+                              cartCheckoutRepositoryFactoryProvider,
+                            );
                             setState(
-                              () => _repository = CartCheckoutRepositoryImpl(
-                                ref.read(apiClientProvider),
-                                contract,
-                                selection,
-                                CheckoutAddress(
+                              () => _repository = createRepository(
+                                selection: selection,
+                                address: CheckoutAddress(
                                   recipient: _inputs[0].text.trim(),
                                   phone: _inputs[1].text.trim(),
                                   postalCode: _inputs[2].text.trim(),
