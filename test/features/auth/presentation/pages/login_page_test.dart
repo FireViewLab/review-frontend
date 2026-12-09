@@ -1,10 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:re_view_front/app/router/app_shell.dart';
 import 'package:re_view_front/app/router/route_paths.dart';
+import 'package:re_view_front/core/error/failure.dart';
+import 'package:re_view_front/core/result/result.dart';
+import 'package:re_view_front/features/auth/domain/entities/auth_user.dart';
 import 'package:re_view_front/features/auth/domain/repositories/auth_repository.dart';
 import 'package:re_view_front/features/auth/domain/usecases/login_use_case.dart';
 import 'package:re_view_front/features/auth/presentation/pages/login_page.dart';
@@ -12,8 +18,11 @@ import 'package:re_view_front/features/auth/presentation/providers/auth_provider
 import 'package:re_view_front/features/auth/presentation/widgets/login_card.dart';
 import 'package:re_view_front/features/auth/presentation/widgets/login_value_panel.dart';
 import 'package:re_view_front/features/landing/presentation/providers/landing_providers.dart';
+import 'package:re_view_front/l10n/generated/app_localizations.dart';
 
 import '../../../../helpers/pump_app.dart';
+
+class _MockAuthRepository extends Mock implements AuthRepository {}
 
 class _UnusedAuthRepository implements AuthRepository {
   @override
@@ -41,6 +50,7 @@ void main() {
     WidgetTester tester,
     Size size, {
     double scale = 1,
+    AuthRepository? repository,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -68,7 +78,7 @@ void main() {
       ProviderScope(
         overrides: [
           loginUseCaseProvider.overrideWithValue(
-            LoginUseCase(_UnusedAuthRepository()),
+            LoginUseCase(repository ?? _UnusedAuthRepository()),
           ),
           featuredProductProvider.overrideWithValue(const AsyncData(null)),
         ],
@@ -130,6 +140,58 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('keyboard traversal reaches the password and done submits once', (
+    tester,
+  ) async {
+    const email = 'person@example.test';
+    const password = 'Sample123!';
+    const message = 'Sign-in rejected';
+    final repository = _MockAuthRepository();
+    final pending = Completer<Result<AuthUser>>();
+    when(
+      () => repository.login(email: email, password: password),
+    ).thenAnswer((_) => pending.future);
+    await pumpLogin(tester, const Size(1280, 900), repository: repository);
+    final l10n = AppLocalizations.of(tester.element(find.byType(LoginCard)));
+    final emailInput = getInput(l10n.authEmailHint);
+    final passwordInput = getInput(l10n.authPasswordHint);
+    final submitButton = find.descendant(
+      of: find.byType(LoginCard),
+      matching: find.byType(FilledButton),
+    );
+
+    await tester.enterText(emailInput, email);
+    await tester.testTextInput.receiveAction(TextInputAction.next);
+    await tester.pumpAndSettle();
+    expect(
+      FocusManager.instance.primaryFocus?.context
+          ?.findAncestorWidgetOfExactType<TextButton>()
+          ?.child,
+      isA<Text>().having((text) => text.data, 'label', l10n.authForgotPassword),
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pumpAndSettle();
+    final passwordEditor = find.descendant(
+      of: passwordInput,
+      matching: find.byType(EditableText),
+    );
+    expect(
+      tester.widget<EditableText>(passwordEditor).focusNode.hasFocus,
+      isTrue,
+    );
+    verifyZeroInteractions(repository);
+
+    await tester.enterText(passwordInput, password);
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+    expect(tester.widget<FilledButton>(submitButton).onPressed, isNull);
+
+    pending.complete(const FailureResult(Failure(message: message)));
+    await tester.pumpAndSettle();
+    expect(find.text(message), findsOneWidget);
+    verify(() => repository.login(email: email, password: password)).called(1);
+  });
 
   testWidgets('desktop retains full introduction beside the form', (
     tester,
