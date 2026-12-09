@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +13,7 @@ import 'package:re_view_front/features/search/presentation/pages/search_results_
 import 'package:re_view_front/features/search/presentation/providers/search_providers.dart';
 import 'package:re_view_front/features/search/presentation/view_models/search_results_state.dart';
 import 'package:re_view_front/features/search/presentation/widgets/search_results_body.dart';
+import 'package:re_view_front/l10n/generated/app_localizations.dart';
 
 import '../../../../helpers/pump_app.dart';
 
@@ -229,6 +230,73 @@ void main() {
         );
       },
     );
+
+    testWidgets('browser back restores filters after a URL replacement', (
+      tester,
+    ) async {
+      final updates = <MethodCall>[];
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.navigation, (
+        call,
+      ) async {
+        if (call.method == 'routeInformationUpdated') updates.add(call);
+        return null;
+      });
+      addTearDown(
+        () =>
+            messenger.setMockMethodCallHandler(SystemChannels.navigation, null),
+      );
+
+      await pumpSearch(tester, filters: {'rti': '80', 'view': 'list'});
+      final previous = router.routeInformationProvider.value;
+      expect(body(tester).products.map((product) => product.id), [1, 2]);
+
+      // Open a second search history entry for the same query, then change its sort.
+      updates.clear();
+      router.go(_location({'rti': '50'}));
+      await tester.pumpAndSettle();
+      expect(body(tester).selectedRtiMinimum, 50);
+      expect(updates, isNotEmpty);
+      expect(updates.last.arguments['replace'], isFalse);
+      updates.clear();
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(SearchResultsBody)),
+      );
+      final sort = find.text(l10n.searchSortPriceHigh);
+      await tester.ensureVisible(sort);
+      await tester.tap(sort);
+      await tester.pumpAndSettle();
+      expect(body(tester).products.map((product) => product.id), [2, 3, 1]);
+      expect(params()['order'], 'priceHigh');
+      expect(updates, isNotEmpty);
+      expect(updates.last.arguments['replace'], isTrue);
+      expect(
+        Uri.parse(
+          updates.last.arguments['uri'] as String,
+        ).queryParameters['order'],
+        'priceHigh',
+      );
+
+      // The browser reports its previous History API entry on this channel.
+      await messenger.handlePlatformMessage(
+        SystemChannels.navigation.name,
+        SystemChannels.navigation.codec.encodeMethodCall(
+          MethodCall('pushRouteInformation', {
+            'location': previous.uri.toString(),
+            'state': previous.state,
+          }),
+        ),
+        (_) {},
+      );
+      await tester.pumpAndSettle();
+
+      expect(router.routeInformationProvider.value.uri, previous.uri);
+      expect(body(tester).selectedRtiMinimum, 80);
+      expect(body(tester).viewMode, SearchViewMode.list);
+      expect(body(tester).sortOption, SearchSortOption.accuracy);
+      expect(body(tester).products.map((product) => product.id), [1, 2]);
+      expect(repository.requests, 1);
+    });
 
     testWidgets(
       'ignores invalid paging values and clamps an out-of-range RTI',
