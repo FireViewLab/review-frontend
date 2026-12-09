@@ -80,7 +80,7 @@ class _OfficialBadge extends StatelessWidget {
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: AppColors.primary,
             fontWeight: FontWeight.w800,
-            fontSize: 11,
+            fontSize: AppFontSize.labelSmall,
           ),
         ),
       ),
@@ -238,7 +238,7 @@ class _SpecChipItem extends StatelessWidget {
                     chip.subtitle,
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: AppColors.textSecondary,
-                      fontSize: 11,
+                      fontSize: AppFontSize.labelSmall,
                     ),
                   ),
               ],

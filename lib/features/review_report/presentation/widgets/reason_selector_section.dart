@@ -76,7 +76,7 @@ class ReasonSelectorSection extends StatelessWidget {
                             context,
                           ).adminSelectedCount(selectedReasons.length),
                           style: const TextStyle(
-                            fontSize: 11,
+                            fontSize: AppFontSize.labelSmall,
                             fontWeight: FontWeight.w800,
                             color: AppColors.primary,
                           ),

@@ -174,7 +174,7 @@ class RtiReviewAuthorRow extends StatelessWidget {
                       AppLocalizations.of(context).detailVerified,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: AppColors.primary,
-                        fontSize: 11,
+                        fontSize: AppFontSize.labelSmall,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -234,7 +234,7 @@ class RtiPlatformBadge extends StatelessWidget {
         platform,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
           color: color,
-          fontSize: 11,
+          fontSize: AppFontSize.labelSmall,
           fontWeight: FontWeight.w700,
         ),
       ),

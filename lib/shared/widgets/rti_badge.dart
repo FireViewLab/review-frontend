@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/core/analysis/analysis_display.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/presentation/analysis_formatters.dart';
@@ -68,10 +69,16 @@ class RtiBadge extends StatelessWidget {
         AppSpacing.xxs,
         14.0,
         AppSpacing.xxs,
-        large ? 15.0 : 12.0,
+        large ? 15.0 : AppFontSize.caption,
       ),
-      RtiBadgeStyle.review => (7.0, 3.0, 11.0, 3.0, large ? 14.0 : 11.0),
-      RtiBadgeStyle.summary => (10.0, 5.0, 13.0, 5.0, 12.0),
+      RtiBadgeStyle.review => (
+        7.0,
+        3.0,
+        11.0,
+        3.0,
+        large ? AppFontSize.bodyMedium : AppFontSize.labelSmall,
+      ),
+      RtiBadgeStyle.summary => (10.0, 5.0, 13.0, 5.0, AppFontSize.caption),
     };
     final gradeGap = summary ? 6.0 : 4.0;
     final badge = DecoratedBox(
@@ -131,7 +138,7 @@ class RtiBadge extends StatelessWidget {
                             grade,
                             style: textTheme.labelSmall?.copyWith(
                               color: badgeColor,
-                              fontSize: 11,
+                              fontSize: AppFontSize.labelSmall,
                               fontWeight: FontWeight.w600,
                             ),
                           ),

@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/widgets/app_network_image.dart';
 import 'package:re_view_front/shared/widgets/image_preview_dialog.dart';
@@ -380,7 +381,7 @@ class _IndexIndicator extends StatelessWidget {
           '$current / $total',
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 11,
+            fontSize: AppFontSize.labelSmall,
             fontWeight: FontWeight.w700,
           ),
         ),
