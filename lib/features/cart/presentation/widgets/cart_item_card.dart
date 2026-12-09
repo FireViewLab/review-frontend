@@ -148,7 +148,7 @@ class _BadgeChip extends StatelessWidget {
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: AppColors.onPrimary,
             fontWeight: FontWeight.w900,
-            fontSize: 11,
+            fontSize: AppFontSize.labelSmall,
           ),
         ),
       ),
@@ -184,7 +184,7 @@ class _ProductInfo extends ConsumerWidget {
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppColors.textSecondary,
                     fontWeight: FontWeight.w800,
-                    fontSize: 11,
+                    fontSize: AppFontSize.labelSmall,
                   ),
                 ),
               if (item.badge != null) _BadgeChip(label: item.badge!),
@@ -246,7 +246,7 @@ class _VariantChip extends StatelessWidget {
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: AppColors.textSecondary,
             fontWeight: FontWeight.w700,
-            fontSize: 11,
+            fontSize: AppFontSize.labelSmall,
           ),
         ),
       ),
@@ -291,7 +291,7 @@ class _PriceSection extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.error,
                   fontWeight: FontWeight.w700,
-                  fontSize: 11,
+                  fontSize: AppFontSize.labelSmall,
                 ),
               ),
             ],
@@ -421,7 +421,7 @@ class _ShippingInfo extends StatelessWidget {
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w900,
-                      fontSize: 11,
+                      fontSize: AppFontSize.labelSmall,
                     ),
                   ),
                 ),
@@ -438,7 +438,7 @@ class _ShippingInfo extends StatelessWidget {
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textSecondary,
               fontWeight: FontWeight.w600,
-              fontSize: 11,
+              fontSize: AppFontSize.labelSmall,
             ),
           ),
         ],
@@ -460,7 +460,7 @@ class _ShippingInfo extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.warning,
                   fontWeight: FontWeight.w700,
-                  fontSize: 11,
+                  fontSize: AppFontSize.labelSmall,
                 ),
               ),
             ],
@@ -539,7 +539,7 @@ class _ActionButton extends StatelessWidget {
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: AppColors.textSecondary,
                 fontWeight: FontWeight.w700,
-                fontSize: 11,
+                fontSize: AppFontSize.labelSmall,
               ),
             ),
           ],

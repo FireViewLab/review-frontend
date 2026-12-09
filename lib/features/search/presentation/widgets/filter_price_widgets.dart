@@ -161,7 +161,7 @@ class RangeEndpoint extends StatelessWidget {
       style: Theme.of(context).textTheme.labelSmall?.copyWith(
         color: AppColors.textPrimary,
         fontWeight: FontWeight.w800,
-        fontSize: 11,
+        fontSize: AppFontSize.labelSmall,
       ),
     );
   }

@@ -7,6 +7,7 @@ import 'package:re_view_front/shared/widgets/product_card_layout.dart';
 import 'package:go_router/go_router.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/search/domain/entities/search_result_product.dart';
 import 'package:re_view_front/shared/presentation/product_formatters.dart';
 import 'package:re_view_front/shared/widgets/app_network_image.dart';
@@ -121,7 +122,7 @@ class _SearchProductCardState extends ConsumerState<SearchProductCard> {
                               ?.copyWith(
                                 color: AppColors.textSecondary,
                                 fontWeight: FontWeight.w800,
-                                fontSize: 11,
+                                fontSize: AppFontSize.labelSmall,
                               ),
                         ),
                       if (product.subCategory?.isNotEmpty ?? false)

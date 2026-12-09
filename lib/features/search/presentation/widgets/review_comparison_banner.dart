@@ -350,7 +350,7 @@ class BannerMetric extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textSecondary,
                   fontWeight: FontWeight.w700,
-                  fontSize: 11,
+                  fontSize: AppFontSize.labelSmall,
                 ),
               ),
             ],
