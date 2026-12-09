@@ -6,6 +6,7 @@ import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 import 'package:shimmer/shimmer.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/product_analysis_result.dart';
 import 'package:re_view_front/features/product_detail/presentation/formatters/analysis_trend_period.dart';
 import 'package:re_view_front/features/product_detail/presentation/widgets/analysis_report/analysis_report_trend_chart.dart';
@@ -79,7 +80,7 @@ class AnalysisReportTrendSectionState
                       l10n.detailTrendDescription,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: AppColors.textSecondary,
-                        fontSize: 11,
+                        fontSize: AppFontSize.labelSmall,
                       ),
                     ),
                   ],
@@ -309,7 +310,7 @@ class AnalysisReportLegendDot extends StatelessWidget {
             label,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textSecondary,
-              fontSize: 11,
+              fontSize: AppFontSize.labelSmall,
             ),
           ),
         ),
@@ -346,7 +347,7 @@ class AnalysisReportLegendDash extends StatelessWidget {
             label,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
               color: AppColors.textSecondary,
-              fontSize: 11,
+              fontSize: AppFontSize.labelSmall,
             ),
           ),
         ),

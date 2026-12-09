@@ -90,7 +90,7 @@ class _GuideRow extends StatelessWidget {
                 subtitle,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textSecondary,
-                  fontSize: 11,
+                  fontSize: AppFontSize.labelSmall,
                   height: 1.4,
                 ),
               ),

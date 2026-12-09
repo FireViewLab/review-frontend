@@ -313,7 +313,7 @@ class _AttachmentBox extends StatelessWidget {
                     AppLocalizations.of(context).reportAttachmentLimits(10, 4),
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: AppColors.textTertiary,
-                      fontSize: 11,
+                      fontSize: AppFontSize.labelSmall,
                     ),
                   ),
                 ],
@@ -401,7 +401,7 @@ class _AttachmentRow extends StatelessWidget {
                   _formatSize(file.size),
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AppColors.textTertiary,
-                    fontSize: 11,
+                    fontSize: AppFontSize.labelSmall,
                   ),
                 ),
               ],

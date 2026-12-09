@@ -7,6 +7,7 @@ import 'package:re_view_front/features/settings/domain/entities/settings_data.da
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/product_review.dart';
 import 'package:re_view_front/features/product_detail/presentation/widgets/review_rti_analysis_dialog.dart';
 import 'package:re_view_front/shared/presentation/product_formatters.dart';
@@ -239,7 +240,7 @@ class _ReviewHeader extends StatelessWidget {
               : '${review.createdAt} · ${review.platform}',
           style: labelStyle?.copyWith(
             color: AppColors.textSecondary,
-            fontSize: 11,
+            fontSize: AppFontSize.labelSmall,
           ),
         ),
       ],
@@ -350,7 +351,7 @@ class _VerifiedBadge extends StatelessWidget {
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: AppColors.primary,
             fontWeight: FontWeight.w800,
-            fontSize: 11,
+            fontSize: AppFontSize.labelSmall,
           ),
         ),
       ),
@@ -379,7 +380,7 @@ class _ReasonChip extends StatelessWidget {
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: color,
             fontWeight: FontWeight.w700,
-            fontSize: 11,
+            fontSize: AppFontSize.labelSmall,
           ),
         ),
       ),

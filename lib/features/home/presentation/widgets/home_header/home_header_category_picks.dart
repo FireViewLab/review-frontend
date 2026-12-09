@@ -4,6 +4,7 @@ import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/category/domain/entities/product_category_master.dart';
 import 'package:re_view_front/features/category/domain/entities/product_category_resolver.dart';
 import 'package:re_view_front/features/home/presentation/data/home_content.dart';
@@ -199,7 +200,7 @@ class HomeHeaderCategoryPickCard extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w900,
-                  fontSize: 11,
+                  fontSize: AppFontSize.labelSmall,
                 ),
               ),
               const SizedBox(height: AppSpacing.xxs),
@@ -230,7 +231,7 @@ class HomeHeaderCategoryPickCard extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.w800,
-                  fontSize: 11,
+                  fontSize: AppFontSize.labelSmall,
                 ),
               ),
               const SizedBox(height: 2),
@@ -246,7 +247,7 @@ class HomeHeaderCategoryPickCard extends StatelessWidget {
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w700,
-                        fontSize: 11,
+                        fontSize: AppFontSize.labelSmall,
                       ),
                     ),
                   ),
@@ -255,7 +256,7 @@ class HomeHeaderCategoryPickCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w900,
-                      fontSize: 11,
+                      fontSize: AppFontSize.labelSmall,
                     ),
                   ),
                 ],

@@ -3,6 +3,7 @@ import 'package:re_view_front/app/theme/app_motion.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/shared/widgets/touch_hover_feedback.dart';
 
 enum ReportStep { target, reason, detail, submit }
@@ -200,7 +201,7 @@ class _StepItemState extends State<_StepItem> with TouchHoverFeedback {
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: subtitleColor,
-                        fontSize: 11,
+                        fontSize: AppFontSize.labelSmall,
                       ),
                     ),
                   ],

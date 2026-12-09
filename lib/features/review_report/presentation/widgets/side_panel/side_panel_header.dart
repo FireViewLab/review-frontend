@@ -3,6 +3,7 @@ import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 
 class SidePanelHeader extends StatelessWidget {
   const SidePanelHeader({
@@ -46,7 +47,7 @@ class SidePanelHeader extends StatelessWidget {
               child: Text(
                 reportLabel(AppLocalizations.of(context), badgeLabel),
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: AppFontSize.labelSmall,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textSecondary,
                 ),

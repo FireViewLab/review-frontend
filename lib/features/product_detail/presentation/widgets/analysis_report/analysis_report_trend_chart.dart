@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart' show listEquals;
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:re_view_front/features/product_detail/presentation/formatters/analysis_trend_period.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 
 // Chart Widget
 class AnalysisReportTrendChart extends StatelessWidget {
@@ -61,7 +62,10 @@ class AnalysisReportTrendChartPainter extends CustomPainter {
     final gridPaint = Paint()
       ..color = AppColors.border
       ..strokeWidth = 1;
-    const labelStyle = TextStyle(color: AppColors.textTertiary, fontSize: 11);
+    const labelStyle = TextStyle(
+      color: AppColors.textTertiary,
+      fontSize: AppFontSize.labelSmall,
+    );
 
     for (var i = 0; i <= 4; i++) {
       final y = chartTop + chartH * (1 - i / 4);

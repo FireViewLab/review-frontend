@@ -134,7 +134,7 @@ class _Thumbnail extends StatelessWidget {
             style: TextStyle(
               fontWeight: FontWeight.w700,
               color: color,
-              fontSize: 11,
+              fontSize: AppFontSize.labelSmall,
               height: 1,
             ),
           ),

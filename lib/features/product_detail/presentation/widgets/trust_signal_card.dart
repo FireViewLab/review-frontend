@@ -3,6 +3,7 @@ import 'package:re_view_front/shared/presentation/review_evidence_formatter.dart
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/product_detail/domain/entities/product_detail.dart';
 
 class TrustSignalCard extends StatelessWidget {
@@ -108,7 +109,7 @@ class _SignalRow extends StatelessWidget {
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 color: color,
                 fontWeight: FontWeight.w800,
-                fontSize: 11,
+                fontSize: AppFontSize.labelSmall,
               ),
             ),
           ),

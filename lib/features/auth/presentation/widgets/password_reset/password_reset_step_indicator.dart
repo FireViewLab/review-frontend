@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/features/auth/presentation/view_models/password_reset_state.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 
 class PasswordResetStepIndicator extends StatelessWidget {
   const PasswordResetStepIndicator({super.key, required this.currentStep});
@@ -76,7 +77,7 @@ class PasswordResetStepIndicator extends StatelessWidget {
             Text(
               steps[idx].$2,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: AppFontSize.labelSmall,
                 fontWeight: isActive ? FontWeight.w700 : FontWeight.w400,
                 color: labelColor,
               ),

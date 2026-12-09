@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/wishlist/domain/entities/wishlist_item.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
 
@@ -183,7 +184,7 @@ class _FilterChip extends StatelessWidget {
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: selected ? AppColors.error : AppColors.onPrimary,
                     fontWeight: FontWeight.w900,
-                    fontSize: 11,
+                    fontSize: AppFontSize.labelSmall,
                   ),
                 ),
               ),

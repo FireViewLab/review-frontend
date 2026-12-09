@@ -91,7 +91,7 @@ class AdminKpiCard extends StatelessWidget {
                     child: Text(
                       helper!,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: AppFontSize.labelSmall,
                         color: AppColors.textTertiary,
                       ),
                       overflow: TextOverflow.ellipsis,

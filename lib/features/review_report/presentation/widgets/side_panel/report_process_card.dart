@@ -88,7 +88,7 @@ class _ProcessRow extends StatelessWidget {
             style: const TextStyle(
               color: AppColors.primary,
               fontWeight: FontWeight.w800,
-              fontSize: 11,
+              fontSize: AppFontSize.labelSmall,
             ),
           ),
         ),
@@ -110,7 +110,7 @@ class _ProcessRow extends StatelessWidget {
                 subtitle,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                   color: AppColors.textSecondary,
-                  fontSize: 11,
+                  fontSize: AppFontSize.labelSmall,
                   height: 1.4,
                 ),
               ),

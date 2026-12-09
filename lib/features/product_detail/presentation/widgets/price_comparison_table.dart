@@ -263,7 +263,7 @@ class _LowestBadge extends StatelessWidget {
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: AppColors.primary,
             fontWeight: FontWeight.w900,
-            fontSize: 11,
+            fontSize: AppFontSize.labelSmall,
           ),
         ),
       ),
@@ -305,7 +305,7 @@ class _BuyButton extends StatelessWidget {
           minimumSize: buttonSize,
           textStyle: labelStyle?.copyWith(
             fontWeight: FontWeight.w800,
-            fontSize: 11,
+            fontSize: AppFontSize.labelSmall,
           ),
           tapTargetSize: tapTarget,
           shape: shape,
@@ -323,7 +323,7 @@ class _BuyButton extends StatelessWidget {
         minimumSize: buttonSize,
         textStyle: labelStyle?.copyWith(
           fontWeight: FontWeight.w700,
-          fontSize: 11,
+          fontSize: AppFontSize.labelSmall,
         ),
         tapTargetSize: tapTarget,
         shape: shape,
