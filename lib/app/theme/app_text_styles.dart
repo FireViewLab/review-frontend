@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 
 abstract final class AppFontSize {
+  // Matches the Material 3 sizes inherited by AppTheme.light.
+  static const double labelSmall = 11;
+  static const double headlineLarge = 32;
+
   static const double caption = 12;
   static const double bodyMedium = 14;
   static const double bodyLarge = 16;

@@ -327,7 +327,7 @@ class _SidebarProfileCard extends StatelessWidget {
                 Text(
                   profile.role,
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: AppFontSize.labelSmall,
                     color: AppColors.textSecondary,
                   ),
                   overflow: TextOverflow.ellipsis,

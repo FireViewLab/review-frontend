@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
+import 'package:re_view_front/app/theme/app_text_styles.dart';
 
 /// RTI/ATI 점수를 0~100 그라데이션 바와 마커로 표시하는 게이지.
 ///
@@ -85,7 +86,7 @@ class AdminScoreGauge extends StatelessWidget {
                 Text(
                   label,
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: AppFontSize.labelSmall,
                     color: AppColors.textTertiary,
                   ),
                 ),
