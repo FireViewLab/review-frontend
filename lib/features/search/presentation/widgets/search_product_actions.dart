@@ -116,7 +116,7 @@ class SearchProductWishlistButton extends ConsumerWidget {
             : AppColors.surface;
       }),
       foregroundColor: WidgetStateProperty.resolveWith((states) {
-        if (liked) return const Color(0xFFEF4444);
+        if (liked) return AppColors.favoriteActive;
         return states.contains(WidgetState.hovered)
             ? AppColors.primary
             : AppColors.textPrimary;
@@ -124,7 +124,7 @@ class SearchProductWishlistButton extends ConsumerWidget {
       side: WidgetStateProperty.resolveWith((states) {
         return BorderSide(
           color: liked
-              ? const Color(0xFFEF4444)
+              ? AppColors.favoriteActive
               : states.contains(WidgetState.hovered)
               ? AppColors.primary
               : AppColors.borderStrong,

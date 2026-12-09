@@ -185,7 +185,7 @@ class RtiReviewAuthorRow extends StatelessWidget {
                       i < review.rating.floor()
                           ? Icons.star
                           : Icons.star_border,
-                      color: const Color(0xFFF59E0B),
+                      color: AppColors.ratingStar,
                       size: 12,
                     ),
                   const SizedBox(width: AppSpacing.xs),
