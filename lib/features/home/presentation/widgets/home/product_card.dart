@@ -47,7 +47,7 @@ class ProductCard extends ConsumerWidget {
             border: Border.all(color: AppColors.border),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x0F0F172A),
+                color: AppColors.shadowMedium,
                 blurRadius: 18,
                 offset: Offset(0, 8),
               ),

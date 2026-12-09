@@ -9,6 +9,7 @@ abstract final class AppColors {
   static const background = Color(0xFFF8FAFC);
   static const surface = Colors.white;
   static const surfaceMuted = Color(0xFFF8FAFC);
+  static const surfaceInset = Color(0xFFF1F5F9);
   static const surfaceElevated = Color(0xFFFFFFFF);
 
   static const textPrimary = Color(0xFF111827);
@@ -30,6 +31,9 @@ abstract final class AppColors {
   static const infoSoft = Color(0xFFCFFAFE);
   static const noticeBorder = Color(0xFFCFE0FF);
 
+  static const shadowLowest = Color(0x080F172A);
+  static const shadowLow = Color(0x0D0F172A);
+  static const shadowMedium = Color(0x0F0F172A);
   static const overlay = Color(0x660F172A);
   static const shadow = Color(0x1A0F172A);
 }

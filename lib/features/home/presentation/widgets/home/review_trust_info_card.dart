@@ -17,7 +17,7 @@ class ReviewTrustInfoCard extends StatelessWidget {
         border: Border.all(color: AppColors.border),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x0D0F172A),
+            color: AppColors.shadowLow,
             blurRadius: 24,
             offset: Offset(0, 12),
           ),
