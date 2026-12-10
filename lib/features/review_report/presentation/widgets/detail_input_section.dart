@@ -408,6 +408,7 @@ class _AttachmentRow extends StatelessWidget {
             ),
           ),
           IconButton(
+            tooltip: AppLocalizations.of(context).reportRemoveAttachment,
             onPressed: onRemove,
             icon: const Icon(Icons.close, size: 16),
             color: AppColors.textTertiary,

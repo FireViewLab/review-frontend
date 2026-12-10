@@ -431,6 +431,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get adminSidebarTitle => '管理者';
 
   @override
+  String get adminCloseDetail => '詳細パネルを閉じる';
+
+  @override
   String get adminMenuDashboard => 'ダッシュボード';
 
   @override
@@ -1964,6 +1967,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authPassword => 'パスワード';
 
   @override
+  String get authShowPassword => 'パスワードを表示';
+
+  @override
+  String get authHidePassword => 'パスワードを非表示';
+
+  @override
   String get authPasswordHint => 'パスワードを入力してください';
 
   @override
@@ -3447,6 +3456,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reportChooseFiles => 'ファイルを選択';
 
   @override
+  String get reportRemoveAttachment => '添付ファイルを削除';
+
+  @override
   String get reportConsentsRequired => 'すべての同意項目を確認してください。';
 
   @override
@@ -4128,6 +4140,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cartDelete => '削除';
+
+  @override
+  String get cartIncreaseQuantity => '数量を増やす';
+
+  @override
+  String get cartDecreaseQuantity => '数量を減らす';
 
   @override
   String cartTrustLevel(String level) {

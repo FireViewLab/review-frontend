@@ -429,6 +429,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get adminSidebarTitle => '管理员';
 
   @override
+  String get adminCloseDetail => '关闭详情面板';
+
+  @override
   String get adminMenuDashboard => '仪表盘';
 
   @override
@@ -1950,6 +1953,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authPassword => '密码';
 
   @override
+  String get authShowPassword => '显示密码';
+
+  @override
+  String get authHidePassword => '隐藏密码';
+
+  @override
   String get authPasswordHint => '请输入密码';
 
   @override
@@ -3406,6 +3415,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reportChooseFiles => '选择文件';
 
   @override
+  String get reportRemoveAttachment => '移除附件';
+
+  @override
   String get reportConsentsRequired => '请确认所有同意事项。';
 
   @override
@@ -4069,6 +4081,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cartDelete => '删除';
+
+  @override
+  String get cartIncreaseQuantity => '增加数量';
+
+  @override
+  String get cartDecreaseQuantity => '减少数量';
 
   @override
   String cartTrustLevel(String level) {

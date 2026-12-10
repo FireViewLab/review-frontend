@@ -443,6 +443,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adminSidebarTitle => 'Admin';
 
   @override
+  String get adminCloseDetail => 'Close details panel';
+
+  @override
   String get adminMenuDashboard => 'Dashboard';
 
   @override
@@ -2038,6 +2041,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authPassword => 'Password';
 
   @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
   String get authPasswordHint => 'Enter your password';
 
   @override
@@ -3607,6 +3616,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportChooseFiles => 'Choose files';
 
   @override
+  String get reportRemoveAttachment => 'Remove attachment';
+
+  @override
   String get reportConsentsRequired => 'Please check all consent items.';
 
   @override
@@ -4301,6 +4313,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cartDelete => 'Delete';
+
+  @override
+  String get cartIncreaseQuantity => 'Increase quantity';
+
+  @override
+  String get cartDecreaseQuantity => 'Decrease quantity';
 
   @override
   String cartTrustLevel(String level) {

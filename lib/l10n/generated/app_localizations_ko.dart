@@ -431,6 +431,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get adminSidebarTitle => '관리자';
 
   @override
+  String get adminCloseDetail => '상세 패널 닫기';
+
+  @override
   String get adminMenuDashboard => '대시보드';
 
   @override
@@ -1970,6 +1973,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get authPassword => '비밀번호';
 
   @override
+  String get authShowPassword => '비밀번호 표시';
+
+  @override
+  String get authHidePassword => '비밀번호 숨기기';
+
+  @override
   String get authPasswordHint => '비밀번호를 입력하세요';
 
   @override
@@ -3450,6 +3459,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reportChooseFiles => '파일 선택';
 
   @override
+  String get reportRemoveAttachment => '첨부 파일 삭제';
+
+  @override
   String get reportConsentsRequired => '동의 항목을 모두 확인해주세요.';
 
   @override
@@ -4131,6 +4143,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cartDelete => '삭제';
+
+  @override
+  String get cartIncreaseQuantity => '수량 늘리기';
+
+  @override
+  String get cartDecreaseQuantity => '수량 줄이기';
 
   @override
   String cartTrustLevel(String level) {

@@ -164,12 +164,11 @@ class PasswordResetNewPasswordStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PasswordResetFieldLabel(
-          label: AppLocalizations.of(context).authNewPassword,
-        ),
+        PasswordResetFieldLabel(label: l10n.authNewPassword),
         const SizedBox(height: AppSpacing.xs),
         PasswordResetInputField(
           controller: newPasswordController,
@@ -178,6 +177,9 @@ class PasswordResetNewPasswordStep extends StatelessWidget {
           obscureText: obscureNewPassword,
           textInputAction: TextInputAction.next,
           trailing: IconButton(
+            tooltip: obscureNewPassword
+                ? l10n.authShowPassword
+                : l10n.authHidePassword,
             onPressed: onToggleNewPasswordVisibility,
             icon: Icon(
               obscureNewPassword
@@ -209,6 +211,9 @@ class PasswordResetNewPasswordStep extends StatelessWidget {
           textInputAction: TextInputAction.done,
           onSubmitted: (_) => onResetPassword?.call(),
           trailing: IconButton(
+            tooltip: obscureConfirmPassword
+                ? l10n.authShowPassword
+                : l10n.authHidePassword,
             onPressed: onToggleConfirmPasswordVisibility,
             icon: Icon(
               obscureConfirmPassword

@@ -330,6 +330,7 @@ class _QuantitySelector extends StatelessWidget {
       );
     }
 
+    final l10n = AppLocalizations.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.borderStrong),
@@ -340,6 +341,7 @@ class _QuantitySelector extends StatelessWidget {
         children: [
           _QtyButton(
             icon: Icons.remove,
+            tooltip: l10n.cartDecreaseQuantity,
             onPressed: quantity > 1 ? () => onChanged(quantity - 1) : null,
           ),
           Container(
@@ -360,6 +362,7 @@ class _QuantitySelector extends StatelessWidget {
           ),
           _QtyButton(
             icon: Icons.add,
+            tooltip: l10n.cartIncreaseQuantity,
             onPressed: quantity < maxQuantity
                 ? () => onChanged(quantity + 1)
                 : null,
@@ -371,9 +374,14 @@ class _QuantitySelector extends StatelessWidget {
 }
 
 class _QtyButton extends StatelessWidget {
-  const _QtyButton({required this.icon, required this.onPressed});
+  const _QtyButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
 
   final IconData icon;
+  final String tooltip;
   final VoidCallback? onPressed;
 
   @override
@@ -381,6 +389,7 @@ class _QtyButton extends StatelessWidget {
     return SizedBox.square(
       dimension: 32,
       child: IconButton(
+        tooltip: tooltip,
         padding: EdgeInsets.zero,
         icon: Icon(icon, size: 16),
         onPressed: onPressed,
