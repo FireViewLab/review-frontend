@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:re_view_front/app/theme/app_spacing.dart';
 import 'package:re_view_front/app/theme/app_text_styles.dart';
+import 'package:re_view_front/l10n/generated/app_localizations.dart';
 
 class AdminDetailPanel extends StatelessWidget {
   const AdminDetailPanel({
@@ -54,6 +55,7 @@ class AdminDetailPanel extends StatelessWidget {
                 ),
                 if (onClose != null)
                   IconButton(
+                    tooltip: AppLocalizations.of(context).adminCloseDetail,
                     icon: const Icon(Icons.close_rounded, size: 20),
                     color: AppColors.textSecondary,
                     onPressed: onClose,

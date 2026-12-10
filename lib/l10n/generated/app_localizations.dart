@@ -894,6 +894,12 @@ abstract class AppLocalizations {
   /// **'관리자'**
   String get adminSidebarTitle;
 
+  /// No description provided for @adminCloseDetail.
+  ///
+  /// In ko, this message translates to:
+  /// **'상세 패널 닫기'**
+  String get adminCloseDetail;
+
   /// 관리자 메뉴 — 대시보드
   ///
   /// In ko, this message translates to:
@@ -3798,6 +3804,18 @@ abstract class AppLocalizations {
   /// **'비밀번호'**
   String get authPassword;
 
+  /// No description provided for @authShowPassword.
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀번호 표시'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀번호 숨기기'**
+  String get authHidePassword;
+
   /// No description provided for @authPasswordHint.
   ///
   /// In ko, this message translates to:
@@ -6582,6 +6600,12 @@ abstract class AppLocalizations {
   /// **'파일 선택'**
   String get reportChooseFiles;
 
+  /// No description provided for @reportRemoveAttachment.
+  ///
+  /// In ko, this message translates to:
+  /// **'첨부 파일 삭제'**
+  String get reportRemoveAttachment;
+
   /// No description provided for @reportConsentsRequired.
   ///
   /// In ko, this message translates to:
@@ -7709,6 +7733,18 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'삭제'**
   String get cartDelete;
+
+  /// No description provided for @cartIncreaseQuantity.
+  ///
+  /// In ko, this message translates to:
+  /// **'수량 늘리기'**
+  String get cartIncreaseQuantity;
+
+  /// No description provided for @cartDecreaseQuantity.
+  ///
+  /// In ko, this message translates to:
+  /// **'수량 줄이기'**
+  String get cartDecreaseQuantity;
 
   /// No description provided for @cartTrustLevel.
   ///
