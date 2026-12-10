@@ -2814,6 +2814,161 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNavReviewRanking => 'Review ranking';
 
   @override
+  String get homeNavPets => 'Pets';
+
+  @override
+  String get homeQuickBeauty => 'Beauty';
+
+  @override
+  String get homeQuickAppliances => 'Appliances';
+
+  @override
+  String get homeQuickInterior => 'Decor';
+
+  @override
+  String get homeQuickFood => 'Food';
+
+  @override
+  String get homeQuickSports => 'Sports';
+
+  @override
+  String homeCategoryAllOption(String category) {
+    return 'View all $category';
+  }
+
+  @override
+  String get homeBenefitWelcomeCoupon => 'Welcome coupon';
+
+  @override
+  String get homeBenefitFree => 'Free';
+
+  @override
+  String get homeBenefitShippingCoupon => 'Shipping coupon';
+
+  @override
+  String get homeBenefitRewardPoints => 'Reward points';
+
+  @override
+  String get homeFallbackCheckNow => 'See now';
+
+  @override
+  String get homeFallbackViewDetails => 'View details';
+
+  @override
+  String get homeFallbackBrowse => 'Browse';
+
+  @override
+  String get homeFallbackLearnMore => 'Learn more';
+
+  @override
+  String get homeFallbackRtiPick => 'RTI pick';
+
+  @override
+  String get homeFallbackRtiStable => 'Stable RTI';
+
+  @override
+  String get homeFallbackSummerTitle => 'Get ready for summer';
+
+  @override
+  String get homeFallbackSummerEmphasis => 'Popular summer essentials';
+
+  @override
+  String get homeFallbackSummerDescription =>
+      'Trusted picks backed by real reviews';
+
+  @override
+  String get homeFallbackFreshFoodTitle => 'Taste the freshness';
+
+  @override
+  String get homeFallbackFreshFoodEmphasis => 'Farm-direct deals';
+
+  @override
+  String get homeFallbackFreshFoodDescription =>
+      'Start with fresh foods that earn consistently good reviews';
+
+  @override
+  String get homeFallbackBeautyTitle => 'Beauty picks with trusted reviews';
+
+  @override
+  String get homeFallbackBeautyEmphasis =>
+      'Shop without worrying about ads in reviews';
+
+  @override
+  String get homeFallbackBeautyDescription =>
+      'Beauty products with fewer repetitive or promotional reviews';
+
+  @override
+  String get homeFallbackPetTitle => 'Pet care essentials';
+
+  @override
+  String get homeFallbackPetEmphasis => 'Everyday picks backed by reviews';
+
+  @override
+  String get homeFallbackPetDescription =>
+      'Browse picks based on verified review trends';
+
+  @override
+  String get homeFallbackRiceCookerTitle => 'Cook better rice';
+
+  @override
+  String get homeFallbackRiceCookerEmphasis => 'Smart rice cooker picks';
+
+  @override
+  String get homeFallbackRiceCookerDescription =>
+      'Popular rice cookers backed by real reviews';
+
+  @override
+  String get homeFallbackCoffeeTitle => 'Start the day with fresh coffee';
+
+  @override
+  String get homeFallbackCoffeeEmphasis => 'Home coffee favorites';
+
+  @override
+  String get homeFallbackCoffeeDescription =>
+      'Coffee gear backed by real reviews';
+
+  @override
+  String get homeFallbackHumidifierTitle => 'For dry days';
+
+  @override
+  String get homeFallbackHumidifierEmphasis => 'Humidifiers for your home';
+
+  @override
+  String get homeFallbackHumidifierDescription =>
+      'Popular humidifiers backed by real reviews';
+
+  @override
+  String get homeFallbackVacuumTitle => 'Top-rated by reviewers';
+
+  @override
+  String get homeFallbackVacuumEmphasis => 'Cordless vacuum picks';
+
+  @override
+  String get homeFallbackVacuumDescription =>
+      'Popular vacuums backed by real reviews';
+
+  @override
+  String get homeFallbackPickAirPods => 'Apple AirPods Pro (2nd generation)';
+
+  @override
+  String get homeFallbackPickToner => 'Deepte Mist Toner';
+
+  @override
+  String get homeFallbackPickTuna => 'Dongwon Tuna, 150 g × 10 cans';
+
+  @override
+  String get homeFallbackPickVacuum => 'Dyson V15 Vacuum';
+
+  @override
+  String get homeFallbackCategoryElectronics => 'Electronics and appliances';
+
+  @override
+  String get homeFallbackCategoryGroceries => 'Groceries';
+
+  @override
+  String get homeFallbackCategoryHomeKitchen => 'Home and kitchen';
+
+  @override
   String get homePopularCategoriesNow => 'Trending categories';
 
   @override
@@ -4149,6 +4304,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String searchFormattedProductCount(String count) {
     return '$count products';
   }
+
+  @override
+  String get searchQuickFilterHighRti => 'RTI 80+';
 
   @override
   String searchQuickFilterAllCount(int count) {

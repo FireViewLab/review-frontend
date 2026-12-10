@@ -2699,6 +2699,152 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeNavReviewRanking => '리뷰랭킹';
 
   @override
+  String get homeNavPets => '반려동물';
+
+  @override
+  String get homeQuickBeauty => '뷰티';
+
+  @override
+  String get homeQuickAppliances => '가전';
+
+  @override
+  String get homeQuickInterior => '인테리어';
+
+  @override
+  String get homeQuickFood => '푸드';
+
+  @override
+  String get homeQuickSports => '스포츠';
+
+  @override
+  String homeCategoryAllOption(String category) {
+    return '$category 전체보기';
+  }
+
+  @override
+  String get homeBenefitWelcomeCoupon => '웰컴 쿠폰';
+
+  @override
+  String get homeBenefitFree => '무료';
+
+  @override
+  String get homeBenefitShippingCoupon => '배송 쿠폰';
+
+  @override
+  String get homeBenefitRewardPoints => '적립금';
+
+  @override
+  String get homeFallbackCheckNow => '지금 확인하기';
+
+  @override
+  String get homeFallbackViewDetails => '자세히 보기';
+
+  @override
+  String get homeFallbackBrowse => '둘러보기';
+
+  @override
+  String get homeFallbackLearnMore => '더 알아보기';
+
+  @override
+  String get homeFallbackRtiPick => 'RTI 추천';
+
+  @override
+  String get homeFallbackRtiStable => 'RTI 안정';
+
+  @override
+  String get homeFallbackSummerTitle => '리뷰가 증명하는 여름 준비';
+
+  @override
+  String get homeFallbackSummerEmphasis => '쿨썸머 인기템 모음';
+
+  @override
+  String get homeFallbackSummerDescription => '실사용 리뷰로 고른 믿을 수 있는 선택';
+
+  @override
+  String get homeFallbackFreshFoodTitle => '신선함이 다르다';
+
+  @override
+  String get homeFallbackFreshFoodEmphasis => '산지 직송 특가';
+
+  @override
+  String get homeFallbackFreshFoodDescription => '리뷰 흐름이 안정적인 신선 식품을 먼저 확인하세요';
+
+  @override
+  String get homeFallbackBeautyTitle => '리뷰 신뢰도 높은 뷰티템';
+
+  @override
+  String get homeFallbackBeautyEmphasis => '광고성 리뷰 걱정 없이';
+
+  @override
+  String get homeFallbackBeautyDescription => '반복 패턴과 광고 신호를 낮춘 뷰티 상품 흐름';
+
+  @override
+  String get homeFallbackPetTitle => '반려생활 필수템 모음';
+
+  @override
+  String get homeFallbackPetEmphasis => '리뷰로 고른 생활템';
+
+  @override
+  String get homeFallbackPetDescription => '검증된 리뷰 흐름을 기준으로 탐색하세요';
+
+  @override
+  String get homeFallbackRiceCookerTitle => '더 맛있는 밥을 위한';
+
+  @override
+  String get homeFallbackRiceCookerEmphasis => '스마트 전기밥솥 추천';
+
+  @override
+  String get homeFallbackRiceCookerDescription => '실사용 리뷰로 검증된 인기 전기밥솥 모음';
+
+  @override
+  String get homeFallbackCoffeeTitle => '향기로운 하루의 시작';
+
+  @override
+  String get homeFallbackCoffeeEmphasis => '홈카페 인기 아이템';
+
+  @override
+  String get homeFallbackCoffeeDescription => '실사용 리뷰로 검증된 커피 용품 모음';
+
+  @override
+  String get homeFallbackHumidifierTitle => '건조한 일상에';
+
+  @override
+  String get homeFallbackHumidifierEmphasis => '촉촉함을 더하는 가습기';
+
+  @override
+  String get homeFallbackHumidifierDescription => '실사용 리뷰로 검증된 인기 가습기 모음';
+
+  @override
+  String get homeFallbackVacuumTitle => '리뷰가 선택한';
+
+  @override
+  String get homeFallbackVacuumEmphasis => '무선 청소기 추천';
+
+  @override
+  String get homeFallbackVacuumDescription => '실사용 리뷰로 검증된 인기 청소기 모음';
+
+  @override
+  String get homeFallbackPickAirPods => '애플 에어팟 프로 2세대';
+
+  @override
+  String get homeFallbackPickToner => '딥티 미스트 토너';
+
+  @override
+  String get homeFallbackPickTuna => '동원참치 150g 10캔';
+
+  @override
+  String get homeFallbackPickVacuum => '다이슨 V15 청소기';
+
+  @override
+  String get homeFallbackCategoryElectronics => '디지털/가전';
+
+  @override
+  String get homeFallbackCategoryGroceries => '식품';
+
+  @override
+  String get homeFallbackCategoryHomeKitchen => '생활/주방';
+
+  @override
   String get homePopularCategoriesNow => '지금 인기 카테고리';
 
   @override
@@ -3981,6 +4127,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String searchFormattedProductCount(String count) {
     return '$count개 상품';
   }
+
+  @override
+  String get searchQuickFilterHighRti => 'RTI 80+';
 
   @override
   String searchQuickFilterAllCount(int count) {

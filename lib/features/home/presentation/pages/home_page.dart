@@ -79,6 +79,8 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final benefitItems = localizedHomeBenefits(l10n);
     final useWideCommerceGrid = context.viewportSize.width >= 1120;
     final isLoggedIn = ref.watch(isLoggedInProvider);
     final catalog = ref.watch(homeCatalogProvider);
@@ -151,7 +153,11 @@ class _HomePageState extends ConsumerState<HomePage> {
               key: _heroKey,
               delay: 0,
               child: HeroBannerCarousel(
-                items: registeredBanners.isEmpty ? banners : registeredBanners,
+                items: registeredBanners.isNotEmpty
+                    ? registeredBanners
+                    : l10n.localeName == 'ko'
+                    ? banners
+                    : localizedHomeBanners(l10n),
                 onBannerPressed: _handleBannerPressed,
               ),
             ),

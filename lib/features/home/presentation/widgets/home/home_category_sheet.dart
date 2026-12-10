@@ -93,7 +93,7 @@ class _CategoryBranch extends StatelessWidget {
       children: [
         ListTile(
           title: Text(
-            '${category.label} ${AppLocalizations.of(context).homeViewAll}',
+            AppLocalizations.of(context).homeCategoryAllOption(category.label),
           ),
           onTap: () => onSelected(category),
         ),
