@@ -47,7 +47,7 @@ class ProductCard extends ConsumerWidget {
             border: Border.all(color: AppColors.border),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x0F0F172A),
+                color: AppColors.shadowMedium,
                 blurRadius: 18,
                 offset: Offset(0, 8),
               ),
@@ -127,7 +127,7 @@ class ProductCard extends ConsumerWidget {
                               product.ratingLabel != "-")
                             const Icon(
                               Icons.star,
-                              color: Color(0xFFF59E0B),
+                              color: AppColors.ratingStar,
                               size: 16,
                             ),
                           const SizedBox(width: AppSpacing.xxs),
@@ -278,7 +278,7 @@ class _HeartButtonState extends ConsumerState<_HeartButton>
               liked ? Icons.favorite : Icons.favorite_border,
               key: ValueKey(liked),
               size: 20,
-              color: liked ? const Color(0xFFEF4444) : AppColors.textPrimary,
+              color: liked ? AppColors.favoriteActive : AppColors.textPrimary,
             ),
           ),
         ),

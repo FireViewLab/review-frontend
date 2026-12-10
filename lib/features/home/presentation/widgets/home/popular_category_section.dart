@@ -69,7 +69,7 @@ class PopularCategorySection extends StatelessWidget {
                           child: Container(
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF1F5F9),
+                              color: AppColors.surfaceInset,
                               borderRadius: AppRadius.large,
                             ),
                             child: Icon(
@@ -127,7 +127,7 @@ class _PopularCategoryEmptyState extends StatelessWidget {
               height: 42,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: AppColors.surfaceInset,
                 borderRadius: BorderRadius.circular(14),
               ),
               child: const Icon(

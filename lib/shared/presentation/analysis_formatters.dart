@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:re_view_front/app/theme/app_colors.dart';
 import 'package:intl/intl.dart';
 import 'package:re_view_front/core/analysis/analysis_display.dart';
 import 'package:re_view_front/l10n/generated/app_localizations.dart';
@@ -39,8 +40,8 @@ extension AnalysisFormatting on AnalysisDisplay {
       ? const Color(0xFF64748B)
       : switch (level?.toUpperCase()) {
           'SAFE' => const Color(0xFF22C55E),
-          'WARN' || 'SUSPICIOUS' => const Color(0xFFF59E0B),
-          'DANGER' => const Color(0xFFEF4444),
+          'WARN' || 'SUSPICIOUS' => AppColors.reviewRiskWarning,
+          'DANGER' => AppColors.reviewRiskDanger,
           _ => const Color(0xFF64748B),
         };
 }

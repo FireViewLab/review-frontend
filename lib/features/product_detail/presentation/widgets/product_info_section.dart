@@ -110,7 +110,7 @@ class _RatingRow extends StatelessWidget {
                       : (i < detail.avgRating!
                             ? Icons.star_half
                             : Icons.star_border),
-                  color: const Color(0xFFF59E0B),
+                  color: AppColors.ratingStar,
                   size: 16,
                 ),
               const SizedBox(width: AppSpacing.xxs),

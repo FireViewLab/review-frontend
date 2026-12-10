@@ -229,7 +229,7 @@ class _ReviewHeader extends StatelessWidget {
             for (var i = 0; i < 5; i++)
               Icon(
                 i < review.rating ? Icons.star : Icons.star_border,
-                color: const Color(0xFFF59E0B),
+                color: AppColors.ratingStar,
                 size: 13,
               ),
           ],

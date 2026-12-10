@@ -24,7 +24,7 @@ class WishlistSummaryCard extends StatelessWidget {
         border: Border.all(color: AppColors.border),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x080F172A),
+            color: AppColors.shadowLowest,
             blurRadius: 14,
             offset: Offset(0, 4),
           ),

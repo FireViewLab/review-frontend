@@ -106,7 +106,7 @@ class _TrustSummaryCard extends StatelessWidget {
         border: Border.all(color: AppColors.border),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x0F0F172A),
+            color: AppColors.shadowMedium,
             blurRadius: 28,
             offset: Offset(0, 14),
           ),

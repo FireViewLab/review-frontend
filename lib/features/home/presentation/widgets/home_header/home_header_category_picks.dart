@@ -237,7 +237,7 @@ class HomeHeaderCategoryPickCard extends StatelessWidget {
               const SizedBox(height: 2),
               Row(
                 children: [
-                  const Icon(Icons.star, color: Color(0xFFF59E0B), size: 12),
+                  const Icon(Icons.star, color: AppColors.ratingStar, size: 12),
                   const SizedBox(width: 2),
                   Expanded(
                     child: Text(

@@ -50,7 +50,7 @@ class _SearchProductCardState extends ConsumerState<SearchProductCard> {
             BoxShadow(
               color: _hovered
                   ? const Color(0x302563EB)
-                  : const Color(0x080F172A),
+                  : AppColors.shadowLowest,
               blurRadius: _hovered ? 24 : 8,
               spreadRadius: _hovered ? 1 : 0,
               offset: Offset(0, _hovered ? 10 : 4),

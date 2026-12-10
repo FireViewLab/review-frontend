@@ -61,7 +61,7 @@ class FilterPanel extends StatelessWidget {
     return Material(
       color: AppColors.surface,
       elevation: 2,
-      shadowColor: const Color(0x080F172A),
+      shadowColor: AppColors.shadowLowest,
       shape: RoundedRectangleBorder(
         borderRadius: AppRadius.medium,
         side: const BorderSide(color: AppColors.border),

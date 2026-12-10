@@ -144,7 +144,7 @@ class AnalysisReportReviewRow extends StatelessWidget {
             (i) => Icon(
               i < review.rating.round() ? Icons.star : Icons.star_outline,
               size: 11,
-              color: const Color(0xFFF59E0B),
+              color: AppColors.ratingStar,
             ),
           ),
         ),

@@ -435,7 +435,7 @@ class _SuggestedProductTile extends StatelessWidget {
                 alignment: Alignment.center,
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: AppColors.surfaceInset,
                   borderRadius: AppRadius.medium,
                 ),
                 child: AppNetworkImage(
