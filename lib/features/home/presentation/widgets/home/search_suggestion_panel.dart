@@ -351,20 +351,16 @@ class _RecentSearchChip extends StatelessWidget {
                 ),
               ),
             ),
-            Tooltip(
-              message: removeLabel,
-              excludeFromSemantics: true,
-              child: SizedBox.square(
-                dimension: kMinInteractiveDimension,
-                child: IconButton(
-                  onPressed: onDeleted,
-                  padding: EdgeInsets.zero,
-                  icon: Icon(
-                    Icons.close,
-                    size: 14,
-                    color: AppColors.textTertiary,
-                    semanticLabel: removeLabel,
-                  ),
+            SizedBox.square(
+              dimension: kMinInteractiveDimension,
+              child: IconButton(
+                tooltip: removeLabel,
+                onPressed: onDeleted,
+                padding: EdgeInsets.zero,
+                icon: const Icon(
+                  Icons.close,
+                  size: 14,
+                  color: AppColors.textTertiary,
                 ),
               ),
             ),

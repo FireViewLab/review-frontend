@@ -493,23 +493,21 @@ class ViewModeButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: tooltip,
-      child: SizedBox.square(
-        dimension: 32,
-        child: IconButton(
-          onPressed: onPressed,
-          style: IconButton.styleFrom(
-            backgroundColor: selected
-                ? AppColors.primaryLight
-                : AppColors.surface,
-            foregroundColor: selected
-                ? AppColors.primary
-                : AppColors.textSecondary,
-            shape: RoundedRectangleBorder(borderRadius: AppRadius.small),
-          ),
-          icon: Icon(icon, size: 17),
+    return SizedBox.square(
+      dimension: 32,
+      child: IconButton(
+        tooltip: tooltip,
+        onPressed: onPressed,
+        style: IconButton.styleFrom(
+          backgroundColor: selected
+              ? AppColors.primaryLight
+              : AppColors.surface,
+          foregroundColor: selected
+              ? AppColors.primary
+              : AppColors.textSecondary,
+          shape: RoundedRectangleBorder(borderRadius: AppRadius.small),
         ),
+        icon: Icon(icon, size: 17),
       ),
     );
   }
