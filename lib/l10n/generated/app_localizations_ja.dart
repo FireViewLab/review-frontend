@@ -2695,6 +2695,152 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeNavReviewRanking => 'レビューランキング';
 
   @override
+  String get homeNavPets => 'ペット';
+
+  @override
+  String get homeQuickBeauty => '美容';
+
+  @override
+  String get homeQuickAppliances => '家電';
+
+  @override
+  String get homeQuickInterior => 'インテリア';
+
+  @override
+  String get homeQuickFood => '食品';
+
+  @override
+  String get homeQuickSports => 'スポーツ';
+
+  @override
+  String homeCategoryAllOption(String category) {
+    return '$categoryをすべて見る';
+  }
+
+  @override
+  String get homeBenefitWelcomeCoupon => 'ウェルカムクーポン';
+
+  @override
+  String get homeBenefitFree => '無料';
+
+  @override
+  String get homeBenefitShippingCoupon => '送料クーポン';
+
+  @override
+  String get homeBenefitRewardPoints => 'ポイント';
+
+  @override
+  String get homeFallbackCheckNow => '今すぐチェック';
+
+  @override
+  String get homeFallbackViewDetails => '詳しく見る';
+
+  @override
+  String get homeFallbackBrowse => '見てみる';
+
+  @override
+  String get homeFallbackLearnMore => 'もっと見る';
+
+  @override
+  String get homeFallbackRtiPick => 'RTIおすすめ';
+
+  @override
+  String get homeFallbackRtiStable => '安定したRTI';
+
+  @override
+  String get homeFallbackSummerTitle => 'レビューで選ぶ夏支度';
+
+  @override
+  String get homeFallbackSummerEmphasis => '夏の人気アイテム';
+
+  @override
+  String get homeFallbackSummerDescription => '実際の使用レビューで選んだ安心のアイテム';
+
+  @override
+  String get homeFallbackFreshFoodTitle => 'ひと味違う鮮度';
+
+  @override
+  String get homeFallbackFreshFoodEmphasis => '産地直送のお買い得品';
+
+  @override
+  String get homeFallbackFreshFoodDescription => 'レビュー評価が安定した生鮮食品をチェック';
+
+  @override
+  String get homeFallbackBeautyTitle => '信頼できるレビューの美容アイテム';
+
+  @override
+  String get homeFallbackBeautyEmphasis => '広告レビューを気にせず選べる';
+
+  @override
+  String get homeFallbackBeautyDescription => '繰り返しや宣伝の傾向が少ないレビューの美容商品';
+
+  @override
+  String get homeFallbackPetTitle => 'ペットとの暮らしの必需品';
+
+  @override
+  String get homeFallbackPetEmphasis => 'レビューで選ぶ日用品';
+
+  @override
+  String get homeFallbackPetDescription => '検証済みのレビュー傾向をもとに探せます';
+
+  @override
+  String get homeFallbackRiceCookerTitle => 'もっとおいしいご飯のために';
+
+  @override
+  String get homeFallbackRiceCookerEmphasis => 'スマート炊飯器のおすすめ';
+
+  @override
+  String get homeFallbackRiceCookerDescription => '実際の使用レビューで選んだ人気炊飯器';
+
+  @override
+  String get homeFallbackCoffeeTitle => '香り豊かな一日の始まり';
+
+  @override
+  String get homeFallbackCoffeeEmphasis => 'おうちカフェの人気アイテム';
+
+  @override
+  String get homeFallbackCoffeeDescription => '実際の使用レビューで選んだコーヒー用品';
+
+  @override
+  String get homeFallbackHumidifierTitle => '乾燥が気になる毎日に';
+
+  @override
+  String get homeFallbackHumidifierEmphasis => 'うるおいを届ける加湿器';
+
+  @override
+  String get homeFallbackHumidifierDescription => '実際の使用レビューで選んだ人気加湿器';
+
+  @override
+  String get homeFallbackVacuumTitle => 'レビューで選ばれた';
+
+  @override
+  String get homeFallbackVacuumEmphasis => 'コードレス掃除機のおすすめ';
+
+  @override
+  String get homeFallbackVacuumDescription => '実際の使用レビューで選んだ人気掃除機';
+
+  @override
+  String get homeFallbackPickAirPods => 'Apple AirPods Pro（第2世代）';
+
+  @override
+  String get homeFallbackPickToner => 'ディープティー ミストトナー';
+
+  @override
+  String get homeFallbackPickTuna => '東遠ツナ缶 150g×10缶';
+
+  @override
+  String get homeFallbackPickVacuum => 'ダイソン V15 掃除機';
+
+  @override
+  String get homeFallbackCategoryElectronics => 'デジタル・家電';
+
+  @override
+  String get homeFallbackCategoryGroceries => '食品';
+
+  @override
+  String get homeFallbackCategoryHomeKitchen => '生活・キッチン';
+
+  @override
   String get homePopularCategoriesNow => '今人気のカテゴリー';
 
   @override

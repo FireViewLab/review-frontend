@@ -1,4 +1,3 @@
-import 'package:re_view_front/l10n/generated/app_localizations.dart';
 // ignore_for_file: use_key_in_widget_constructors
 
 import 'package:flutter/material.dart';
@@ -8,6 +7,8 @@ import 'package:re_view_front/app/theme/app_text_styles.dart';
 import 'package:re_view_front/features/category/domain/entities/product_category_master.dart';
 import 'package:re_view_front/features/category/domain/entities/product_category_resolver.dart';
 import 'package:re_view_front/features/home/presentation/data/home_content.dart';
+import 'package:re_view_front/l10n/generated/app_localizations.dart';
+import 'package:re_view_front/shared/presentation/product_formatters.dart';
 import 'package:re_view_front/shared/widgets/app_network_image.dart';
 import 'package:re_view_front/features/home/presentation/widgets/home_header/home_header_category_assets.dart';
 
@@ -23,6 +24,7 @@ class HomeHeaderPopularCategoryAndPickPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final categories = productCategoryTree.take(5).toList(growable: false);
+    final picks = _pickItems(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -100,15 +102,14 @@ class HomeHeaderPopularCategoryAndPickPreview extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (final item in _pickItems(context).take(4)) ...[
+              for (final item in picks) ...[
                 Expanded(
                   child: HomeHeaderCategoryPickCard(
                     item: item,
                     onTap: () => onCategorySelected(item.searchLabel),
                   ),
                 ),
-                if (item != _pickItems(context).take(4).last)
-                  const SizedBox(width: AppSpacing.xs),
+                if (item != picks.last) const SizedBox(width: AppSpacing.xs),
               ],
             ],
           ),
@@ -118,52 +119,55 @@ class HomeHeaderPopularCategoryAndPickPreview extends StatelessWidget {
   }
 
   List<HomeHeaderCategoryPickItem> _pickItems(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     if (products.isNotEmpty) {
       return [
         for (final product in products.take(4))
           HomeHeaderCategoryPickItem.product(
             product,
-            fallbackLabel: AppLocalizations.of(
-              context,
-            ).homeCategoryRecommendedLabel,
+            fallbackLabel: l10n.homeCategoryRecommendedLabel,
           ),
       ];
     }
 
-    return const [
+    return [
       HomeHeaderCategoryPickItem.fallback(
-        title: '애플 에어팟 프로 2세대',
-        categoryLabel: '디지털/가전',
+        title: l10n.homeFallbackPickAirPods,
+        searchLabel: '애플 에어팟 프로 2세대',
+        categoryLabel: l10n.homeFallbackCategoryElectronics,
         assetPath:
             'assets/images/categories/category_images/68_digital_video_audio_earphones.webp',
-        priceLabel: '359,000원',
+        priceLabel: localizedSearchPrice(l10n, 359000),
         ratingLabel: '4.8',
         rtiLabel: 'RTI 91',
       ),
       HomeHeaderCategoryPickItem.fallback(
-        title: '딥티 미스트 토너',
-        categoryLabel: '뷰티',
+        title: l10n.homeFallbackPickToner,
+        searchLabel: '딥티 미스트 토너',
+        categoryLabel: l10n.homeQuickBeauty,
         assetPath:
             'assets/images/categories/category_images/54_beauty_makeup_lipstick_blush.webp',
-        priceLabel: '28,000원',
+        priceLabel: localizedSearchPrice(l10n, 28000),
         ratingLabel: '4.9',
         rtiLabel: 'RTI 89',
       ),
       HomeHeaderCategoryPickItem.fallback(
-        title: '동원참치 150g 10캔',
-        categoryLabel: '식품',
+        title: l10n.homeFallbackPickTuna,
+        searchLabel: '동원참치 150g 10캔',
+        categoryLabel: l10n.homeFallbackCategoryGroceries,
         assetPath:
             'assets/images/categories/category_images/69_food_processed_ramen.webp',
-        priceLabel: '28,000원',
+        priceLabel: localizedSearchPrice(l10n, 28000),
         ratingLabel: '4.7',
         rtiLabel: 'RTI 90',
       ),
       HomeHeaderCategoryPickItem.fallback(
-        title: '다이슨 V15 청소기',
-        categoryLabel: '생활/주방',
+        title: l10n.homeFallbackPickVacuum,
+        searchLabel: '다이슨 V15 청소기',
+        categoryLabel: l10n.homeFallbackCategoryHomeKitchen,
         assetPath:
             'assets/images/categories/category_images/44_digital_life_appliance_air_purifier.webp',
-        priceLabel: '159,000원',
+        priceLabel: localizedSearchPrice(l10n, 159000),
         ratingLabel: '4.6',
         rtiLabel: 'RTI 92',
       ),
@@ -299,6 +303,7 @@ class HomeHeaderCategoryPickItem {
 
   const factory HomeHeaderCategoryPickItem.fallback({
     required String title,
+    required String searchLabel,
     required String categoryLabel,
     required String assetPath,
     required String priceLabel,
@@ -321,12 +326,13 @@ class HomeHeaderCategoryPickItem {
 class HomeHeaderFallbackCategoryPickItem extends HomeHeaderCategoryPickItem {
   const HomeHeaderFallbackCategoryPickItem({
     required super.title,
+    required super.searchLabel,
     required super.categoryLabel,
     required String assetPath,
     required super.priceLabel,
     required super.ratingLabel,
     required super.rtiLabel,
-  }) : super(imageUrl: assetPath, searchLabel: title);
+  }) : super(imageUrl: assetPath);
 }
 
 String _fallbackAssetPathForProduct(HomeProductData product) {

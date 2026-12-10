@@ -2671,6 +2671,152 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeNavReviewRanking => '评价排行';
 
   @override
+  String get homeNavPets => '宠物';
+
+  @override
+  String get homeQuickBeauty => '美妆';
+
+  @override
+  String get homeQuickAppliances => '家电';
+
+  @override
+  String get homeQuickInterior => '家居装饰';
+
+  @override
+  String get homeQuickFood => '食品';
+
+  @override
+  String get homeQuickSports => '运动';
+
+  @override
+  String homeCategoryAllOption(String category) {
+    return '查看全部$category';
+  }
+
+  @override
+  String get homeBenefitWelcomeCoupon => '迎新优惠券';
+
+  @override
+  String get homeBenefitFree => '免费';
+
+  @override
+  String get homeBenefitShippingCoupon => '运费优惠券';
+
+  @override
+  String get homeBenefitRewardPoints => '奖励积分';
+
+  @override
+  String get homeFallbackCheckNow => '立即查看';
+
+  @override
+  String get homeFallbackViewDetails => '查看详情';
+
+  @override
+  String get homeFallbackBrowse => '逛一逛';
+
+  @override
+  String get homeFallbackLearnMore => '了解更多';
+
+  @override
+  String get homeFallbackRtiPick => 'RTI 推荐';
+
+  @override
+  String get homeFallbackRtiStable => 'RTI 稳定';
+
+  @override
+  String get homeFallbackSummerTitle => '看评价，备好夏日用品';
+
+  @override
+  String get homeFallbackSummerEmphasis => '夏日人气好物';
+
+  @override
+  String get homeFallbackSummerDescription => '根据真实使用评价挑选的安心好物';
+
+  @override
+  String get homeFallbackFreshFoodTitle => '新鲜就是不一样';
+
+  @override
+  String get homeFallbackFreshFoodEmphasis => '产地直送特惠';
+
+  @override
+  String get homeFallbackFreshFoodDescription => '先看看评价表现稳定的生鲜食品';
+
+  @override
+  String get homeFallbackBeautyTitle => '评价可信的美妆好物';
+
+  @override
+  String get homeFallbackBeautyEmphasis => '选购不必担心广告评论';
+
+  @override
+  String get homeFallbackBeautyDescription => '重复评论和广告信号较少的美妆商品';
+
+  @override
+  String get homeFallbackPetTitle => '养宠必备好物';
+
+  @override
+  String get homeFallbackPetEmphasis => '根据评价挑选的日用品';
+
+  @override
+  String get homeFallbackPetDescription => '依据经核验的评价趋势选购';
+
+  @override
+  String get homeFallbackRiceCookerTitle => '煮出更香的米饭';
+
+  @override
+  String get homeFallbackRiceCookerEmphasis => '智能电饭煲推荐';
+
+  @override
+  String get homeFallbackRiceCookerDescription => '经真实使用评价验证的人气电饭煲';
+
+  @override
+  String get homeFallbackCoffeeTitle => '用咖啡香开启一天';
+
+  @override
+  String get homeFallbackCoffeeEmphasis => '家庭咖啡人气好物';
+
+  @override
+  String get homeFallbackCoffeeDescription => '经真实使用评价验证的咖啡用具';
+
+  @override
+  String get homeFallbackHumidifierTitle => '告别干燥日常';
+
+  @override
+  String get homeFallbackHumidifierEmphasis => '为家中增添湿润的加湿器';
+
+  @override
+  String get homeFallbackHumidifierDescription => '经真实使用评价验证的人气加湿器';
+
+  @override
+  String get homeFallbackVacuumTitle => '评价选出的好物';
+
+  @override
+  String get homeFallbackVacuumEmphasis => '无线吸尘器推荐';
+
+  @override
+  String get homeFallbackVacuumDescription => '经真实使用评价验证的人气吸尘器';
+
+  @override
+  String get homeFallbackPickAirPods => 'Apple AirPods Pro（第 2 代）';
+
+  @override
+  String get homeFallbackPickToner => 'Deepte 喷雾爽肤水';
+
+  @override
+  String get homeFallbackPickTuna => '东远金枪鱼罐头 150 克 × 10 罐';
+
+  @override
+  String get homeFallbackPickVacuum => '戴森 V15 吸尘器';
+
+  @override
+  String get homeFallbackCategoryElectronics => '数码家电';
+
+  @override
+  String get homeFallbackCategoryGroceries => '食品';
+
+  @override
+  String get homeFallbackCategoryHomeKitchen => '家居厨具';
+
+  @override
   String get homePopularCategoriesNow => '当前热门分类';
 
   @override

@@ -41,6 +41,12 @@ String homeNavItemLabel(BuildContext context, String item) {
     '베스트' => l10n.homeNavBest,
     '신상품' => l10n.homeNavNew,
     '리뷰랭킹' => l10n.homeNavReviewRanking,
+    '반려동물' => l10n.homeNavPets,
+    '뷰티' => l10n.homeQuickBeauty,
+    '가전' => l10n.homeQuickAppliances,
+    '인테리어' => l10n.homeQuickInterior,
+    '푸드' => l10n.homeQuickFood,
+    '스포츠' => l10n.homeQuickSports,
     '전체보기' => l10n.homeViewAll,
     _ => item,
   };

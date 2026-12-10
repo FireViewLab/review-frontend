@@ -5160,6 +5160,294 @@ abstract class AppLocalizations {
   /// **'리뷰랭킹'**
   String get homeNavReviewRanking;
 
+  /// No description provided for @homeNavPets.
+  ///
+  /// In ko, this message translates to:
+  /// **'반려동물'**
+  String get homeNavPets;
+
+  /// No description provided for @homeQuickBeauty.
+  ///
+  /// In ko, this message translates to:
+  /// **'뷰티'**
+  String get homeQuickBeauty;
+
+  /// No description provided for @homeQuickAppliances.
+  ///
+  /// In ko, this message translates to:
+  /// **'가전'**
+  String get homeQuickAppliances;
+
+  /// No description provided for @homeQuickInterior.
+  ///
+  /// In ko, this message translates to:
+  /// **'인테리어'**
+  String get homeQuickInterior;
+
+  /// No description provided for @homeQuickFood.
+  ///
+  /// In ko, this message translates to:
+  /// **'푸드'**
+  String get homeQuickFood;
+
+  /// No description provided for @homeQuickSports.
+  ///
+  /// In ko, this message translates to:
+  /// **'스포츠'**
+  String get homeQuickSports;
+
+  /// No description provided for @homeCategoryAllOption.
+  ///
+  /// In ko, this message translates to:
+  /// **'{category} 전체보기'**
+  String homeCategoryAllOption(String category);
+
+  /// No description provided for @homeBenefitWelcomeCoupon.
+  ///
+  /// In ko, this message translates to:
+  /// **'웰컴 쿠폰'**
+  String get homeBenefitWelcomeCoupon;
+
+  /// No description provided for @homeBenefitFree.
+  ///
+  /// In ko, this message translates to:
+  /// **'무료'**
+  String get homeBenefitFree;
+
+  /// No description provided for @homeBenefitShippingCoupon.
+  ///
+  /// In ko, this message translates to:
+  /// **'배송 쿠폰'**
+  String get homeBenefitShippingCoupon;
+
+  /// No description provided for @homeBenefitRewardPoints.
+  ///
+  /// In ko, this message translates to:
+  /// **'적립금'**
+  String get homeBenefitRewardPoints;
+
+  /// No description provided for @homeFallbackCheckNow.
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 확인하기'**
+  String get homeFallbackCheckNow;
+
+  /// No description provided for @homeFallbackViewDetails.
+  ///
+  /// In ko, this message translates to:
+  /// **'자세히 보기'**
+  String get homeFallbackViewDetails;
+
+  /// No description provided for @homeFallbackBrowse.
+  ///
+  /// In ko, this message translates to:
+  /// **'둘러보기'**
+  String get homeFallbackBrowse;
+
+  /// No description provided for @homeFallbackLearnMore.
+  ///
+  /// In ko, this message translates to:
+  /// **'더 알아보기'**
+  String get homeFallbackLearnMore;
+
+  /// No description provided for @homeFallbackRtiPick.
+  ///
+  /// In ko, this message translates to:
+  /// **'RTI 추천'**
+  String get homeFallbackRtiPick;
+
+  /// No description provided for @homeFallbackRtiStable.
+  ///
+  /// In ko, this message translates to:
+  /// **'RTI 안정'**
+  String get homeFallbackRtiStable;
+
+  /// No description provided for @homeFallbackSummerTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'리뷰가 증명하는 여름 준비'**
+  String get homeFallbackSummerTitle;
+
+  /// No description provided for @homeFallbackSummerEmphasis.
+  ///
+  /// In ko, this message translates to:
+  /// **'쿨썸머 인기템 모음'**
+  String get homeFallbackSummerEmphasis;
+
+  /// No description provided for @homeFallbackSummerDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'실사용 리뷰로 고른 믿을 수 있는 선택'**
+  String get homeFallbackSummerDescription;
+
+  /// No description provided for @homeFallbackFreshFoodTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'신선함이 다르다'**
+  String get homeFallbackFreshFoodTitle;
+
+  /// No description provided for @homeFallbackFreshFoodEmphasis.
+  ///
+  /// In ko, this message translates to:
+  /// **'산지 직송 특가'**
+  String get homeFallbackFreshFoodEmphasis;
+
+  /// No description provided for @homeFallbackFreshFoodDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'리뷰 흐름이 안정적인 신선 식품을 먼저 확인하세요'**
+  String get homeFallbackFreshFoodDescription;
+
+  /// No description provided for @homeFallbackBeautyTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'리뷰 신뢰도 높은 뷰티템'**
+  String get homeFallbackBeautyTitle;
+
+  /// No description provided for @homeFallbackBeautyEmphasis.
+  ///
+  /// In ko, this message translates to:
+  /// **'광고성 리뷰 걱정 없이'**
+  String get homeFallbackBeautyEmphasis;
+
+  /// No description provided for @homeFallbackBeautyDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'반복 패턴과 광고 신호를 낮춘 뷰티 상품 흐름'**
+  String get homeFallbackBeautyDescription;
+
+  /// No description provided for @homeFallbackPetTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'반려생활 필수템 모음'**
+  String get homeFallbackPetTitle;
+
+  /// No description provided for @homeFallbackPetEmphasis.
+  ///
+  /// In ko, this message translates to:
+  /// **'리뷰로 고른 생활템'**
+  String get homeFallbackPetEmphasis;
+
+  /// No description provided for @homeFallbackPetDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'검증된 리뷰 흐름을 기준으로 탐색하세요'**
+  String get homeFallbackPetDescription;
+
+  /// No description provided for @homeFallbackRiceCookerTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'더 맛있는 밥을 위한'**
+  String get homeFallbackRiceCookerTitle;
+
+  /// No description provided for @homeFallbackRiceCookerEmphasis.
+  ///
+  /// In ko, this message translates to:
+  /// **'스마트 전기밥솥 추천'**
+  String get homeFallbackRiceCookerEmphasis;
+
+  /// No description provided for @homeFallbackRiceCookerDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'실사용 리뷰로 검증된 인기 전기밥솥 모음'**
+  String get homeFallbackRiceCookerDescription;
+
+  /// No description provided for @homeFallbackCoffeeTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'향기로운 하루의 시작'**
+  String get homeFallbackCoffeeTitle;
+
+  /// No description provided for @homeFallbackCoffeeEmphasis.
+  ///
+  /// In ko, this message translates to:
+  /// **'홈카페 인기 아이템'**
+  String get homeFallbackCoffeeEmphasis;
+
+  /// No description provided for @homeFallbackCoffeeDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'실사용 리뷰로 검증된 커피 용품 모음'**
+  String get homeFallbackCoffeeDescription;
+
+  /// No description provided for @homeFallbackHumidifierTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'건조한 일상에'**
+  String get homeFallbackHumidifierTitle;
+
+  /// No description provided for @homeFallbackHumidifierEmphasis.
+  ///
+  /// In ko, this message translates to:
+  /// **'촉촉함을 더하는 가습기'**
+  String get homeFallbackHumidifierEmphasis;
+
+  /// No description provided for @homeFallbackHumidifierDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'실사용 리뷰로 검증된 인기 가습기 모음'**
+  String get homeFallbackHumidifierDescription;
+
+  /// No description provided for @homeFallbackVacuumTitle.
+  ///
+  /// In ko, this message translates to:
+  /// **'리뷰가 선택한'**
+  String get homeFallbackVacuumTitle;
+
+  /// No description provided for @homeFallbackVacuumEmphasis.
+  ///
+  /// In ko, this message translates to:
+  /// **'무선 청소기 추천'**
+  String get homeFallbackVacuumEmphasis;
+
+  /// No description provided for @homeFallbackVacuumDescription.
+  ///
+  /// In ko, this message translates to:
+  /// **'실사용 리뷰로 검증된 인기 청소기 모음'**
+  String get homeFallbackVacuumDescription;
+
+  /// No description provided for @homeFallbackPickAirPods.
+  ///
+  /// In ko, this message translates to:
+  /// **'애플 에어팟 프로 2세대'**
+  String get homeFallbackPickAirPods;
+
+  /// No description provided for @homeFallbackPickToner.
+  ///
+  /// In ko, this message translates to:
+  /// **'딥티 미스트 토너'**
+  String get homeFallbackPickToner;
+
+  /// No description provided for @homeFallbackPickTuna.
+  ///
+  /// In ko, this message translates to:
+  /// **'동원참치 150g 10캔'**
+  String get homeFallbackPickTuna;
+
+  /// No description provided for @homeFallbackPickVacuum.
+  ///
+  /// In ko, this message translates to:
+  /// **'다이슨 V15 청소기'**
+  String get homeFallbackPickVacuum;
+
+  /// No description provided for @homeFallbackCategoryElectronics.
+  ///
+  /// In ko, this message translates to:
+  /// **'디지털/가전'**
+  String get homeFallbackCategoryElectronics;
+
+  /// No description provided for @homeFallbackCategoryGroceries.
+  ///
+  /// In ko, this message translates to:
+  /// **'식품'**
+  String get homeFallbackCategoryGroceries;
+
+  /// No description provided for @homeFallbackCategoryHomeKitchen.
+  ///
+  /// In ko, this message translates to:
+  /// **'생활/주방'**
+  String get homeFallbackCategoryHomeKitchen;
+
   /// No description provided for @homePopularCategoriesNow.
   ///
   /// In ko, this message translates to:

@@ -1,3 +1,4 @@
+import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/features/external_product/domain/entities/external_product_ref.dart';
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
@@ -6,56 +7,60 @@ import 'package:re_view_front/features/category/domain/entities/product_category
 // 서버 데이터로 채울 수 있는 메뉴만 둔다. 정렬 메뉴는 home_navigation.dart 참고.
 const homeNavItems = ['홈', '베스트', '신상품', '리뷰랭킹', '반려동물'];
 
-const banners = [
+final banners = localizedHomeBanners(
+  lookupAppLocalizations(const Locale('ko')),
+);
+
+List<HomeBannerData> localizedHomeBanners(AppLocalizations l10n) => [
   HomeBannerData(
-    title: '리뷰가 증명하는 여름 준비',
-    emphasis: '쿨썸머 인기템 모음',
-    description: '실사용 리뷰로 고른 믿을 수 있는 선택',
-    ctaLabel: '지금 확인하기',
-    badgeLabel: 'RTI 추천',
+    title: l10n.homeFallbackSummerTitle,
+    emphasis: l10n.homeFallbackSummerEmphasis,
+    description: l10n.homeFallbackSummerDescription,
+    ctaLabel: l10n.homeFallbackCheckNow,
+    badgeLabel: l10n.homeFallbackRtiPick,
     assetPath: 'assets/images/home/banners/banner_1.webp',
     color: Color(0xFFEAF4FF),
     accentColor: AppColors.primary,
     icon: Icons.air,
   ),
   HomeBannerData(
-    title: '신선함이 다르다',
-    emphasis: '산지 직송 특가',
-    description: '리뷰 흐름이 안정적인 신선 식품을 먼저 확인하세요',
-    ctaLabel: '자세히 보기',
-    badgeLabel: 'RTI 안정',
+    title: l10n.homeFallbackFreshFoodTitle,
+    emphasis: l10n.homeFallbackFreshFoodEmphasis,
+    description: l10n.homeFallbackFreshFoodDescription,
+    ctaLabel: l10n.homeFallbackViewDetails,
+    badgeLabel: l10n.homeFallbackRtiStable,
     assetPath: 'assets/images/home/banners/banner_2.webp',
     color: Color(0xFFEAF6E6),
     accentColor: AppColors.success,
     icon: Icons.eco_outlined,
   ),
   HomeBannerData(
-    title: '리뷰 신뢰도 높은 뷰티템',
-    emphasis: '광고성 리뷰 걱정 없이',
-    description: '반복 패턴과 광고 신호를 낮춘 뷰티 상품 흐름',
-    ctaLabel: '둘러보기',
-    badgeLabel: 'RTI 추천',
+    title: l10n.homeFallbackBeautyTitle,
+    emphasis: l10n.homeFallbackBeautyEmphasis,
+    description: l10n.homeFallbackBeautyDescription,
+    ctaLabel: l10n.homeFallbackBrowse,
+    badgeLabel: l10n.homeFallbackRtiPick,
     assetPath: 'assets/images/home/banners/banner_3.webp',
     color: Color(0xFFFFF1F7),
     accentColor: AppColors.warning,
     icon: Icons.spa_outlined,
   ),
   HomeBannerData(
-    title: '반려생활 필수템 모음',
-    emphasis: '리뷰로 고른 생활템',
-    description: '검증된 리뷰 흐름을 기준으로 탐색하세요',
-    ctaLabel: '더 알아보기',
-    badgeLabel: 'RTI 추천',
+    title: l10n.homeFallbackPetTitle,
+    emphasis: l10n.homeFallbackPetEmphasis,
+    description: l10n.homeFallbackPetDescription,
+    ctaLabel: l10n.homeFallbackLearnMore,
+    badgeLabel: l10n.homeFallbackRtiPick,
     assetPath: 'assets/images/home/banners/banner_4.webp',
     color: AppColors.surfaceMuted,
     accentColor: AppColors.primaryDark,
     icon: Icons.pets_outlined,
   ),
   HomeBannerData(
-    title: '더 맛있는 밥을 위한',
-    emphasis: '스마트 전기밥솥 추천',
-    description: '실사용 리뷰로 검증된 인기 전기밥솥 모음',
-    ctaLabel: '지금 확인하기',
+    title: l10n.homeFallbackRiceCookerTitle,
+    emphasis: l10n.homeFallbackRiceCookerEmphasis,
+    description: l10n.homeFallbackRiceCookerDescription,
+    ctaLabel: l10n.homeFallbackCheckNow,
     badgeLabel: 'RTI 94%',
     assetPath: 'assets/images/home/banners/banner_5.webp',
     color: Color(0xFFF5F0E8),
@@ -63,10 +68,10 @@ const banners = [
     icon: Icons.kitchen_outlined,
   ),
   HomeBannerData(
-    title: '향기로운 하루의 시작',
-    emphasis: '홈카페 인기 아이템',
-    description: '실사용 리뷰로 검증된 커피 용품 모음',
-    ctaLabel: '지금 확인하기',
+    title: l10n.homeFallbackCoffeeTitle,
+    emphasis: l10n.homeFallbackCoffeeEmphasis,
+    description: l10n.homeFallbackCoffeeDescription,
+    ctaLabel: l10n.homeFallbackCheckNow,
     badgeLabel: 'RTI 93%',
     assetPath: 'assets/images/home/banners/banner_6.webp',
     color: Color(0xFFFAF6F0),
@@ -74,10 +79,10 @@ const banners = [
     icon: Icons.local_cafe_outlined,
   ),
   HomeBannerData(
-    title: '건조한 일상에',
-    emphasis: '촉촉함을 더하는 가습기',
-    description: '실사용 리뷰로 검증된 인기 가습기 모음',
-    ctaLabel: '지금 확인하기',
+    title: l10n.homeFallbackHumidifierTitle,
+    emphasis: l10n.homeFallbackHumidifierEmphasis,
+    description: l10n.homeFallbackHumidifierDescription,
+    ctaLabel: l10n.homeFallbackCheckNow,
     badgeLabel: 'RTI 90%',
     assetPath: 'assets/images/home/banners/banner_7.webp',
     color: Color(0xFFF0F7F4),
@@ -85,10 +90,10 @@ const banners = [
     icon: Icons.air_outlined,
   ),
   HomeBannerData(
-    title: '리뷰가 선택한',
-    emphasis: '무선 청소기 추천',
-    description: '실사용 리뷰로 검증된 인기 청소기 모음',
-    ctaLabel: '지금 확인하기',
+    title: l10n.homeFallbackVacuumTitle,
+    emphasis: l10n.homeFallbackVacuumEmphasis,
+    description: l10n.homeFallbackVacuumDescription,
+    ctaLabel: l10n.homeFallbackCheckNow,
     badgeLabel: 'RTI 91%',
     assetPath: 'assets/images/home/banners/banner_8.webp',
     color: Color(0xFFF2F6F2),
@@ -159,10 +164,13 @@ const _popularCategoryIcons = {
   'luxury-brand': Icons.diamond_outlined,
 };
 
-const benefitItems = [
-  BenefitData(title: '10%', description: '웰컴 쿠폰'),
-  BenefitData(title: '무료', description: '배송 쿠폰'),
-  BenefitData(title: '3,000P', description: '적립금'),
+List<BenefitData> localizedHomeBenefits(AppLocalizations l10n) => [
+  BenefitData(title: '10%', description: l10n.homeBenefitWelcomeCoupon),
+  BenefitData(
+    title: l10n.homeBenefitFree,
+    description: l10n.homeBenefitShippingCoupon,
+  ),
+  BenefitData(title: '3,000P', description: l10n.homeBenefitRewardPoints),
 ];
 
 class HomeBannerData {
