@@ -7488,6 +7488,12 @@ abstract class AppLocalizations {
   /// **'{count}개 상품'**
   String searchFormattedProductCount(String count);
 
+  /// No description provided for @searchQuickFilterHighRti.
+  ///
+  /// In ko, this message translates to:
+  /// **'RTI 80+'**
+  String get searchQuickFilterHighRti;
+
   /// No description provided for @searchQuickFilterAllCount.
   ///
   /// In ko, this message translates to:

@@ -1234,6 +1234,7 @@
   "searchAboutRti": "什么是 Re:view Trust Index（RTI）？",
   "searchAboutRtiDescription": "综合实际买家评价可信度得出的指标。",
   "searchFormattedProductCount": "{count} 件商品",
+  "searchQuickFilterHighRti": "RTI 80及以上",
   "searchQuickFilterAllCount": "全部 {count}",
   "searchMultiStoreTitle": "多店铺统一搜索",
   "searchComparedProducts": "对比商品",

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:re_view_front/app/theme/app_colors.dart';
+import 'package:re_view_front/l10n/generated/app_localizations.dart';
 
 String formatSearchPrice(int? price) {
   if (price == null) return '가격 정보 없음';
@@ -13,6 +14,12 @@ String formatSearchPrice(int? price) {
   }
 
   return '$buffer원';
+}
+
+String localizedSearchPrice(AppLocalizations l10n, int? price) {
+  return price == null
+      ? l10n.homePriceUnavailable
+      : l10n.extProductPrice(formatSearchCount(price));
 }
 
 String formatSearchCount(int? count) {

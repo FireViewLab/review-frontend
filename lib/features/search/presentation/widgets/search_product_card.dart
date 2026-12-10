@@ -1,3 +1,4 @@
+import 'package:re_view_front/l10n/generated/app_localizations.dart';
 import 'package:re_view_front/shared/widgets/product_review_metrics.dart';
 import 'package:re_view_front/app/theme/app_motion.dart';
 import 'package:flutter/material.dart';
@@ -166,7 +167,10 @@ class _SearchProductCardState extends ConsumerState<SearchProductCard> {
                       ),
                       SizedBox(height: spacing),
                       Text(
-                        formatSearchPrice(product.price),
+                        localizedSearchPrice(
+                          AppLocalizations.of(context),
+                          product.price,
+                        ),
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(
                               color: AppColors.textPrimary,

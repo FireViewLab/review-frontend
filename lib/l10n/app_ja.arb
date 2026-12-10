@@ -1234,6 +1234,7 @@
   "searchAboutRti": "Re:view Trust Index（RTI）とは？",
   "searchAboutRtiDescription": "実際の購入者レビューの信頼度を総合して算出した指標です。",
   "searchFormattedProductCount": "{count}商品",
+  "searchQuickFilterHighRti": "RTI 80以上",
   "searchQuickFilterAllCount": "すべて {count}",
   "searchMultiStoreTitle": "複数ストアをまとめて検索",
   "searchComparedProducts": "比較商品",

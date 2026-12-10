@@ -2079,6 +2079,7 @@
   "searchAboutRtiDescription": "실제 구매자 리뷰의 신뢰도를 종합해 산출한 지표입니다.",
   "searchFormattedProductCount": "{count}개 상품",
   "@searchFormattedProductCount": {"placeholders": {"count": {"type": "String"}}},
+  "searchQuickFilterHighRti": "RTI 80+",
   "searchQuickFilterAllCount": "전체 {count}",
   "@searchQuickFilterAllCount": {"placeholders": {"count": {"type": "int"}}},
   "searchMultiStoreTitle": "멀티 스토어 통합 검색",

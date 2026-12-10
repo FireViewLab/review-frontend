@@ -3980,6 +3980,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get searchQuickFilterHighRti => 'RTI 80以上';
+
+  @override
   String searchQuickFilterAllCount(int count) {
     return 'すべて $count';
   }

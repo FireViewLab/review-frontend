@@ -98,7 +98,7 @@ class FilterPanel extends StatelessWidget {
               children: [
                 for (final item in state.categoryFilters)
                   CheckboxRow(
-                    label: item.label,
+                    label: _localizedFilterLabel(context, item.label),
                     trailing: '${item.count}',
                     selected: selectedCategories.contains(item.label),
                     onChanged: () => onCategoryToggled(item.label),

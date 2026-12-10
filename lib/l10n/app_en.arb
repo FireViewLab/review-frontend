@@ -1248,6 +1248,7 @@
   "searchAboutRti": "What is the Re:view Trust Index (RTI)?",
   "searchAboutRtiDescription": "An index combining the trustworthiness of reviews from actual buyers.",
   "searchFormattedProductCount": "{count} products",
+  "searchQuickFilterHighRti": "RTI 80+",
   "searchQuickFilterAllCount": "All {count}",
   "searchMultiStoreTitle": "Multi-store search",
   "searchComparedProducts": "Products compared",

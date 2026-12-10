@@ -3924,6 +3924,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get searchQuickFilterHighRti => 'RTI 80及以上';
+
+  @override
   String searchQuickFilterAllCount(int count) {
     return '全部 $count';
   }

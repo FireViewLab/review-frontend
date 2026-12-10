@@ -15,5 +15,6 @@ String searchSortLabel(AppLocalizations l10n, SearchSortOption option) =>
 String searchQuickLabel(AppLocalizations l10n, String value) => switch (value) {
   '분류 정보 없음' => l10n.searchMissingClassification,
   '분석 전' => l10n.externalUnanalyzed,
+  'RTI 80+' => l10n.searchQuickFilterHighRti,
   _ => value,
 };
